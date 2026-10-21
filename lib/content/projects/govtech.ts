@@ -561,14 +561,14 @@ export const projects: Project[] = [
       en: "Solutions architect and developer",
     },
     authorship: "contributor",
-    client: "FRELIMO",
+    client: "-",
     problem: {
       pt: "O recenseamento de membros é feito em papel. Os agentes de célula trabalham em zonas rurais sem rede, e os registos têm de ser validados por níveis (distrito, província, nacional) com auditoria de cada alteração.",
       en: "Member registration is done on paper. Cell agents work in rural areas without a network, and records must be validated level by level (district, province, national) with every change audited.",
     },
     solution: {
-      pt: "Protótipo desenvolvido para a FRELIMO: uma app mobile para os agentes registarem membros e uma app web para os gestores validarem, ambas em Quasar e Vue 3 com dados de demonstração. A documentação técnica define o contrato de sincronização offline, o modelo de permissões por território e o plano do backend, que ainda não foi construído.",
-      en: "A prototype built for FRELIMO: a mobile app for agents to register members and a web app for managers to validate them, both in Quasar and Vue 3 with demo data. The technical docs define the offline sync contract, the territory-scoped permission model and the backend plan, which has not been built yet.",
+      pt: "Protótipo desenvolvido para um partido político: uma app mobile para os agentes registarem membros e uma app web para os gestores validarem, ambas em Quasar e Vue 3 com dados de demonstração. A documentação técnica define o contrato de sincronização offline, o modelo de permissões por território e o plano do backend, que ainda não foi construído.",
+      en: "A prototype built for a politian party: a mobile app for agents to register members and a web app for managers to validate them, both in Quasar and Vue 3 with demo data. The technical docs define the offline sync contract, the territory-scoped permission model and the backend plan, which has not been built yet.",
     },
     decisions: [
       {
