@@ -6,8 +6,8 @@ export const projects: Project[] = [
     slug: "consultare",
     name: "Consultare",
     tagline: {
-      pt: "API e back-office da app de primeiros socorros Consultare, desenhados para funcionar offline.",
-      en: "API and back-office for the Consultare first-aid app, designed to work offline.",
+      pt: "Conteúdo de primeiros socorros da app Consultare, pensado para funcionar sem internet.",
+      en: "First-aid content for the Consultare app, designed to work without internet.",
     },
     period: "2019–2021",
     status: "production",
@@ -25,54 +25,54 @@ export const projects: Project[] = [
       en: "For common household accidents (bites, burns, injuries, poisoning) reliable first-aid information is scarce, and often there is no internet. The app needed structured medical content that stays available on the phone offline.",
     },
     solution: {
-      pt: "Construí a API JSON consumida pela app móvel e pela web app: categorias, incidentes com sintomas, tratamentos passo-a-passo e prevenções, destaques e informações de saúde pública. O back-office em Blade permite à equipa de conteúdo gerir tudo isto, ordenar passos e publicar ou despublicar sem apagar. A app mobile e a web app são da equipa.",
-      en: "I built the JSON API used by the mobile app and the web app: categories, incidents with symptoms, step-by-step treatments and prevention, featured items and public-health information. The Blade back-office lets the content team manage all of it, reorder steps and publish or unpublish without deleting. The mobile and web apps were built by the team.",
+      pt: "Construí o sistema que alimenta a app móvel e a web app: categorias, incidentes com sintomas, tratamentos passo-a-passo e prevenções, destaques e informações de saúde pública. O painel de gestão permite à equipa de conteúdo editar tudo isto, ordenar passos e publicar ou retirar conteúdo sem o apagar. A app móvel e a web app são da equipa.",
+      en: "I built the system that feeds the mobile app and the web app: categories, incidents with symptoms, step-by-step treatments and prevention, featured items and public-health information. The management panel lets the content team edit all of it, reorder steps and publish or withdraw content without deleting it. The mobile and web apps were built by the team.",
     },
     decisions: [
       {
         title: {
-          pt: "Rota única com todo o conteúdo para a app guardar localmente",
-          en: "One route that returns all content for local storage",
+          pt: "Todo o conteúdo disponível offline",
+          en: "All content available offline",
         },
         body: {
-          pt: "`incidentes/all` devolve o conteúdo completo num só pedido, para a app o guardar e funcionar sem rede.",
-          en: "`incidentes/all` returns the full content in a single request, so the app can store it and work without a network.",
+          pt: "A app descarrega o conteúdo completo de uma só vez e guarda-o no telemóvel, para funcionar sem rede.",
+          en: "The app downloads the full content in one go and stores it on the phone, so it works without a network.",
         },
       },
       {
         title: {
-          pt: "Ícones SVG embebidos em Base64 no JSON",
-          en: "SVG icons embedded as Base64 in the JSON",
+          pt: "Ícones incluídos com o conteúdo",
+          en: "Icons shipped with the content",
         },
         body: {
-          pt: "Os ícones de categorias e destaques seguem dentro da resposta, o que permite um \"pacote de ícones\" descarregável e ilustrações offline.",
-          en: "Category and featured-item icons travel inside the response, enabling a downloadable \"icon pack\" and offline illustrations.",
+          pt: "Os ícones de categorias e destaques seguem junto com o conteúdo, o que permite um \"pacote de ícones\" descarregável e ilustrações offline.",
+          en: "Category and featured-item icons travel with the content, enabling a downloadable \"icon pack\" and offline illustrations.",
         },
       },
       {
         title: {
-          pt: "Endpoint de \"última actualização\"",
-          en: "\"Last updated\" endpoint",
+          pt: "Só sincroniza quando há novidades",
+          en: "Syncs only when there is something new",
         },
         body: {
-          pt: "A app pergunta a data da última alteração e só volta a sincronizar quando há conteúdo novo.",
-          en: "The app asks for the last change date and only re-syncs when there is new content.",
+          pt: "A app pergunta a data da última alteração e só volta a descarregar quando há conteúdo novo.",
+          en: "The app asks for the last change date and only downloads again when there is new content.",
         },
       },
       {
         title: {
-          pt: "Prevenções ligadas a vários incidentes (N:M)",
-          en: "Prevention tips linked to many incidents (N:M)",
+          pt: "Prevenções partilhadas entre incidentes",
+          en: "Prevention tips shared across incidents",
         },
         body: {
-          pt: "Uma tabela pivot evita duplicar a mesma prevenção em cada incidente.",
-          en: "A pivot table avoids duplicating the same prevention tip for every incident.",
+          pt: "A mesma prevenção serve vários incidentes, sem ser repetida em cada um.",
+          en: "The same prevention tip serves many incidents, without being repeated for each one.",
         },
       },
       {
         title: {
-          pt: "Estado activo/inactivo em vez de apagar",
-          en: "Active/inactive flag instead of deletion",
+          pt: "Retirar em vez de apagar",
+          en: "Withdraw instead of delete",
         },
         body: {
           pt: "Categorias e incidentes podem ser retirados da app sem perder o conteúdo revisto.",
@@ -99,8 +99,8 @@ export const projects: Project[] = [
       },
     ],
     learnings: {
-      pt: "Desenhar uma API para uma app offline: payload completo, recursos embebidos e uma data de actualização para decidir quando sincronizar.",
-      en: "Designing an API for an offline app: a full payload, embedded assets and an update date to decide when to sync.",
+      pt: "Desenhar um sistema para uma app offline: conteúdo completo no telemóvel e uma data de actualização para decidir quando sincronizar.",
+      en: "Designing a system for an offline app: full content on the phone and an update date to decide when to sync.",
     },
     sdgs: [
       {
@@ -189,16 +189,16 @@ export const projects: Project[] = [
     slug: "juris",
     name: "JURIS",
     tagline: {
-      pt: "A lei moçambicana em linguagem simples, com denúncias anónimas e, desde 30 de Setembro de 2026, o Juris Bot no WhatsApp — construí grande parte da API e do painel e hoje supervisiono a equipa técnica.",
-      en: "Mozambican law in plain language, with anonymous reporting and, since 30 September 2026, the Juris Bot on WhatsApp — I built much of the API and admin panel and now supervise the technical team.",
+      pt: "A lei moçambicana em linguagem simples, com denúncias anónimas e, desde 30 de Setembro de 2026, o Juris Bot no WhatsApp — construí grande parte do sistema e do painel de gestão e hoje supervisiono a equipa técnica.",
+      en: "Mozambican law in plain language, with anonymous reporting and, since 30 September 2026, the Juris Bot on WhatsApp — I built much of the system and management panel and now supervise the technical team.",
     },
     period: "2020–2026",
     status: "production",
     categories: ["govtech"],
     tech: ["Laravel", "PHP", "MySQL", "JavaScript", "Bootstrap", "HTML/CSS", "GitHub Actions"],
     role: {
-      pt: "Supervisor do departamento técnico que mantém o projecto; antes, programador backend (API REST e painel de administração) e primeira versão do website",
-      en: "Supervisor of the technical department that maintains the project; earlier, backend developer (REST API and admin panel) and first version of the website",
+      pt: "Supervisor do departamento técnico que mantém o projecto; antes, programador backend (sistema e painel de administração) e primeira versão do website",
+      en: "Supervisor of the technical department that maintains the project; earlier, backend developer (system and admin panel) and first version of the website",
     },
     authorship: "contributor",
     client: "EQUIP Moçambique",
@@ -208,18 +208,18 @@ export const projects: Project[] = [
       en: "Much of the population does not know the laws that protect them, and legal texts are hard to read. People facing injustice need a way to report it without exposing themselves.",
     },
     solution: {
-      pt: "Fui o primeiro programador a seguir ao arranque do repositório: autenticação da API, CRUD de leis, categorias e perguntas com ilustração e áudio, curiosidades, quiz, e o módulo de denúncias com código de acompanhamento. Acrescentei notificações por email e no painel, e endpoints para o bot de WhatsApp. No website fiz a newsletter, o formulário de contacto e, em 2024, o deploy automático. Hoje supervisiono o departamento técnico que mantém o JURIS em produção. O projecto ganhou novas proporções com o Juris Bot, um novo sistema de chat no WhatsApp lançado a 30 de Setembro de 2026: basta guardar o número e perguntar, e o bot responde em linguagem simples citando a lei e os artigos de referência, com o aviso de que é informação legal e não aconselhamento jurídico.",
-      en: "I was the first developer after the repository bootstrap: API authentication, CRUD for laws, categories and Q&A with illustrations and audio, trivia, quizzes, and the reporting module with tracking codes. I added email and in-panel notifications, and endpoints for the WhatsApp bot. On the website I built the newsletter, contact form and, in 2024, automated deployment. Today I supervise the technical department that keeps JURIS in production. The project took on new proportions with Juris Bot, a new chat system on WhatsApp launched on 30 September 2026: save the number and ask, and the bot answers in plain language citing the law and the articles it relies on, with a notice that it is legal information, not legal advice.",
+      pt: "Fui o primeiro programador a seguir ao arranque do projecto: construí a gestão de leis, categorias e perguntas com ilustração e áudio, curiosidades, quiz, e o módulo de denúncias com código de acompanhamento. Acrescentei notificações por email e no painel, e a ligação ao bot de WhatsApp. No website fiz a newsletter, o formulário de contacto e, em 2024, a publicação automática. Hoje supervisiono o departamento técnico que mantém o JURIS em produção. O projecto ganhou novas proporções com o Juris Bot, um novo sistema de chat no WhatsApp lançado a 30 de Setembro de 2026: basta guardar o número e perguntar, e o bot responde em linguagem simples citando a lei e os artigos de referência, com o aviso de que é informação legal e não aconselhamento jurídico.",
+      en: "I was the first developer after the project started: I built the management of laws, categories and Q&A with illustrations and audio, trivia, quizzes, and the reporting module with tracking codes. I added email and in-panel notifications, and the connection to the WhatsApp bot. On the website I built the newsletter, contact form and, in 2024, automated publishing. Today I supervise the technical department that keeps JURIS in production. The project took on new proportions with Juris Bot, a new chat system on WhatsApp launched on 30 September 2026: save the number and ask, and the bot answers in plain language citing the law and the articles it relies on, with a notice that it is legal information, not legal advice.",
     },
     decisions: [
       {
         title: {
-          pt: "Sincronização incremental para a app",
-          en: "Incremental sync for the app",
+          pt: "Actualizações só quando há novidades",
+          en: "Updates only when something changed",
         },
         body: {
-          pt: "`GET /api/data` devolve a data da última alteração em leis, categorias, perguntas, ícones e curiosidades — a app só descarrega quando há novidades.",
-          en: "`GET /api/data` returns the latest change date across laws, categories, questions, icons and trivia — the app only downloads when something changed.",
+          pt: "A app verifica a data da última alteração em leis, categorias, perguntas e curiosidades e só descarrega quando há novidades.",
+          en: "The app checks the latest change date across laws, categories, questions and trivia and only downloads when something changed.",
         },
       },
       {
@@ -228,8 +228,8 @@ export const projects: Project[] = [
           en: "Anonymous reports with a tracking code",
         },
         body: {
-          pt: "Rotas públicas sem autenticação para submeter e consultar uma denúncia pelo código `Ymd_XXXXX`, sem ligar a denúncia a uma conta.",
-          en: "Public, unauthenticated routes to submit and check a report by its `Ymd_XXXXX` code, without tying the report to an account.",
+          pt: "Qualquer pessoa pode submeter e consultar uma denúncia através de um código, sem criar conta nem ligar a denúncia à sua identidade.",
+          en: "Anyone can submit and check a report using a code, without creating an account or tying the report to their identity.",
         },
       },
       {
@@ -238,28 +238,18 @@ export const projects: Project[] = [
           en: "Two-channel notifications",
         },
         body: {
-          pt: "Tabela de notificações com sino no painel e email aos envolvidos, com email como alternativa quando o SMS falha.",
-          en: "A notifications table with an in-panel bell and email to those involved, with email as fallback when SMS fails.",
+          pt: "Aviso no painel e email aos envolvidos, com email como alternativa quando o SMS falha.",
+          en: "An in-panel alert and email to those involved, with email as fallback when SMS fails.",
         },
       },
       {
         title: {
-          pt: "Estado por contacto para o bot de WhatsApp",
-          en: "Per-contact state for the WhatsApp bot",
+          pt: "Conversa do bot retomada onde ficou",
+          en: "Bot conversation resumes where it left off",
         },
         body: {
-          pt: "A API guarda o passo em que cada contacto está, para o bot retomar a conversa onde ficou.",
-          en: "The API stores each contact's current step so the bot can resume the conversation where it left off.",
-        },
-      },
-      {
-        title: {
-          pt: "Seeders idempotentes para o quiz",
-          en: "Idempotent quiz seeders",
-        },
-        body: {
-          pt: "O script de inserção verifica se a pergunta já existe, para se poder correr várias vezes sem duplicar conteúdo.",
-          en: "The insertion script checks whether a question already exists, so it can run repeatedly without duplicating content.",
+          pt: "O sistema guarda o passo em que cada contacto está, para o bot retomar a conversa onde ficou.",
+          en: "The system stores each contact's current step so the bot can resume the conversation where it left off.",
         },
       },
     ],
@@ -275,15 +265,10 @@ export const projects: Project[] = [
         source: { pt: "Google Play, página da app (Out 2026)", en: "Google Play, app page (Oct 2026)" },
         url: "https://play.google.com/store/apps/details?id=org.equipmoz.juris",
       },
-      {
-        value: "43",
-        label: { pt: "migrations na API", en: "migrations in the API" },
-        source: { pt: "código-fonte do projecto", en: "project source code" },
-      },
     ],
     learnings: {
-      pt: "Passar de CRUD simples para um sistema com notificações, controlo de acesso e sincronização para uma app offline; e o meu primeiro pipeline de CI/CD.",
-      en: "Moving from plain CRUD to a system with notifications, access control and sync for an offline app; and my first CI/CD pipeline.",
+      pt: "Passar de gestão simples de conteúdo para um sistema com notificações, controlo de acesso e sincronização para uma app offline; e a minha primeira publicação automática.",
+      en: "Moving from plain content management to a system with notifications, access control and sync for an offline app; and my first automated publishing.",
     },
     sdgs: [
       {
@@ -418,70 +403,63 @@ export const projects: Project[] = [
     slug: "fonte-da-vida",
     name: "Fonte da Vida",
     tagline: {
-      pt: "Recursos cristãos gratuitos em línguas africanas — fui o programador principal da API e do painel Laravel.",
-      en: "Free Christian resources in African languages — I was the main developer of the Laravel API and admin panel.",
+      pt: "Recursos cristãos gratuitos em línguas africanas — fui o programador principal do sistema e do painel de gestão.",
+      en: "Free Christian resources in African languages — I was the main developer of the system and management panel.",
     },
     period: "2021–2022",
     status: "production",
     categories: ["community"],
     tech: ["Laravel", "PHP", "MySQL", "Livewire", "JavaScript", "Node.js", "WhatsApp Cloud API", "GitHub Actions"],
     role: {
-      pt: "Programador principal da API e do painel de administração (2021–22)",
-      en: "Main developer of the API and admin panel (2021–22)",
+      pt: "Programador principal do sistema e do painel de administração (2021–22)",
+      en: "Main developer of the system and admin panel (2021–22)",
     },
     authorship: "main",
     client: "EQUIP Moçambique",
     problem: {
-      pt: "Igrejas e pregadores precisavam de publicar pregações e recursos para a app móvel, e a equipa precisava de gerir países, línguas, organizações e licenças. O sistema anterior em Yii já não servia.",
-      en: "Churches and preachers needed to publish sermons and resources for the mobile app, and the team needed to manage countries, languages, organisations and licences. The previous Yii system no longer fit.",
+      pt: "Igrejas e pregadores precisavam de publicar pregações e recursos para a app móvel, e a equipa precisava de gerir países, línguas, organizações e licenças. O sistema anterior já não servia.",
+      en: "Churches and preachers needed to publish sermons and resources for the mobile app, and the team needed to manage countries, languages, organisations and licences. The previous system no longer fit.",
     },
     solution: {
-      pt: "Migrei o modelo de dados do sistema Yii para Laravel 8 e construí a API v1 e o painel: pregações por pastor e organização, upload de áudio com duração, fotos e ficheiros, geolocalização da igreja, e páginas CRUD para línguas, recursos, vídeos e licenças. Os pregadores entram pela app com uma autenticação separada. O bot de WhatsApp, que envia a Bíblia em áudio pela WhatsApp Cloud API da Meta, é da equipa; o meu contributo aí foi o workflow de deploy de teste.",
-      en: "I migrated the data model from the Yii system to Laravel 8 and built the v1 API and admin panel: sermons per pastor and organisation, audio upload with duration, photos and files, church geolocation, and CRUD pages for languages, resources, videos and licences. Preachers sign in through the app with separate authentication. The WhatsApp bot, which sends the audio Bible through Meta's WhatsApp Cloud API, is the team's work; my part there was the test deployment workflow.",
+      pt: "Migrei os dados do sistema anterior e construí o sistema que alimenta a app e o painel de gestão: pregações por pastor e organização, áudio com duração, fotos e ficheiros, localização da igreja, e gestão de línguas, recursos, vídeos e licenças. Os pregadores entram pela app com uma conta própria. O bot de WhatsApp, que envia a Bíblia em áudio, é da equipa; o meu contributo aí foi a publicação de testes.",
+      en: "I migrated the data from the previous system and built the system behind the app and the management panel: sermons per pastor and organisation, audio with duration, photos and files, church location, and management of languages, resources, videos and licences. Preachers sign in through the app with their own account. The WhatsApp bot, which sends the audio Bible, is the team's work; my part there was the test publishing.",
     },
     decisions: [
       {
         title: {
-          pt: "Guard separado para pregadores na app",
-          en: "A separate guard for preachers in the app",
+          pt: "Contas separadas para pregadores",
+          en: "Separate accounts for preachers",
         },
         body: {
-          pt: "O painel usa sessão (`web`) e a app usa um guard `mobile` sobre a tabela de pregadores, com Sanctum — contas de pregador e de administrador nunca se misturam.",
-          en: "The panel uses sessions (`web`) and the app uses a `mobile` guard over the preachers table with Sanctum — preacher and admin accounts never mix.",
+          pt: "Os pregadores entram pela app com contas próprias, separadas das contas de administrador do painel — as duas nunca se misturam.",
+          en: "Preachers sign in through the app with their own accounts, separate from the panel's admin accounts — the two never mix.",
         },
       },
       {
         title: {
-          pt: "Logout em todos os dispositivos",
-          en: "Logout from all devices",
+          pt: "Terminar sessão em todos os dispositivos",
+          en: "Sign out from all devices",
         },
         body: {
-          pt: "Ao sair, a app revoga todas as sessões do pregador, o que simplifica o suporte quando um telemóvel se perde.",
-          en: "On logout the app revokes all of the preacher's sessions, which simplifies support when a phone is lost.",
+          pt: "Ao sair, a app termina todas as sessões do pregador, o que simplifica o suporte quando um telemóvel se perde.",
+          en: "On sign-out the app ends all of the preacher's sessions, which simplifies support when a phone is lost.",
         },
       },
       {
         title: {
-          pt: "Migração do legado Yii em vez de recomeçar",
-          en: "Migrating the Yii legacy instead of starting over",
+          pt: "Migrar o sistema anterior em vez de recomeçar",
+          en: "Migrating the previous system instead of starting over",
         },
         body: {
-          pt: "Importei a base de dados existente para manter livros, pregações e recursos já publicados.",
-          en: "I imported the existing database to keep books, sermons and resources already published.",
-        },
-      },
-      {
-        title: { pt: "API versionada", en: "Versioned API" },
-        body: {
-          pt: "Prefixo `v1` e rotas protegidas por token, para a app poder evoluir sem partir versões antigas.",
-          en: "A `v1` prefix and token-protected routes, so the app can evolve without breaking older versions.",
+          pt: "Importei os dados existentes para manter livros, pregações e recursos já publicados.",
+          en: "I imported the existing data to keep books, sermons and resources already published.",
         },
       },
     ],
     results: [
       {
         value: "15",
-        label: { pt: "línguas listadas na documentação da API", en: "languages listed in the API docs" },
+        label: { pt: "línguas disponíveis", en: "languages available" },
         source: { pt: "código-fonte do projecto", en: "project source code" },
       },
       {
@@ -492,8 +470,8 @@ export const projects: Project[] = [
       },
     ],
     learnings: {
-      pt: "Autenticação com vários guards para clientes móveis, e migrar dados de um sistema legado sem perder conteúdo.",
-      en: "Multi-guard authentication for mobile clients, and migrating data from a legacy system without losing content.",
+      pt: "Contas separadas para clientes móveis e migrar dados de um sistema anterior sem perder conteúdo.",
+      en: "Separate accounts for mobile users, and migrating data from a previous system without losing content.",
     },
     images: [
       {
@@ -550,16 +528,16 @@ export const projects: Project[] = [
     slug: "kukura",
     name: "Kukura",
     tagline: {
-      pt: "Plataforma para organizações comunitárias provarem impacto e captarem fundos — backend, deploy e verificação de contas.",
-      en: "A platform for community organisations to prove impact and raise funds — backend, deployment and account verification.",
+      pt: "Plataforma para organizações comunitárias provarem impacto e captarem fundos — sistema de apoio, publicação automática e verificação de contas.",
+      en: "A platform for community organisations to prove impact and raise funds — supporting system, automated publishing and account verification.",
     },
     period: "2024–2026",
     status: "production",
     categories: ["community"],
     tech: ["Laravel", "PHP", "MySQL", "Ionic", "Angular", "Capacitor", "Twilio", "Docker", "GitHub Actions"],
     role: {
-      pt: "Backend e DevOps: criei o repositório da API, o deploy automático e a verificação por email/SMS; revisão e merge de PRs",
-      en: "Backend and DevOps: created the API repository, automated deployment and email/SMS verification; PR review and merging",
+      pt: "Backend e publicação: criei o sistema de apoio à app, a publicação automática e a verificação por email/SMS; revisão e integração do trabalho da equipa",
+      en: "Backend and publishing: created the system behind the app, automated publishing and email/SMS verification; review and integration of the team's work",
     },
     authorship: "contributor",
     client: "EQUIP Moçambique",
@@ -569,8 +547,8 @@ export const projects: Project[] = [
       en: "Civil-society organisations in Mozambique struggle to formalise processes, show impact and reach donors. They need a simple tool on the phone.",
     },
     solution: {
-      pt: "A app Ionic/Angular é da equipa: perfil da organização, questionário de avaliação, biblioteca de recursos e causas. Eu criei o repositório do backend Laravel em 2024, montei o CI/CD de deploy e testes, e implementei o registo com verificação por email e SMS e a recuperação de senha. Revejo e faço merge dos PRs do backend. O projecto começou como protótipo \"Doar Para Transformar\" (DPT App), feito por um colega, e foi renomeado Kukura.",
-      en: "The Ionic/Angular app is the team's work: organisation profile, assessment questionnaire, resource library and causes. I created the Laravel backend repository in 2024, set up deployment and test CI/CD, and implemented sign-up with email and SMS verification and password recovery. I review and merge backend PRs. The project started as the \"Doar Para Transformar\" prototype (DPT App), built by a colleague, and was renamed Kukura.",
+      pt: "A app móvel é da equipa: perfil da organização, questionário de avaliação, biblioteca de recursos e causas. Eu criei o sistema de apoio em 2024, montei a publicação automática com testes, e implementei o registo com verificação por email e SMS e a recuperação de senha. Revejo e integro o trabalho da equipa no sistema. O projecto começou como protótipo \"Doar Para Transformar\" (DPT App), feito por um colega, e foi renomeado Kukura.",
+      en: "The mobile app is the team's work: organisation profile, assessment questionnaire, resource library and causes. I created the supporting system in 2024, set up automated publishing with tests, and implemented sign-up with email and SMS verification and password recovery. I review and merge the team's work on the system. The project started as the \"Doar Para Transformar\" prototype (DPT App), built by a colleague, and was renamed Kukura.",
     },
     decisions: [
       {
@@ -579,51 +557,45 @@ export const projects: Project[] = [
           en: "Email and SMS verification in parallel",
         },
         body: {
-          pt: "O código de verificação segue pelos dois canais (SMS via Twilio); se um falhar, o outro chega. O email sozinho não era fiável em produção.",
-          en: "The verification code goes out on both channels (SMS via Twilio); if one fails, the other arrives. Email alone was not reliable in production.",
+          pt: "O código de verificação segue pelos dois canais; se um falhar, o outro chega. O email sozinho não era fiável em produção.",
+          en: "The verification code goes out on both channels; if one fails, the other arrives. Email alone was not reliable in production.",
         },
       },
       {
         title: {
-          pt: "Normalização de números moçambicanos para E.164",
-          en: "Normalising Mozambican numbers to E.164",
+          pt: "Números moçambicanos aceites em qualquer formato",
+          en: "Mozambican numbers accepted in any format",
         },
         body: {
-          pt: "`843216789` passa a `+258843216789` antes do envio, porque os utilizadores escrevem o número de várias formas.",
-          en: "`843216789` becomes `+258843216789` before sending, because users type their number in many formats.",
+          pt: "O número é uniformizado antes do envio, porque os utilizadores escrevem-no de várias formas.",
+          en: "The number is standardised before sending, because users type it in many formats.",
         },
       },
       {
         title: {
-          pt: "Deploy por SSH para alojamento partilhado",
-          en: "SSH deployment to shared hosting",
+          pt: "Publicação automática sem servidor dedicado",
+          en: "Automated publishing without a dedicated server",
         },
         body: {
-          pt: "GitHub Actions com modo de manutenção, `composer install`, migrations, caches e testes depois do deploy — sem precisar de servidor dedicado.",
-          en: "GitHub Actions with maintenance mode, `composer install`, migrations, caches and post-deploy tests — no dedicated server needed.",
+          pt: "Cada nova versão é publicada e testada automaticamente, num alojamento simples e barato.",
+          en: "Each new version is published and tested automatically, on simple, low-cost hosting.",
         },
       },
       {
         title: {
-          pt: "Biblioteca de recursos gerada a partir de JSON partilhado",
-          en: "Resource library seeded from shared JSON",
+          pt: "Biblioteca de recursos partilhada",
+          en: "Shared resource library",
         },
         body: {
-          pt: "Os mesmos ficheiros JSON alimentam os seeders do backend e a app, para os recursos não divergirem.",
-          en: "The same JSON files feed the backend seeders and the app, so the resources never drift apart.",
+          pt: "A app e o sistema usam os mesmos conteúdos, para os recursos não divergirem.",
+          en: "The app and the system use the same content, so the resources never drift apart.",
         },
       },
     ],
-    results: [
-      {
-        value: "56",
-        label: { pt: "migrations no backend", en: "migrations in the backend" },
-        source: { pt: "código-fonte do projecto", en: "project source code" },
-      },
-    ],
+    results: [],
     learnings: {
-      pt: "Fiabilidade do email em produção pede um segundo canal; e CI/CD em alojamento partilhado exige muitas iterações até ficar estável.",
-      en: "Email reliability in production calls for a second channel; and CI/CD on shared hosting takes many iterations to get stable.",
+      pt: "A fiabilidade do email em produção pede um segundo canal; e a publicação automática em alojamento simples exige muitas iterações até ficar estável.",
+      en: "Email reliability in production calls for a second channel; and automated publishing on simple hosting takes many iterations to get stable.",
     },
     sdgs: [
       {
@@ -684,8 +656,8 @@ export const projects: Project[] = [
     slug: "hlink",
     name: "H-Link",
     tagline: {
-      pt: "API para referenciar pacientes entre unidades sanitárias, com filtro por camas, testes e ventiladores disponíveis.",
-      en: "An API to refer patients between health facilities, filtered by available beds, tests and ventilators.",
+      pt: "Sistema para referenciar pacientes entre unidades sanitárias, com filtro por camas, testes e ventiladores disponíveis.",
+      en: "A system to refer patients between health facilities, filtered by available beds, tests and ventilators.",
     },
     period: "2021–2022",
     status: "archived",
@@ -702,8 +674,8 @@ export const projects: Project[] = [
       en: "During COVID-19, health workers and community health agents needed to quickly find a facility with a free bed, test or ventilator, and refer the patient in a traceable way. Hospitals, clinics and pharmacies barely communicate, so people turned away in one place are sent from door to door. The idea started in 2020, when the tech team took part in a global MIT-initiated hackathon on African health systems during the pandemic.",
     },
     solution: {
-      pt: "API v1 em Laravel 8 consumida por uma app Ionic da equipa: registo e login com Sanctum, lista de unidades por país e por distância, criação da referência com os dados do paciente, e confirmação pela unidade receptora, que então vê a localização de origem e destino. Um painel permite aprovar utilizadores novos e gerir as unidades sanitárias.",
-      en: "A Laravel 8 v1 API used by the team's Ionic app: sign-up and login with Sanctum, facilities by country and distance, referral creation with patient data, and confirmation by the receiving facility, which then sees origin and destination locations. An admin panel approves new users and manages facilities.",
+      pt: "Sistema consumido pela app móvel da equipa: registo e entrada de utilizadores, lista de unidades por país e por distância, criação da referência com os dados do paciente, e confirmação pela unidade receptora, que então vê a localização de origem e destino. Um painel permite aprovar utilizadores novos e gerir as unidades sanitárias.",
+      en: "A system used by the team's mobile app: user sign-up and login, facilities by country and distance, referral creation with patient data, and confirmation by the receiving facility, which then sees origin and destination locations. An admin panel approves new users and manages facilities.",
     },
     decisions: [
       {
@@ -712,8 +684,8 @@ export const projects: Project[] = [
           en: "Only the receiving facility can confirm a referral",
         },
         body: {
-          pt: "A regra está no controlador, não só na interface: um utilizador de outra unidade não consegue aceitar a referência.",
-          en: "The rule lives in the controller, not just the UI: a user from another facility cannot accept the referral.",
+          pt: "Um utilizador de outra unidade não consegue aceitar a referência.",
+          en: "A user from another facility cannot accept the referral.",
         },
       },
       {
@@ -738,19 +710,12 @@ export const projects: Project[] = [
       },
       {
         title: {
-          pt: "Cache de modelos e queries com campos explícitos",
-          en: "Model caching and queries with explicit columns",
+          pt: "Preparado para vários países",
+          en: "Ready for several countries",
         },
         body: {
-          pt: "Cache de modelos e `select()` explícitos para manter as listas rápidas sobre o conjunto de unidades.",
-          en: "Model caching and explicit `select()` calls to keep lists fast over the facility dataset.",
-        },
-      },
-      {
-        title: { pt: "API versionada e multi-país", en: "Versioned, multi-country API" },
-        body: {
-          pt: "Prefixo `v1` e filtro por código de país, para poder crescer além de Moçambique sem mudar o contrato.",
-          en: "A `v1` prefix and a country-code filter, so it could grow beyond Mozambique without changing the contract.",
+          pt: "Filtro por país, para poder crescer além de Moçambique.",
+          en: "Filtering by country, so it could grow beyond Mozambique.",
         },
       },
     ],
@@ -762,8 +727,8 @@ export const projects: Project[] = [
       },
     ],
     learnings: {
-      pt: "Autorização por regra de negócio, optimização de queries com cache, e integração com um cliente Ionic em Android.",
-      en: "Business-rule authorisation, query optimisation with caching, and integration with an Ionic client on Android.",
+      pt: "Regras de autorização ligadas ao negócio, listas rápidas sobre muitas unidades, e integração com a app móvel.",
+      en: "Business-rule authorisation, fast lists over many facilities, and integration with the mobile app.",
     },
     sdgs: [
       {
@@ -806,8 +771,8 @@ export const projects: Project[] = [
     categories: ["community"],
     tech: ["JavaScript", "HTML/CSS"],
     role: {
-      pt: "Site de marketing e mapa público: integração com a API, cache offline, pinos por estado e PT/EN",
-      en: "Marketing site and public map: API integration, offline cache, status pins and PT/EN",
+      pt: "Site de marketing e mapa público: dados reais da comunidade, funcionamento offline, pinos por estado e PT/EN",
+      en: "Marketing site and public map: real community data, offline fallback, status pins and PT/EN",
     },
     authorship: "contributor",
     problem: {
@@ -815,48 +780,38 @@ export const projects: Project[] = [
       en: "During shortages, drivers don't know which stations have petrol or diesel, or how long the queue is. The site needed to show the community's real data, not a fixed list.",
     },
     solution: {
-      pt: "Troquei a lista de postos escrita no código por pedidos à API do Abastece, com cache no navegador e fallback offline. Acrescentei filtros por estado (com combustível, sem combustível, com fila) com pinos verdes, vermelhos e amarelos, navegação interna até ao posto e o site em português e inglês. A app Ionic e o backend Laravel/PostGIS são da equipa.",
-      en: "I replaced the hard-coded station list with requests to the Abastece API, with browser caching and an offline fallback. I added status filters (fuel, no fuel, queue) with green, red and yellow pins, in-site navigation to the station, and the site in Portuguese and English. The Ionic app and the Laravel/PostGIS backend are the team's work.",
+      pt: "Troquei a lista fixa de postos por dados reais do Abastece, guardados no navegador com alternativa offline. Acrescentei filtros por estado (com combustível, sem combustível, com fila) com pinos verdes, vermelhos e amarelos, navegação até ao posto e o site em português e inglês. A app móvel e o sistema de dados são da equipa.",
+      en: "I replaced the fixed station list with real Abastece data, saved in the browser with an offline fallback. I added status filters (fuel, no fuel, queue) with green, red and yellow pins, navigation to the station, and the site in Portuguese and English. The mobile app and the data system are the team's work.",
     },
     decisions: [
       {
         title: {
-          pt: "Sem build: HTML e JS com bibliotecas por CDN",
-          en: "No build step: HTML and JS with CDN libraries",
+          pt: "Página leve e simples de publicar",
+          en: "A light page that is simple to publish",
         },
         body: {
-          pt: "Leaflet e Ionicons carregados por CDN, sem bundler — página leve e deploy trivial.",
-          en: "Leaflet and Ionicons loaded from a CDN, no bundler — a light page and trivial deployment.",
+          pt: "Sem ferramentas pesadas: a página carrega depressa e é fácil de actualizar.",
+          en: "No heavy tooling: the page loads fast and is easy to update.",
         },
       },
       {
         title: {
-          pt: "Cache com TTL e fallback offline",
-          en: "TTL cache with an offline fallback",
+          pt: "Funciona mesmo sem rede",
+          en: "Works even without a network",
         },
         body: {
-          pt: "Os postos ficam em `localStorage` durante 10 minutos; sem rede, o mapa mostra os últimos dados em vez de ficar vazio.",
-          en: "Stations stay in `localStorage` for 10 minutes; with no network, the map shows the last data instead of going blank.",
+          pt: "Os postos ficam guardados durante 10 minutos; sem rede, o mapa mostra os últimos dados em vez de ficar vazio.",
+          en: "Stations are kept for 10 minutes; with no network, the map shows the last data instead of going blank.",
         },
       },
       {
         title: {
-          pt: "Estatísticas calculadas a partir da API",
-          en: "Stats computed from the API",
+          pt: "Estatísticas calculadas a partir de dados reais",
+          en: "Stats computed from real data",
         },
         body: {
-          pt: "Total de postos, marcas e cobertura são calculados no cliente a partir da mesma resposta, sem números escritos à mão.",
-          en: "Station totals, brands and coverage are computed client-side from the same response, with no hand-written numbers.",
-        },
-      },
-      {
-        title: {
-          pt: "Traduções por atributos `data-i18n`",
-          en: "Translations via `data-i18n` attributes",
-        },
-        body: {
-          pt: "Um objecto de traduções simples, com português forçado no primeiro carregamento.",
-          en: "A simple translations object, with Portuguese forced on first load.",
+          pt: "Total de postos, marcas e cobertura vêm dos mesmos dados do mapa, sem números escritos à mão.",
+          en: "Station totals, brands and coverage come from the same data as the map, with no hand-written numbers.",
         },
       },
     ],
@@ -869,8 +824,8 @@ export const projects: Project[] = [
       },
     ],
     learnings: {
-      pt: "Passar um site de dados estáticos para uma API real sem piorar a experiência quando a rede falha.",
-      en: "Moving a site from static data to a real API without hurting the experience when the network fails.",
+      pt: "Passar um site de dados estáticos para dados reais sem piorar a experiência quando a rede falha.",
+      en: "Moving a site from static data to real data without hurting the experience when the network fails.",
     },
     sdgs: [
       {
@@ -926,16 +881,16 @@ export const projects: Project[] = [
     slug: "c-yanga",
     name: "C-Yanga",
     tagline: {
-      pt: "App para igrejas partilharem eventos, cultos e avisos — escrevi toda a API.",
-      en: "An app for churches to share events, services and notices — I wrote the whole API.",
+      pt: "App para igrejas partilharem eventos, cultos e avisos — escrevi todo o sistema de apoio.",
+      en: "An app for churches to share events, services and notices — I wrote the whole supporting system.",
     },
     period: "2020–2021",
     status: "archived",
     categories: ["community"],
     tech: ["Laravel", "PHP", "MySQL", "Docker", "Ionic", "Angular", "Azure DevOps"],
     role: {
-      pt: "Autor da API Laravel; a app móvel é da equipa",
-      en: "Author of the Laravel API; the mobile app is the team's",
+      pt: "Autor do sistema de apoio; a app móvel é da equipa",
+      en: "Author of the supporting system; the mobile app is the team's",
     },
     authorship: "contributor",
     client: "EQUIP Moçambique",
@@ -944,47 +899,56 @@ export const projects: Project[] = [
       en: "Churches share schedules, events and notices in scattered ways, on paper and in message groups. Some members don't have a smartphone.",
     },
     solution: {
-      pt: "Escrevi a API que alimenta a app Ionic da equipa, criada no contexto do #HACK2020: igrejas, actividades, links úteis e horários de cultos, com login social e autenticação por token. Cada recurso tem um campo para envio por SMS, preparado para quem não tem internet.",
-      en: "I wrote the API behind the team's Ionic app, created during #HACK2020: churches, activities, useful links and service times, with social login and token authentication. Each resource has a field for SMS delivery, prepared for people without internet.",
+      pt: "Escrevi o sistema que alimenta a app móvel da equipa, criada no contexto do #HACK2020: igrejas, actividades, links úteis e horários de cultos, com entrada por conta social. Cada recurso tem um campo para envio por SMS, preparado para quem não tem internet.",
+      en: "I wrote the system behind the team's mobile app, created during #HACK2020: churches, activities, useful links and service times, with social sign-in. Each resource has a field for SMS delivery, prepared for people without internet.",
     },
     decisions: [
       {
         title: {
-          pt: "Troca de Passport por Sanctum",
-          en: "Switching from Passport to Sanctum",
+          pt: "Autenticação simplificada a meio do projecto",
+          en: "Simpler sign-in approach midway",
         },
         body: {
-          pt: "A meio do projecto passei para Sanctum: tokens pessoais mais simples bastavam para uma app móvel.",
-          en: "Midway I moved to Sanctum: simpler personal tokens were enough for a mobile app.",
-        },
-      },
-      {
-        title: { pt: "Login social com Socialite", en: "Social login with Socialite" },
-        body: {
-          pt: "Rotas de redirect/callback por provider, a par do login Google da app.",
-          en: "Redirect/callback routes per provider, matching the app's Google sign-in.",
+          pt: "Passei para um método de acesso mais simples, que bastava para uma app móvel.",
+          en: "I moved to a simpler access method, which was enough for a mobile app.",
         },
       },
       {
-        title: { pt: "UUID para identificar igrejas", en: "UUIDs to identify churches" },
+        title: {
+          pt: "Entrada com conta social",
+          en: "Social sign-in",
+        },
         body: {
-          pt: "Cada igreja tem uma chave aleatória para ser partilhada sem expor IDs sequenciais.",
-          en: "Each church has a random key so it can be shared without exposing sequential IDs.",
+          pt: "Entrada com contas de redes sociais, a par do login Google da app.",
+          en: "Sign-in with social accounts, matching the app's Google sign-in.",
         },
       },
       {
-        title: { pt: "SMS preparado mas adiado", en: "SMS prepared but deferred" },
+        title: {
+          pt: "Identificadores aleatórios para igrejas",
+          en: "Random identifiers for churches",
+        },
         body: {
-          pt: "O campo `sms` existe nos modelos e a integração Twilio ficou pronta a ligar — adiei o custo do SMS até haver utilização real.",
-          en: "The `sms` field exists in the models and the Twilio integration was ready to switch on — I deferred SMS costs until there was real usage.",
+          pt: "Cada igreja tem uma chave aleatória para ser partilhada sem expor números sequenciais.",
+          en: "Each church has a random key so it can be shared without exposing sequential numbers.",
+        },
+      },
+      {
+        title: {
+          pt: "SMS preparado mas adiado",
+          en: "SMS prepared but deferred",
+        },
+        body: {
+          pt: "O envio por SMS ficou pronto a ligar — adiei o custo até haver utilização real.",
+          en: "SMS delivery was ready to switch on — I deferred the cost until there was real usage.",
         },
       },
     ],
     results: [
     ],
     learnings: {
-      pt: "A minha primeira API Laravel completa com autenticação por token e OAuth social, feita em equipa com PRs no Azure DevOps.",
-      en: "My first complete Laravel API with token auth and social OAuth, built as a team with PRs on Azure DevOps.",
+      pt: "O meu primeiro sistema completo de apoio a uma app, com contas de utilizador e entrada social, feito em equipa.",
+      en: "My first complete supporting system for an app, with user accounts and social sign-in, built as a team.",
     },
     images: [],
     links: [],
@@ -1014,42 +978,35 @@ export const projects: Project[] = [
       en: "Make basic public-health information accessible: common diseases, prevention and basic care, in a simple app for anyone.",
     },
     solution: {
-      pt: "Um painel Laravel com Craftable para gerir doenças (causas, sintomas, prevenção, tratamento), dicas de saúde e informações, com uma API pública mínima. A app Ionic tem três separadores — Doenças, Dicas de Saúde e Sobre — com cartões e detalhe em modal. Trabalho de Conclusão de Curso (TCC) na Universidade Zambeze.",
-      en: "A Laravel panel built with Craftable to manage diseases (causes, symptoms, prevention, treatment), health tips and information, with a minimal public API. The Ionic app has three tabs — Diseases, Health Tips and About — with cards and modal detail views. Final-year project (TCC) at Universidade Zambeze.",
+      pt: "Um painel de gestão para editar doenças (causas, sintomas, prevenção, tratamento), dicas de saúde e informações, com acesso público mínimo aos conteúdos. A app tem três separadores — Doenças, Dicas de Saúde e Sobre — com cartões e detalhe de cada tema. Trabalho de Conclusão de Curso (TCC) na Universidade Zambeze.",
+      en: "A management panel to edit diseases (causes, symptoms, prevention, treatment), health tips and information, with minimal public access to the content. The app has three tabs — Diseases, Health Tips and About — with cards and detail for each topic. Final-year project (TCC) at Universidade Zambeze.",
     },
     decisions: [
       {
         title: {
-          pt: "Conteúdo servido como JSON estático no GitHub Pages",
-          en: "Content served as static JSON on GitHub Pages",
+          pt: "Conteúdo publicado como ficheiros estáticos",
+          en: "Content published as static files",
         },
         body: {
-          pt: "A app lê ficheiros JSON publicados no GitHub Pages; o painel serve para editar e exportar. Não é preciso um servidor em produção e o alojamento custa zero.",
-          en: "The app reads JSON files published on GitHub Pages; the panel is for editing and exporting. No production server is needed and hosting costs nothing.",
+          pt: "A app lê conteúdos publicados online; o painel serve para os editar e exportar. Não é preciso um servidor em produção e o alojamento custa zero.",
+          en: "The app reads content published online; the panel is for editing and exporting it. No production server is needed and hosting costs nothing.",
         },
       },
       {
         title: {
-          pt: "Painel gerado com Craftable",
-          en: "Admin panel generated with Craftable",
+          pt: "Painel pronto a usar para ganhar tempo",
+          en: "Ready-made panel to save time",
         },
         body: {
-          pt: "CRUDs, permissões e media gerados pelo admin-generator, para concentrar o tempo no conteúdo e na app.",
-          en: "CRUDs, permissions and media generated by the admin-generator, to spend the time on content and the app.",
+          pt: "Gestão de conteúdos, permissões e imagens gerada automaticamente, para concentrar o tempo no conteúdo e na app.",
+          en: "Content management, permissions and images generated automatically, to spend the time on content and the app.",
         },
       },
       {
         title: {
-          pt: "API mínima com campos explícitos",
-          en: "Minimal API with explicit fields",
+          pt: "Painel em português",
+          en: "Panel in Portuguese",
         },
-        body: {
-          pt: "Rotas curtas com `select()` dos campos expostos, para não publicar colunas internas.",
-          en: "Short routes that `select()` the exposed fields, so internal columns aren't published.",
-        },
-      },
-      {
-        title: { pt: "Painel traduzido para português", en: "Panel translated to Portuguese" },
         body: {
           pt: "O painel foi traduzido para português para quem edita o conteúdo.",
           en: "The panel was translated into Portuguese for the people editing content.",
@@ -1061,14 +1018,14 @@ export const projects: Project[] = [
         value: "8 + 8",
         label: { pt: "doenças e dicas de saúde publicadas", en: "diseases and health tips published" },
         source: {
-          pt: "doencas.json e informacoes.json no GitHub Pages, 30 Set 2026",
-          en: "doencas.json and informacoes.json on GitHub Pages, 30 Sep 2026",
+          pt: "doenças e dicas de saúde publicadas online, 30 Set 2026",
+          en: "diseases and health tips published online, 30 Sep 2026",
         },
       },
     ],
     learnings: {
-      pt: "Para um projecto académico, JSON estático em vez de uma API em produção foi a escolha mais simples e barata de manter.",
-      en: "For an academic project, static JSON instead of a production API was the simplest and cheapest option to maintain.",
+      pt: "Para um projecto académico, publicar o conteúdo como ficheiros estáticos em vez de manter um servidor foi a escolha mais simples e barata.",
+      en: "For an academic project, publishing the content as static files instead of running a server was the simplest and cheapest option to maintain.",
     },
     sdgs: [
       {
@@ -1129,8 +1086,8 @@ export const projects: Project[] = [
     categories: ["community"],
     tech: ["HTML/CSS", "Bootstrap", "JavaScript"],
     role: {
-      pt: "Montagem da base do protótipo, páginas de registo, tradução e integração dos PRs da equipa",
-      en: "Set up the prototype base, registration pages, translation and merging the team's PRs",
+      pt: "Montagem da base do protótipo, páginas de registo, tradução e integração do trabalho da equipa",
+      en: "Set up the prototype base, registration pages, translation and merging the team's work",
     },
     authorship: "main",
     problem: {
@@ -1138,39 +1095,38 @@ export const projects: Project[] = [
       en: "Vulnerable people and churches or institutions lack an organised channel to publish concrete needs, and donors don't know where to help with confidence.",
     },
     solution: {
-      pt: "Em três dias, com dois colegas, construímos um protótipo navegável em HTML e Bootstrap. Adaptei o template base e fiz as páginas de registo de doador e de igreja/instituição, traduzi o conteúdo para português e integrei os PRs da equipa. Os colegas fizeram o login, o menu e os links de doação.",
-      en: "In three days, with two colleagues, we built a clickable HTML and Bootstrap prototype. I adapted the base template and built the donor and church/institution registration pages, translated the content to Portuguese and merged the team's PRs. My colleagues built login, the menu and donation links.",
+      pt: "Em três dias, com dois colegas, construímos um protótipo navegável. Adaptei o modelo base e fiz as páginas de registo de doador e de igreja/instituição, traduzi o conteúdo para português e integrei o trabalho da equipa. Os colegas fizeram o login, o menu e os links de doação.",
+      en: "In three days, with two colleagues, we built a clickable prototype. I adapted the base template and built the donor and church/institution registration pages, translated the content to Portuguese and merged the team's work. My colleagues built login, the menu and donation links.",
     },
     decisions: [
       {
-        title: { pt: "Três perfis de registo", en: "Three registration profiles" },
+        title: {
+          pt: "Três perfis de registo",
+          en: "Three registration profiles",
+        },
         body: {
           pt: "Doador (com província e tipo de doador), igreja/instituição e solicitante de ajuda, cada um com o seu formulário.",
           en: "Donor (with province and donor type), church/institution and help requester, each with its own form.",
         },
       },
       {
-        title: { pt: "Adaptado a Moçambique", en: "Adapted to Mozambique" },
+        title: {
+          pt: "Adaptado a Moçambique",
+          en: "Adapted to Mozambique",
+        },
         body: {
-          pt: "Campo de província, telefone +258 e textos em português.",
-          en: "Province field, +258 phone numbers and Portuguese copy.",
+          pt: "Campo de província, telefone moçambicano e textos em português.",
+          en: "Province field, Mozambican phone numbers and Portuguese copy.",
         },
       },
       {
         title: {
-          pt: "Template gratuito + Bootstrap para ganhar tempo",
-          en: "Free template + Bootstrap to save time",
+          pt: "Modelo gratuito para ganhar tempo",
+          en: "Free template to save time",
         },
         body: {
-          pt: "Com três dias, partir de um template permitiu gastar o tempo nos fluxos de registo.",
+          pt: "Com três dias, partir de um modelo permitiu gastar o tempo nos fluxos de registo.",
           en: "With three days, starting from a template let us spend the time on the registration flows.",
-        },
-      },
-      {
-        title: { pt: "Branches e PRs numa equipa de 3", en: "Branches and PRs in a team of 3" },
-        body: {
-          pt: "Cada pessoa trabalhou no seu ramo e eu integrei as alterações por PR.",
-          en: "Each person worked on their own branch and I merged changes through PRs.",
         },
       },
     ],
@@ -1249,8 +1205,8 @@ export const projects: Project[] = [
     decisions: [
       {
         title: {
-          pt: "Multi-hospital por `hospital_id`",
-          en: "Multi-hospital via `hospital_id`",
+          pt: "Vários hospitais, dados separados",
+          en: "Several hospitals, separate data",
         },
         body: {
           pt: "Cada hospital vê só os seus dados; o nível central não pertence a nenhum hospital. (Proposta no documento.)",
@@ -1269,12 +1225,12 @@ export const projects: Project[] = [
       },
       {
         title: {
-          pt: "QR com hash em vez de dados em claro",
-          en: "Hashed QR instead of plain data",
+          pt: "Cartão digital sem dados pessoais visíveis",
+          en: "Digital card with no visible personal data",
         },
         body: {
-          pt: "O cartão digital não expõe dados pessoais no código QR. (Proposta no documento.)",
-          en: "The digital card doesn't expose personal data in the QR code. (Proposed in the document.)",
+          pt: "O código QR do cartão não expõe dados pessoais. (Proposta no documento.)",
+          en: "The card's QR code doesn't expose personal data. (Proposed in the document.)",
         },
       },
       {
@@ -1351,8 +1307,8 @@ export const projects: Project[] = [
     slug: "kukanela",
     name: "Kukanela",
     tagline: {
-      pt: "Ideia de app para apoiar a comunicação em língua gestual moçambicana; chegou a um esqueleto Ionic.",
-      en: "An app idea to support communication in Mozambican sign language; it reached an Ionic scaffold.",
+      pt: "Ideia de app para apoiar a comunicação em língua gestual moçambicana; chegou a um esqueleto da app.",
+      en: "An app idea to support communication in Mozambican sign language; it reached an app scaffold.",
     },
     period: "2021–2022",
     status: "prototype",
@@ -1369,8 +1325,8 @@ export const projects: Project[] = [
       en: "Everyday communication between hearing people and deaf people who use Mozambican sign language is hard, and few digital tools support it.",
     },
     solution: {
-      pt: "O repositório tem o esqueleto de uma app Ionic/Angular com três separadores, feito por um colega. Existe também um vídeo de apresentação do conceito (2022). A tradução entre português e língua gestual não chegou a ser implementada.",
-      en: "The repository holds an Ionic/Angular app scaffold with three tabs, built by a colleague. There is also a concept video (2022). Translation between Portuguese and sign language was never implemented.",
+      pt: "O repositório tem o esqueleto de uma app com três separadores, feito por um colega. Existe também um vídeo de apresentação do conceito (2022). A tradução entre português e língua gestual não chegou a ser implementada.",
+      en: "The repository holds an app scaffold with three tabs, built by a colleague. There is also a concept video (2022). Translation between Portuguese and sign language was never implemented.",
     },
     decisions: [],
     results: [],

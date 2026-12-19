@@ -82,8 +82,8 @@ export const EXPERIENCE: ExperienceItem[] = [
         en: "99 releases shipped between April 2021 and September 2026, with a PT/EN changelog visible to customers.",
       },
       {
-        pt: "Mais de 55 000 produtores digitalizados em 7 províncias e 9 cadeias de valor (metade mulheres), mais de 10 000 insumos distribuídos e rastreados e até US$ 1,7 milhões em pagamentos acumulados aos produtores, registados no FAMS.",
-        en: "More than 55,000 farmers digitised across 7 provinces and 9 value chains (half of them women), over 10,000 inputs distributed and tracked, and up to US$1.7 million in cumulative payments to farmers, recorded in FAMS.",
+        pt: "Mais de 68 000 produtores registados em 15 agronegócios com o FAMS instalado, em 9 cadeias de valor, e mais de US$ 2 milhões pagos aos produtores, registados no FAMS (Dez 2026).",
+        en: "More than 68,000 farmers registered across 15 agribusinesses running FAMS, in 9 value chains, and more than US$2 million paid to farmers, recorded in FAMS (Dec 2026).",
       },
       {
         pt: "Contribui para os ODS 2, 8, 9 e 12 (e, de forma complementar, 1, 5, 10 e 16): produtividade e rendimento dos pequenos produtores, pagamentos transparentes, cadeias de valor digitais e rastreabilidade do produtor à indústria.",
@@ -136,7 +136,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       pt: "Especialista Técnico Nacional em Digitalização",
       en: "National Short-Term Expert for Digitalisation",
     },
-    period: { pt: "Out 2025 – Jul 2026", en: "Oct 2025 – Jul 2026" },
+    period: { pt: "Out 2025 – Dez 2026", en: "Oct 2025 – Dec 2026" },
     bullets: [
       {
         pt: "Coordenação da implementação do FAMS nas empresas apoiadas pela NIRAS no VaMoz Competir, um projecto da GIZ encomendado pelo BMZ e cofinanciado pela UE.",
@@ -261,37 +261,45 @@ export const AWARDS: { title: L; issuer: string; date: L; place: L }[] = [
 
 /** "Now" page. Each item is backed by recent dated activity (`evidence`). */
 export const NOW = {
-  updated: "2026-10-08",
+  updated: "2026-12-19",
   items: [
     {
-      title: { pt: "FAMS — novo website e FAMS Mahala (freemium)", en: "FAMS — new website and FAMS Mahala (freemium)" },
+      title: { pt: "FAMS — novo website, Mahala e programas de desenvolvimento", en: "FAMS — new website, Mahala and development programmes" },
       body: {
-        pt: "Trabalho contínuo no FAMS, agora focado no lançamento do novo website do FAMS e da plataforma freemium FAMS Mahala, o plano gratuito multi-empresa com caminho para planos pagos.",
-        en: "Ongoing work on FAMS, now focused on launching the new FAMS website and the freemium FAMS Mahala platform, the free multi-tenant plan with a path to paid plans.",
+        pt: "O novo website do FAMS está no ar desde 27 de Outubro, com estudos de caso (OLIMAX, MHC e SAM) e, desde 18 de Dezembro, uma secção para agências e doadores: estudo de viabilidade, integração com sistemas existentes, painéis à medida e relatórios de M&E. O FAMS Mahala, o plano gratuito multi-empresa, já está no Google Play.",
+        en: "The new FAMS website has been live since 27 October, with case studies (OLIMAX, MHC and SAM) and, since 18 December, a section for agencies and donors: feasibility study, integration with existing systems, custom dashboards and M&E reports. FAMS Mahala, the free multi-tenant plan, is now on Google Play.",
       },
-      evidence: { pt: "em curso, Out 2026", en: "in progress, Oct 2026" },
+      evidence: { pt: "site no ar a 27 Out 2026; secção de programas a 18 Dez 2026", en: "site live 27 Oct 2026; programmes section 18 Dec 2026" },
     },
     {
-      title: { pt: "FAMS na MHC — em produção e no terreno", en: "FAMS at MHC — in production and in the field" },
+      title: { pt: "FAMS — versões 118 a 120", en: "FAMS — releases 118 to 120" },
       body: {
-        pt: "O FAMS na Mozambique Honey Company (Eco-Micaia) já está em produção, em fase de deployment e uso efectivo no campo: cada balde ligado ao apicultor na compra e seguido até à garrafa. Falta apenas rever a parte de stock e controlo de produção na fábrica.",
-        en: "FAMS at Mozambique Honey Company (Eco-Micaia) is already in production, being deployed and used in the field: each bucket linked to the beekeeper at purchase and followed to the bottle. Only stock and factory production control are still under review.",
+        pt: "Página pública de rastreabilidade do mel por número de lote, com a marca do cliente; painel de impacto com um bloco \"Precisa de atenção\"; ecrã para acompanhar a sincronização dos agentes; compras de campo com vários produtos; importação de produtores com barra de progresso; e modo escuro.",
+        en: "A public honey traceability page by batch number, with the client's branding; an impact dashboard with a \"Needs attention\" block; a screen to follow agent syncs; multi-product field purchases; farmer import with a progress bar; and dark mode.",
       },
-      evidence: { pt: "missão na MHC 21–24 Set 2026; v114 a 29 Set 2026", en: "MHC mission 21–24 Sep 2026; v114 on 29 Sep 2026" },
+      evidence: { pt: "versões publicadas de 28 Out a 10 Dez 2026", en: "releases shipped 28 Oct – 10 Dec 2026" },
+    },
+    {
+      title: { pt: "VaMoz Competir (NIRAS/GIZ) — consultoria concluída", en: "VaMoz Competir (NIRAS/GIZ) — consultancy completed" },
+      body: {
+        pt: "Terminou a 15 de Dezembro de 2026 a consultoria como Especialista Técnico Nacional em Digitalização, em que coordenei a implementação do FAMS nas empresas apoiadas pela NIRAS.",
+        en: "My consultancy as National Short-Term Expert for Digitalisation, coordinating the FAMS rollout to the companies supported by NIRAS, ended on 15 December 2026.",
+      },
+      evidence: { pt: "fim a 15 Dez 2026", en: "ended 15 Dec 2026" },
     },
     {
       title: { pt: "SIGA — sistema académico do Instituto Politécnico Planalto", en: "SIGA — academic system for Instituto Politécnico Planalto" },
       body: {
-        pt: "Modernizar um sistema PHP herdado: segurança, testes automáticos às facturas e propinas, migração para utf8mb4 e deploy em Coolify.",
-        en: "Modernising an inherited PHP system: security, automated tests for invoices and fees, utf8mb4 migration and a Coolify deploy.",
+        pt: "Depois da modernização do sistema herdado, novas funcionalidades: painel estratégico para a direcção, arquivo de estudantes, melhorias na matrícula online, modo escuro e um novo visual do SIGA, do portal do estudante e do site institucional.",
+        en: "After modernising the inherited system, new features: a strategic dashboard for the board, a student archive, online enrolment improvements, dark mode and a refreshed look for SIGA, the student portal and the institute's website.",
       },
-      evidence: { pt: "actualização a 29 Set 2026", en: "updated on 29 Sep 2026" },
+      evidence: { pt: "versão 1.12 a 12 Dez 2026", en: "version 1.12 on 12 Dec 2026" },
     },
     {
       title: { pt: "JURIS — Juris Bot no WhatsApp", en: "JURIS — Juris Bot on WhatsApp" },
       body: {
-        pt: "Supervisão da equipa técnica que mantém o JURIS em produção, agora com o Juris Bot, um novo sistema de chat no WhatsApp lançado a 30 de Setembro de 2026.",
-        en: "Supervising the technical team that keeps JURIS in production, now with Juris Bot, a new chat system on WhatsApp launched on 30 September 2026.",
+        pt: "Supervisão da equipa técnica que mantém o JURIS em produção, agora com o Juris Bot, um sistema de chat no WhatsApp lançado a 30 de Setembro de 2026.",
+        en: "Supervising the technical team that keeps JURIS in production, now with Juris Bot, a chat system on WhatsApp launched on 30 September 2026.",
       },
       evidence: { pt: "lançamento a 30 Set 2026", en: "launched on 30 Sep 2026" },
     },

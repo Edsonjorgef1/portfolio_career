@@ -14,8 +14,8 @@ export const projects: Project[] = [
     categories: ["govtech"],
     tech: ["Laravel", "PHP", "MySQL", "Vue", "Inertia.js", "Tailwind CSS"],
     role: {
-      pt: "Programador full-stack e maior contribuidor da equipa (atribuição automática, notificações, login, perfis, frontend)",
-      en: "Full-stack developer and largest contributor on the team (automatic assignment, notifications, login, roles, frontend)",
+      pt: "Programador e maior contribuidor da equipa (atribuição automática, notificações, acesso, perfis, ecrãs)",
+      en: "Developer and largest contributor on the team (automatic assignment, notifications, access, roles, screens)",
     },
     authorship: "main",
     client: "FUNAE – Fundo de Energia, FP",
@@ -25,8 +25,8 @@ export const projects: Project[] = [
       en: "FUNAE's Enabel-funded energy projects require a formal grievance redress mechanism (GRM). Submissions, identified or anonymous, had to be recorded, routed to the right team, tracked against deadlines and reported to management.",
     },
     solution: {
-      pt: "Aplicação Laravel 12 + Inertia + Vue 3 desenvolvida por uma equipa da TechSolutions. Escrevi o serviço de atribuição automática, o serviço de notificações, o login multicanal, o perfil de Gestor Adjunto e grande parte dos painéis em Vue. Colegas fizeram o esqueleto inicial, os prazos legais e o pipeline de CI/CD.",
-      en: "A Laravel 12 + Inertia + Vue 3 application built by a TechSolutions team. I wrote the automatic assignment service, the notification service, multichannel login, the Deputy Manager role and much of the Vue dashboards. Colleagues built the initial scaffold, the legal deadlines and the CI/CD pipeline.",
+      pt: "Aplicação web desenvolvida por uma equipa da TechSolutions. Fiz a atribuição automática, as notificações, o acesso por vários meios, o perfil de Gestor Adjunto e grande parte dos painéis. Colegas fizeram a base inicial, os prazos legais e a verificação automática da qualidade.",
+      en: "A web application built by a TechSolutions team. I did the automatic assignment, the notifications, multichannel access, the Deputy Manager role and much of the dashboards. Colleagues built the initial base, the legal deadlines and the automated quality checks.",
     },
     decisions: [
       {
@@ -41,22 +41,22 @@ export const projects: Project[] = [
       },
       {
         title: {
-          pt: "Observer que nunca bloqueia a submissão",
-          en: "An observer that never blocks the submission",
+          pt: "Uma falha nunca impede a submissão",
+          en: "A failure never blocks a submission",
         },
         body: {
-          pt: "Ao criar uma submissão, o observer regista o histórico, notifica e tenta a atribuição, cada passo isolado em try/catch. Uma falha de email ou de atribuição não impede o cidadão de submeter.",
-          en: "When a submission is created, the observer logs history, notifies and attempts assignment, each step isolated in try/catch. An email or assignment failure never stops the citizen from submitting.",
+          pt: "Ao criar uma submissão, o sistema regista o histórico, notifica e tenta a atribuição, cada passo isolado dos outros. Uma falha de email ou de atribuição não impede o cidadão de submeter.",
+          en: "When a submission is created, the system logs history, notifies and attempts assignment, each step isolated from the others. An email or assignment failure never stops the citizen from submitting.",
         },
       },
       {
         title: {
-          pt: "Máquina de estados explícita",
-          en: "Explicit state machine",
+          pt: "Percurso claro de cada reclamação",
+          en: "A clear path for every complaint",
         },
         body: {
-          pt: "submetida → em análise → atribuída → em progresso → pendente de aprovação → resolvida/rejeitada/fechada. O técnico pede a conclusão e o gestor aprova ou devolve.",
-          en: "submitted → under review → assigned → in progress → pending approval → resolved/rejected/closed. The officer requests closure and the manager approves or sends it back.",
+          pt: "Submetida, em análise, atribuída, em progresso, pendente de aprovação e, por fim, resolvida, rejeitada ou fechada. O técnico pede a conclusão e o gestor aprova ou devolve.",
+          en: "Submitted, under review, assigned, in progress, pending approval and finally resolved, rejected or closed. The officer requests closure and the manager approves or sends it back.",
         },
       },
       {
@@ -65,18 +65,8 @@ export const projects: Project[] = [
           en: "Notifications with a log and retries",
         },
         body: {
-          pt: "Cada envio fica numa tabela própria; um comando agendado volta a tentar as notificações falhadas.",
-          en: "Every send is stored in its own table; a scheduled command retries failed notifications.",
-        },
-      },
-      {
-        title: {
-          pt: "Paginação no servidor testada com dados de carga",
-          en: "Server-side pagination tested with load data",
-        },
-        body: {
-          pt: "O painel do gestor passou a paginar no servidor, validado com um seeder de 500 utentes, 20 técnicos e 2 000 reclamações.",
-          en: "The manager dashboard moved to server-side pagination, checked against a seeder with 500 citizens, 20 officers and 2,000 complaints.",
+          pt: "Cada envio fica registado e as notificações falhadas são enviadas de novo automaticamente.",
+          en: "Every send is recorded and failed notifications are automatically sent again.",
         },
       },
     ],
@@ -87,19 +77,14 @@ export const projects: Project[] = [
         source: { pt: "código-fonte do projecto", en: "project source code" },
       },
       {
-        value: "214",
-        label: { pt: "componentes Vue na aplicação", en: "Vue components in the application" },
-        source: { pt: "contagem de ficheiros em resources/js", en: "file count in resources/js" },
-      },
-      {
         value: "9",
-        label: { pt: "tipos de email transaccional", en: "transactional email types" },
+        label: { pt: "tipos de mensagens automáticas por email", en: "types of automatic email messages" },
         source: { pt: "código-fonte do projecto", en: "project source code" },
       },
     ],
     learnings: {
-      pt: "Numa equipa de nove programadores no mesmo repositório, issues numeradas e uma divisão clara de áreas valem mais do que qualquer ferramenta. E uma regra de atribuição simples, com saída para um humano, é mais fácil de explicar ao cliente do que um algoritmo sofisticado.",
-      en: "With nine developers in one repository, numbered issues and clear ownership of areas matter more than any tool. And a simple assignment rule with a way out to a human is easier to explain to a client than a clever algorithm.",
+      pt: "Numa equipa de nove programadores, tarefas numeradas e uma divisão clara de áreas valem mais do que qualquer ferramenta. E uma regra de atribuição simples, com saída para um humano, é mais fácil de explicar ao cliente do que um algoritmo sofisticado.",
+      en: "With nine developers, numbered tasks and clear ownership of areas matter more than any tool. And a simple assignment rule with a way out to a human is easier to explain to a client than a clever algorithm.",
     },
     sdgs: [
       {
@@ -188,8 +173,8 @@ export const projects: Project[] = [
             en: "FUNAE – Fundo de Energia runs electrification projects funded by Enabel. The funder requires a grievance redress mechanism (GRM): anyone affected by a project must be able to complain, and the complaint must be answered within set deadlines.",
           },
           {
-            pt: "A TechSolutions ganhou o desenvolvimento e formou uma equipa de nove programadores. Abri o repositório com a documentação, os milestones e as issues, e fui o programador com mais trabalho entregue entre Novembro de 2025 e Abril de 2026.",
-            en: "TechSolutions won the development contract and put together a team of nine developers. I opened the repository with the documentation, milestones and issues, and was the developer who delivered the most work between November 2025 and April 2026.",
+            pt: "A TechSolutions ganhou o desenvolvimento e formou uma equipa de nove programadores. Organizei a documentação e o plano de tarefas, e fui o programador com mais trabalho entregue entre Novembro de 2025 e Abril de 2026.",
+            en: "TechSolutions won the development contract and put together a team of nine developers. I organised the documentation and the task plan, and was the developer who delivered the most work between November 2025 and April 2026.",
           },
         ],
       },
@@ -197,12 +182,12 @@ export const projects: Project[] = [
         heading: { pt: "O percurso de uma reclamação", en: "The life of a complaint" },
         paragraphs: [
           {
-            pt: "O cidadão escolhe se se identifica ou fica anónimo, descreve o caso e anexa evidências. O sistema gera uma referência pública no formato GRM-AAAA-XXXXXXXX para ele acompanhar o estado.",
-            en: "The citizen chooses to be identified or anonymous, describes the case and attaches evidence. The system generates a public reference in the GRM-YYYY-XXXXXXXX format so they can track its status.",
+            pt: "O cidadão escolhe se se identifica ou fica anónimo, descreve o caso e anexa evidências. O sistema gera uma referência pública para ele acompanhar o estado.",
+            en: "The citizen chooses to be identified or anonymous, describes the case and attaches evidence. The system generates a public reference so they can track its status.",
           },
           {
-            pt: "A partir daí a submissão passa por estados explícitos: em análise, atribuída, em progresso, pendente de aprovação e, por fim, resolvida, rejeitada ou fechada. O técnico não fecha sozinho: pede a conclusão e o gestor aprova ou devolve. Cada mudança fica no histórico da submissão.",
-            en: "From there the submission moves through explicit states: under review, assigned, in progress, pending approval and finally resolved, rejected or closed. The officer cannot close it alone: they request closure and the manager approves or sends it back. Every change is kept in the submission's history.",
+            pt: "A partir daí a submissão passa por etapas claras: em análise, atribuída, em progresso, pendente de aprovação e, por fim, resolvida, rejeitada ou fechada. O técnico não fecha sozinho: pede a conclusão e o gestor aprova ou devolve. Cada mudança fica no histórico da submissão.",
+            en: "From there the submission moves through clear stages: under review, assigned, in progress, pending approval and finally resolved, rejected or closed. The officer cannot close it alone: they request closure and the manager approves or sends it back. Every change is kept in the submission's history.",
           },
         ],
       },
@@ -210,25 +195,25 @@ export const projects: Project[] = [
         heading: { pt: "Atribuição automática: uma regra de capacidade", en: "Automatic assignment: a capacity rule" },
         paragraphs: [
           {
-            pt: "Escrevi o serviço que decide quem trata cada submissão. Não é um algoritmo complexo, e isso foi intencional. Procura um técnico do mesmo projecto, disponível, cuja carga actual mais o peso da nova submissão caiba na capacidade e que esteja abaixo de 50% dela. Se houver, atribui dentro de uma transacção e dispara um evento para notificar.",
-            en: "I wrote the service that decides who handles each submission. It is not a complex algorithm, on purpose. It looks for an available officer on the same project whose current workload plus the new submission's weight fits their capacity, and who is below 50% of it. If there is one, it assigns inside a transaction and fires an event to send notifications.",
+            pt: "Fiz a parte que decide quem trata cada submissão. Não é um algoritmo complexo, e isso foi intencional. Procura um técnico do mesmo projecto, disponível, cuja carga actual mais o peso da nova submissão caiba na capacidade e que esteja abaixo de 50% dela. Se houver, atribui e notifica.",
+            en: "I built the part that decides who handles each submission. It is not a complex algorithm, on purpose. It looks for an available officer on the same project whose current workload plus the new submission's weight fits their capacity, and who is below 50% of it. If there is one, it assigns and notifies.",
           },
           {
-            pt: "Se ninguém cumpre a regra, a submissão fica \"em análise\" e vai para o gestor. Preferimos uma decisão humana a encher a fila de quem já está ocupado. Dois comandos agendados completam o serviço: um tenta atribuir as submissões pendentes e outro reequilibra a carga.",
-            en: "If nobody meets the rule, the submission stays \"under review\" and goes to the manager. We preferred a human decision to piling work on someone who is already busy. Two scheduled commands complete the service: one retries pending submissions and the other rebalances workload.",
+            pt: "Se ninguém cumpre a regra, a submissão fica \"em análise\" e vai para o gestor. Preferimos uma decisão humana a encher a fila de quem já está ocupado. Duas tarefas automáticas completam a regra: uma tenta atribuir as submissões pendentes e outra reequilibra a carga.",
+            en: "If nobody meets the rule, the submission stays \"under review\" and goes to the manager. We preferred a human decision to piling work on someone who is already busy. Two automatic tasks complete the rule: one retries pending submissions and the other rebalances workload.",
           },
         ],
       },
       {
-        heading: { pt: "Notificações e login multicanal", en: "Notifications and multichannel login" },
+        heading: { pt: "Notificações e acesso por vários meios", en: "Notifications and multichannel access" },
         paragraphs: [
           {
-            pt: "O serviço de notificações envia emails ao técnico e ao gestor na atribuição e no pedido de conclusão, com nove modelos de email. Cada envio fica registado, e um comando volta a tentar os que falharam. A integração de SMS ficou por fazer.",
-            en: "The notification service emails the officer and the manager on assignment and on closure requests, using nine email templates. Every send is logged, and a command retries the failed ones. SMS integration was left for later.",
+            pt: "O sistema envia emails ao técnico e ao gestor na atribuição e no pedido de conclusão, com nove tipos de mensagem. Cada envio fica registado, e os que falharam são enviados de novo. A integração de SMS ficou por fazer.",
+            en: "The system emails the officer and the manager on assignment and on closure requests, with nine message types. Every send is logged, and failed ones are sent again. SMS integration was left for later.",
           },
           {
-            pt: "Muitos utentes não usam email. O login aceita email, telefone ou nome de utilizador, detecta qual foi escrito e normaliza o número de telefone antes de o procurar.",
-            en: "Many citizens do not use email. The login accepts an email, a phone number or a username, detects which one was typed and normalises the phone number before looking it up.",
+            pt: "Muitos utentes não usam email. Por isso o acesso aceita email, telefone ou nome de utilizador, e reconhece qual foi escrito.",
+            en: "Many citizens do not use email. So sign-in accepts an email, a phone number or a username, and recognises which one was typed.",
           },
         ],
       },
@@ -236,12 +221,12 @@ export const projects: Project[] = [
         heading: { pt: "Perfis e permissões", en: "Roles and permissions" },
         paragraphs: [
           {
-            pt: "O acesso usa spatie/laravel-permission com sete papéis: Utente, Técnico, Gestor, Gestor Adjunto, Director, PCA e Admin. Criei o perfil de Gestor Adjunto de ponta a ponta (migração, seeders, controladores, middleware e ecrãs) e juntei os antigos Super Admin e Admin num só papel.",
-            en: "Access uses spatie/laravel-permission with seven roles: Citizen, Officer, Manager, Deputy Manager, Director, Board Chair and Admin. I built the Deputy Manager role end to end (migration, seeders, controllers, middleware and screens) and merged the old Super Admin and Admin into one role.",
+            pt: "O acesso tem sete papéis: Utente, Técnico, Gestor, Gestor Adjunto, Director, PCA e Admin. Criei o perfil de Gestor Adjunto de ponta a ponta e juntei os antigos Super Admin e Admin num só papel.",
+            en: "Access has seven roles: Citizen, Officer, Manager, Deputy Manager, Director, Board Chair and Admin. I built the Deputy Manager role end to end and merged the old Super Admin and Admin into one role.",
           },
           {
-            pt: "Cada papel tem o seu painel. Fiz boa parte do frontend em Vue: painéis, galeria de anexos, formulário de submissão e modo escuro, além de correcções de produção como o erro 419 no primeiro login e a localização de projectos por província, distrito e posto administrativo.",
-            en: "Each role has its own dashboard. I did much of the Vue frontend: dashboards, attachment gallery, submission form and dark mode, plus production fixes such as the 419 error on first login and project location by province, district and administrative post.",
+            pt: "Cada papel tem o seu painel. Fiz boa parte dos ecrãs: painéis, galeria de anexos, formulário de submissão e modo escuro, além de correcções em produção, como um erro no primeiro acesso e a localização de projectos por província, distrito e posto administrativo.",
+            en: "Each role has its own dashboard. I did much of the screens: dashboards, attachment gallery, submission form and dark mode, plus production fixes such as a first-sign-in error and project location by province, district and administrative post.",
           },
         ],
       },
@@ -249,21 +234,21 @@ export const projects: Project[] = [
         heading: { pt: "O que foi feito por colegas", en: "What colleagues built" },
         paragraphs: [
           {
-            pt: "O esqueleto Laravel foi feito por um colega. Os prazos legais (10 dias úteis para reconhecer e 20 para responder, com estados \"em atraso\" e \"a vencer\") foram implementados por outro colega. O pipeline de CI/CD em GitHub Actions (lint, build e testes) também é trabalho de um colega. Os relatórios em PDF e Excel foram maioritariamente de outros autores.",
-            en: "The Laravel scaffold was set up by a colleague. The legal deadlines (10 working days to acknowledge and 20 to respond, with \"overdue\" and \"due soon\" states) were implemented by another colleague. The GitHub Actions CI/CD pipeline (lint, build and tests) is also a colleague's work. The PDF and Excel reports were mostly by other authors.",
+            pt: "A base inicial foi feita por um colega. Os prazos legais (10 dias úteis para reconhecer e 20 para responder, com estados \"em atraso\" e \"a vencer\") foram implementados por outro colega, tal como as verificações automáticas de qualidade. Os relatórios em PDF e Excel foram maioritariamente de outros autores.",
+            en: "The initial base was set up by a colleague. The legal deadlines (10 working days to acknowledge and 20 to respond, with \"overdue\" and \"due soon\" states) were implemented by another colleague, as were the automated quality checks. The PDF and Excel reports were mostly by other authors.",
           },
         ],
       },
       {
-        heading: { pt: "Capacitação e números verificáveis", en: "Training and verifiable numbers" },
+        heading: { pt: "Capacitação", en: "Training" },
         paragraphs: [
           {
             pt: "No mesmo período, a TechSolutions conduziu um programa de capacitação dos quadros do FUNAE em gestão de sistemas e plataformas web, para que a equipa interna consiga operar e manter as plataformas. Participei como formador; a notícia pública da TechSolutions está nos links.",
             en: "In the same period, TechSolutions ran a training programme for FUNAE staff on managing systems and web platforms, so the in-house team can operate and maintain them. I took part as a trainer; TechSolutions' public news item is in the links.",
           },
           {
-            pt: "Em números: 214 componentes Vue, 50 migrações, 7 papéis e 11 ficheiros de testes PHPUnit. O endereço de produção já não responde, por isso não há link para a aplicação.",
-            en: "In numbers: 214 Vue components, 50 migrations, 7 roles and 11 PHPUnit test files. The production address no longer responds, so there is no link to the application.",
+            pt: "O endereço de produção já não responde, por isso não há link para a aplicação.",
+            en: "The production address no longer responds, so there is no link to the application.",
           },
         ],
       },
@@ -276,26 +261,26 @@ export const projects: Project[] = [
     slug: "siga-ipp",
     name: "SIGA – Instituto Politécnico Planalto",
     tagline: {
-      pt: "Manutenção e modernização de um sistema académico e financeiro herdado, em PHP, sem o reescrever.",
-      en: "Maintaining and modernising an inherited PHP academic and finance system, without rewriting it.",
+      pt: "Manutenção e modernização de um sistema académico e financeiro herdado, sem o reescrever.",
+      en: "Maintaining and modernising an inherited academic and finance system, without rewriting it.",
     },
     period: "2026",
     status: "development",
     categories: ["reliability"],
     tech: ["PHP", "MySQL", "Bootstrap", "JavaScript", "Coolify"],
     role: {
-      pt: "Mantenedor e responsável pela evolução do sistema (segurança, módulo financeiro, base de dados e deploy)",
-      en: "Maintainer responsible for evolving the system (security, finance module, database and deployment)",
+      pt: "Mantenedor e responsável pela evolução do sistema (segurança, módulo financeiro, dados e publicação)",
+      en: "Maintainer responsible for evolving the system (security, finance module, data and release)",
     },
     authorship: "contributor",
     client: "Instituto Politécnico Planalto (IPP)",
     problem: {
-      pt: "O IPP gere inscrições, matrículas, turmas, estágios, propinas e a conta do estudante num SIGA em PHP procedural que não foi escrito por mim. O sistema tinha falhas de segurança, colações misturadas na base de dados e regras financeiras inconsistentes em multas, propinas e depósitos.",
-      en: "IPP runs enrolment, registration, classes, internships, fees and student accounts on a procedural PHP system I did not write. It had security flaws, mixed collations in the database and inconsistent finance rules for fines, fees and deposits.",
+      pt: "O IPP gere inscrições, matrículas, turmas, estágios, propinas e a conta do estudante num sistema herdado, que não foi escrito por mim. O sistema tinha falhas de segurança, dados guardados de forma inconsistente e regras financeiras inconsistentes em multas, propinas e depósitos.",
+      en: "IPP runs enrolment, registration, classes, internships, fees and student accounts on an inherited system I did not write. It had security flaws, inconsistently stored data and inconsistent finance rules for fines, fees and deposits.",
     },
     solution: {
-      pt: "Assumi a manutenção: importei a base herdada para git e trabalho os pedidos da instituição em lotes numerados. Fiz uma auditoria de segurança e corrigi falhas de autenticação e de SQL injection, escrevi testes para o módulo financeiro, normalizei a base de dados e passei o deploy para Coolify. Entre as entregas estão o pagamento de propinas pelo saldo da conta, a conferência de depósitos pela Secretaria e o portal do estudante com inscrição online.",
-      en: "I took over maintenance: I imported the inherited code into git and handle the institution's requests in numbered batches. I ran a security audit and fixed authentication and SQL injection flaws, wrote tests for the finance module, normalised the database and moved deployment to Coolify. Deliveries include paying fees from the account balance, deposit checks by the registry office and a student portal with online enrolment.",
+      pt: "Assumi a manutenção: guardei o sistema herdado sob controlo de versões e trabalho os pedidos da instituição em lotes numerados. Fiz uma auditoria de segurança e corrigi falhas de acesso, escrevi testes para o módulo financeiro, uniformizei os dados e modernizei a publicação do sistema. Entre as entregas estão o pagamento de propinas pelo saldo da conta, a conferência de depósitos pela Secretaria e o portal do estudante com inscrição online.",
+      en: "I took over maintenance: I put the inherited system under version control and handle the institution's requests in numbered batches. I ran a security audit and fixed access flaws, wrote tests for the finance module, made the data consistent and modernised how the system is released. Deliveries include paying fees from the account balance, deposit checks by the registry office and a student portal with online enrolment.",
     },
     decisions: [
       {
@@ -310,50 +295,35 @@ export const projects: Project[] = [
       },
       {
         title: {
-          pt: "Suite de testes própria para o módulo financeiro",
-          en: "A dedicated test suite for the finance module",
+          pt: "Testes próprios para o módulo financeiro",
+          en: "Dedicated tests for the finance module",
         },
         body: {
-          pt: "Scripts PHP de linha de comando cobrem estornos, abatimentos, pagamento com saldo, anti-duplicação de talões e recibos provisórios, e saem com código 0/1 para poderem correr em CI. Os testes encontraram multas perdoadas indevidamente e uma geração de facturas em lote que estava partida.",
-          en: "Command-line PHP scripts cover refunds, deductions, balance payments, duplicate-slip prevention and provisional receipts, and exit 0/1 so they can run in CI. The tests found wrongly waived fines and a broken batch invoice generator.",
+          pt: "Verificações automáticas cobrem estornos, abatimentos, pagamento com saldo, prevenção de talões duplicados e recibos provisórios. Os testes encontraram multas perdoadas indevidamente e uma geração de facturas em lote que estava partida.",
+          en: "Automated checks cover refunds, deductions, balance payments, duplicate-slip prevention and provisional receipts. They found wrongly waived fines and a broken batch invoice generator.",
         },
       },
       {
         title: {
-          pt: "Uma só colação: utf8mb4 e InnoDB",
-          en: "One collation: utf8mb4 and InnoDB",
+          pt: "Dados uniformizados",
+          en: "Consistent data",
         },
         body: {
-          pt: "Migrações versionadas padronizaram a base para utf8mb4_unicode_ci e InnoDB, o que acabou com os erros \"Illegal mix of collations\" entre o MySQL 8 local e o MariaDB do servidor. Os ENUMs com acentos foram convertidos antes da mudança de charset.",
-          en: "Versioned migrations standardised the database on utf8mb4_unicode_ci and InnoDB, ending the \"Illegal mix of collations\" errors between local MySQL 8 and the server's MariaDB. Accented ENUMs were converted before the charset change.",
-        },
-      },
-      {
-        title: {
-          pt: "Deploy moderno para PHP sem framework",
-          en: "Modern deployment for framework-less PHP",
-        },
-        body: {
-          pt: "Um nixpacks.toml e um router.php põem o PHP puro a correr em Coolify, forçando o provider PHP. Os uploads passaram a ter uma raiz única persistente para sobreviver aos deploys.",
-          en: "A nixpacks.toml and a router.php run plain PHP on Coolify, forcing the PHP provider. Uploads moved to a single persistent root so they survive redeploys.",
+          pt: "A base de dados foi padronizada por etapas, o que acabou com os erros de incompatibilidade entre o ambiente de desenvolvimento e o servidor, incluindo nos textos com acentos.",
+          en: "The database was standardised step by step, ending the compatibility errors between the development setup and the server, including with accented text.",
         },
       },
     ],
     results: [
       {
         value: "317",
-        label: { pt: "casos numa execução da suite de testes financeiros", en: "cases in one run of the finance test suite" },
-        source: { pt: "código-fonte do projecto", en: "project source code" },
-      },
-      {
-        value: "26",
-        label: { pt: "migrações SQL versionadas", en: "versioned SQL migrations" },
+        label: { pt: "verificações automáticas numa execução dos testes do módulo financeiro", en: "automated checks in one run of the finance module tests" },
         source: { pt: "código-fonte do projecto", en: "project source code" },
       },
     ],
     learnings: {
-      pt: "Num sistema herdado, reproduzir o erro com uma cópia local da base vale mais do que adivinhar. E muitas vezes o problema está nos dados (anos a NULL, facturas duplicadas) e não no código.",
-      en: "In an inherited system, reproducing the bug against a local copy of the database beats guessing. And the problem is often in the data (NULL years, duplicated invoices) rather than the code.",
+      pt: "Num sistema herdado, reproduzir o erro com uma cópia local dos dados vale mais do que adivinhar. E muitas vezes o problema está nos dados (anos em branco, facturas duplicadas) e não no sistema.",
+      en: "In an inherited system, reproducing the bug against a local copy of the data beats guessing. And the problem is often in the data (blank years, duplicated invoices) rather than the system.",
     },
     sdgs: [
       {
@@ -367,8 +337,8 @@ export const projects: Project[] = [
       {
         goal: 9,
         contribution: {
-          pt: "Auditoria de segurança, base de dados normalizada e deploy em Coolify modernizam a infra-estrutura digital de um sistema herdado em PHP, sem o reescrever.",
-          en: "A security audit, a normalised database and Coolify deployment modernise the digital infrastructure of an inherited PHP system, without rewriting it.",
+          pt: "Auditoria de segurança, dados uniformizados e publicação modernizada reforçam a infra-estrutura digital de um sistema herdado, sem o reescrever.",
+          en: "A security audit, consistent data and a modernised release process strengthen the digital infrastructure of an inherited system, without rewriting it.",
         },
       },
     ],
@@ -438,18 +408,18 @@ export const projects: Project[] = [
     decisions: [
       {
         title: {
-          pt: "WordPress para uma equipa sem programadores",
-          en: "WordPress for a team without developers",
+          pt: "Ferramenta de publicação simples para uma equipa sem programadores",
+          en: "A simple publishing tool for a team without developers",
         },
         body: {
-          pt: "Quem publica no município não programa. Um CMS conhecido permite-lhes publicar notícias e editais sem depender de mim para cada alteração.",
-          en: "The people publishing at the municipality are not developers. A well-known CMS lets them post news and notices without needing me for every change.",
+          pt: "Quem publica no município não programa. Uma ferramenta conhecida permite-lhes publicar notícias e editais sem depender de mim para cada alteração.",
+          en: "The people publishing at the municipality are not developers. A well-known tool lets them post news and notices without needing me for every change.",
         },
       },
       {
         title: {
-          pt: "Domínio .gov.mz gerido de forma contínua",
-          en: "A .gov.mz domain managed continuously",
+          pt: "Endereço oficial gerido de forma contínua",
+          en: "An official web address managed continuously",
         },
         body: {
           pt: "O domínio oficial e o alojamento são renovados e acompanhados todos os anos, para o portal não cair por uma renovação esquecida.",
@@ -567,18 +537,18 @@ export const projects: Project[] = [
       en: "Member registration is done on paper. Cell agents work in rural areas without a network, and records must be validated level by level (district, province, national) with every change audited.",
     },
     solution: {
-      pt: "Protótipo desenvolvido para um partido político: uma app mobile para os agentes registarem membros e uma app web para os gestores validarem, ambas em Quasar e Vue 3 com dados de demonstração. A documentação técnica define o contrato de sincronização offline, o modelo de permissões por território e o plano do backend, que ainda não foi construído.",
-      en: "A prototype built for a politian party: a mobile app for agents to register members and a web app for managers to validate them, both in Quasar and Vue 3 with demo data. The technical docs define the offline sync contract, the territory-scoped permission model and the backend plan, which has not been built yet.",
+      pt: "Protótipo desenvolvido para um partido político: uma app mobile para os agentes registarem membros e uma app web para os gestores validarem, ambas com dados de demonstração. A documentação define como funciona a sincronização sem internet, as permissões por território e o plano do sistema central, que ainda não foi construído.",
+      en: "A prototype built for a political party: a mobile app for agents to register members and a web app for managers to validate them, both with demo data. The documentation defines how syncing without internet works, the territory-based permissions and the plan for the central system, which has not been built yet.",
     },
     decisions: [
       {
         title: {
-          pt: "Contrato de sincronização idempotente",
-          en: "Idempotent sync contract",
+          pt: "Reenviar registos nunca duplica membros",
+          en: "Re-sending records never duplicates members",
         },
         body: {
-          pt: "Cada operação offline leva um UUID, uma versão local e as dependências, e o servidor responde por operação: aplicada, rejeitada ou em conflito. Reenviar o mesmo lote não duplica membros. É um desenho documentado; no protótipo a sincronização é simulada.",
-          en: "Each offline operation carries a UUID, a local version and its dependencies, and the server answers per operation: applied, rejected or conflicted. Re-sending a batch never duplicates members. This is a documented design; in the prototype, sync is simulated.",
+          pt: "Cada registo feito sem internet é identificado de forma única, e o servidor responde por registo: aceite, rejeitado ou em conflito. É um desenho documentado; no protótipo a sincronização é simulada.",
+          en: "Each record made without internet is uniquely identified, and the server answers per record: accepted, rejected or in conflict. This is a documented design; in the prototype, sync is simulated.",
         },
       },
       {
@@ -607,8 +577,8 @@ export const projects: Project[] = [
           en: "Two apps, two contexts",
         },
         body: {
-          pt: "A app de campo (offline) e a de gestão (online) têm layouts separados. O plano troca o localStorage por SQLite via Capacitor na versão real.",
-          en: "The field app (offline) and the management app (online) have separate layouts. The plan swaps localStorage for SQLite via Capacitor in the real version.",
+          pt: "A app de campo (sem internet) e a de gestão (com internet) têm ecrãs separados, pensados para quem as usa.",
+          en: "The field app (no internet) and the management app (online) have separate screens, designed for the people who use them.",
         },
       },
     ],
@@ -697,38 +667,38 @@ export const projects: Project[] = [
       en: "Schools managed students, classes, grades, fees and attendance on paper or spreadsheets. Student and staff check-ins were tracked by hand.",
     },
     solution: {
-      pt: "Aplicação Laravel em que várias escolas partilham a mesma instalação. Fiz a API para o leitor de cartões, recibos e facturas com logo da escola e NUIT, avaliações e lançamento de notas, pagamentos com histórico financeiro e o ano lectivo nas matrículas. Construí também o módulo C-PRES: presenças de alunos, professores e funcionários por cartão com código de barras e, depois, QR.",
-      en: "A Laravel application where several schools share one installation. I built the card-reader API, receipts and invoices with the school logo and tax number (NUIT), assessments and grade entry, payments with financial history and the school year on enrolments. I also built the C-PRES module: attendance for students, teachers and staff by barcode card and, later, QR.",
+      pt: "Aplicação em que várias escolas partilham a mesma instalação. Fiz a ligação ao leitor de cartões, recibos e facturas com logo da escola e NUIT, avaliações e lançamento de notas, pagamentos com histórico financeiro e o ano lectivo nas matrículas. Construí também o módulo C-PRES: presenças de alunos, professores e funcionários por cartão com código de barras e, depois, QR.",
+      en: "An application where several schools share one installation. I built the card-reader connection, receipts and invoices with the school logo and tax number (NUIT), assessments and grade entry, payments with financial history and the school year on enrolments. I also built the C-PRES module: attendance for students, teachers and staff by barcode card and, later, QR.",
     },
     decisions: [
       {
         title: {
-          pt: "escola_id em todas as tabelas operacionais",
-          en: "school_id on every operational table",
+          pt: "Dados separados por escola",
+          en: "Data kept separate per school",
         },
         body: {
-          pt: "Presenças, pontos, matrículas e pagamentos levam a escola, para várias escolas usarem a mesma instalação sem verem os dados umas das outras.",
-          en: "Attendance, check-ins, enrolments and payments carry the school, so several schools can share one installation without seeing each other's data.",
+          pt: "Presenças, matrículas e pagamentos levam a escola, para várias escolas usarem a mesma instalação sem verem os dados umas das outras.",
+          en: "Attendance, enrolments and payments carry the school, so several schools can share one installation without seeing each other's data.",
         },
       },
       {
         title: {
-          pt: "Endpoints próprios para o leitor de cartões",
-          en: "Dedicated endpoints for the card reader",
+          pt: "Ligação própria para o leitor de cartões",
+          en: "A dedicated connection for the card reader",
         },
         body: {
-          pt: "O dispositivo lê o cartão e chama a API para registar a entrada do aluno ou do funcionário, e há uma rota para sincronizar registos. Foi preciso corrigir entradas duplicadas no mesmo dia.",
-          en: "The device reads the card and calls the API to log the student's or staff member's entry, with a route to sync records. Same-day duplicate entries had to be fixed.",
+          pt: "O dispositivo lê o cartão e regista a entrada do aluno ou do funcionário, com sincronização dos registos. Foi preciso corrigir entradas duplicadas no mesmo dia.",
+          en: "The device reads the card and logs the student's or staff member's entry, with records syncing afterwards. Same-day duplicate entries had to be fixed.",
         },
       },
       {
         title: {
-          pt: "Códigos de barras e QR gerados no servidor",
-          en: "Barcodes and QR codes generated on the server",
+          pt: "Cartões impressos pelo próprio sistema",
+          en: "Cards printed by the system itself",
         },
         body: {
-          pt: "Os cartões são impressos a partir do próprio sistema, com milon/barcode e simple-qrcode, sem ferramentas externas.",
-          en: "Cards are printed from the system itself, using milon/barcode and simple-qrcode, with no external tools.",
+          pt: "Os códigos de barras e QR dos cartões são gerados e impressos a partir do sistema, sem ferramentas externas.",
+          en: "The barcodes and QR codes on the cards are generated and printed from the system, with no external tools.",
         },
       },
       {
@@ -737,18 +707,12 @@ export const projects: Project[] = [
           en: "School year added while data was already live",
         },
         body: {
-          pt: "O ano lectivo entrou nas matrículas e nos filtros de turmas depois de o sistema já ter dados, com migração manual documentada e correcção de duplicados.",
-          en: "The school year was added to enrolments and class filters after the system already had data, with a documented manual migration and duplicate clean-up.",
+          pt: "O ano lectivo entrou nas matrículas e nas turmas depois de o sistema já ter dados, com migração cuidadosa e correcção de duplicados.",
+          en: "The school year was added to enrolments and classes after the system already had data, with a careful migration and duplicate clean-up.",
         },
       },
     ],
-    results: [
-      {
-        value: "30",
-        label: { pt: "modelos de domínio (aluno, matrícula, nota, presença…)", en: "domain models (student, enrolment, grade, attendance…)" },
-        source: { pt: "código-fonte do projecto", en: "project source code" },
-      },
-    ],
+    results: [],
     learnings: {
       pt: "Foi o meu primeiro contacto com hardware ligado a uma aplicação web: o leitor de cartões obriga a pensar em duplicados, falhas de rede e sincronização desde o início.",
       en: "This was my first time connecting hardware to a web app: a card reader forces you to think about duplicates, network failures and syncing from day one.",
@@ -798,18 +762,18 @@ export const projects: Project[] = [
       en: "Mozambican companies needed to post vacancies and filter and assess candidates. Candidates needed a single profile and job alerts by SMS, since many do not use email.",
     },
     solution: {
-      pt: "Aplicação Laravel com Blade, produto da TechSolutions, que entrei a desenvolver depois de um colega ter montado a base. Construí o módulo de testes e provas cronometradas ligadas a vagas, filtros e convites de candidatos, prevenção de candidaturas duplicadas, vagas expiradas, o blog e a tradução para português.",
-      en: "A Laravel and Blade application, a TechSolutions product, which I joined after a colleague had set up the base. I built the timed test module linked to vacancies, candidate filters and invitations, duplicate-application prevention, expired vacancies, the blog and the Portuguese translation.",
+      pt: "Aplicação web, produto da TechSolutions, que entrei a desenvolver depois de um colega ter montado a base. Construí o módulo de testes e provas cronometradas ligadas a vagas, filtros e convites de candidatos, prevenção de candidaturas duplicadas, vagas expiradas, o blog e a tradução para português.",
+      en: "A web application, a TechSolutions product, which I joined after a colleague had set up the base. I built the timed test module linked to vacancies, candidate filters and invitations, duplicate-application prevention, expired vacancies, the blog and the Portuguese translation.",
     },
     decisions: [
       {
         title: {
-          pt: "SMS e email em filas",
-          en: "SMS and email on queues",
+          pt: "SMS e email enviados em segundo plano",
+          en: "SMS and email sent in the background",
         },
         body: {
-          pt: "Nove jobs em fila tratam boas-vindas, alertas de vagas e notificações às empresas, com SMS via Twilio registados numa tabela própria. O pedido do utilizador não espera pelo envio.",
-          en: "Nine queued jobs handle welcome messages, job alerts and company notifications, with Twilio SMS logged in their own table. The user's request never waits for a send.",
+          pt: "Boas-vindas, alertas de vagas e notificações às empresas são enviados por SMS e email sem o utilizador ter de esperar, e cada SMS fica registado.",
+          en: "Welcome messages, job alerts and company notifications go out by SMS and email without the user having to wait, and every SMS is logged.",
         },
       },
       {
@@ -818,8 +782,8 @@ export const projects: Project[] = [
           en: "Timed tests per vacancy",
         },
         body: {
-          pt: "Testes, questões e respostas são modelos próprios associados a uma vaga, com temporizador e actualização automática. O candidato só vê testes públicos e cada empresa só gere os seus.",
-          en: "Tests, questions and answers are their own models attached to a vacancy, with a timer and automatic refresh. Candidates only see public tests and each company only manages its own.",
+          pt: "Cada teste fica associado a uma vaga, com temporizador. O candidato só vê testes públicos e cada empresa só gere os seus.",
+          en: "Each test is attached to a vacancy, with a timer. Candidates only see public tests and each company only manages its own.",
         },
       },
       {
@@ -828,21 +792,15 @@ export const projects: Project[] = [
           en: "User import from Excel",
         },
         body: {
-          pt: "Com maatwebsite/excel é possível criar contas em massa a partir de uma folha, em vez de as registar uma a uma.",
-          en: "maatwebsite/excel lets accounts be created in bulk from a spreadsheet instead of one by one.",
+          pt: "É possível criar contas em massa a partir de uma folha de cálculo, em vez de as registar uma a uma.",
+          en: "Accounts can be created in bulk from a spreadsheet instead of one by one.",
         },
       },
     ],
-    results: [
-      {
-        value: "9",
-        label: { pt: "jobs em fila para SMS e email", en: "queued jobs for SMS and email" },
-        source: { pt: "código-fonte do projecto", en: "project source code" },
-      },
-    ],
+    results: [],
     learnings: {
-      pt: "Foi o meu primeiro projecto Laravel grande em equipa: filas, integrações externas e um domínio de recursos humanos extenso.",
-      en: "My first large team Laravel project: queues, external integrations and a broad HR domain.",
+      pt: "Foi o meu primeiro projecto grande em equipa: mensagens automáticas, integrações externas e um domínio de recursos humanos extenso.",
+      en: "My first large team project: automatic messaging, external integrations and a broad HR domain.",
     },
     sdgs: [
       {
@@ -984,8 +942,8 @@ export const projects: Project[] = [
     categories: ["reliability"],
     tech: ["Ionic", "Angular", "Capacitor", "Supabase", "TypeScript"],
     role: {
-      pt: "Configuração de ambientes e deploy; a aplicação foi desenvolvida por um colega",
-      en: "Environment configuration and deployment; the application was built by a colleague",
+      pt: "Configuração de ambientes e publicação; a aplicação foi desenvolvida por um colega",
+      en: "Environment configuration and publishing; the application was built by a colleague",
     },
     authorship: "contributor",
     problem: {
@@ -993,18 +951,18 @@ export const projects: Project[] = [
       en: "The organisation tracked attendance by hand and could not easily tell who arrived, who was late and how many hours each person worked.",
     },
     solution: {
-      pt: "Uma app Ionic + Angular com backend Supabase, escrita por um colega. O funcionário identifica-se num quiosque por código interno ou leitura, confirma entrada ou saída, e a gestão vê presentes, atrasados e ausentes. A minha parte foi tirar as chaves do código para variáveis de ambiente e preparar o deploy.",
-      en: "An Ionic + Angular app with a Supabase backend, written by a colleague. Staff identify themselves at a kiosk by internal code or scan, confirm check-in or check-out, and managers see who is present, late or absent. My part was moving keys out of the code into environment variables and preparing deployment.",
+      pt: "Uma app escrita por um colega. O funcionário identifica-se num quiosque por código interno ou leitura, confirma entrada ou saída, e a gestão vê presentes, atrasados e ausentes. A minha parte foi proteger as chaves de acesso, tirando-as do código, e preparar a publicação.",
+      en: "An app written by a colleague. Staff identify themselves at a kiosk by internal code or scan, confirm check-in or check-out, and managers see who is present, late or absent. My part was protecting the access keys by moving them out of the code, and preparing the release.",
     },
     decisions: [
       {
         title: {
-          pt: "Configuração por variáveis de ambiente",
-          en: "Configuration through environment variables",
+          pt: "Chaves de acesso fora do código",
+          en: "Access keys kept out of the code",
         },
         body: {
-          pt: "Os valores fixos nos ficheiros de ambiente foram substituídos por variáveis lidas no build, com valores de exemplo só para desenvolvimento local.",
-          en: "Hard-coded values in the environment files were replaced by variables read at build time, with placeholder values for local development only.",
+          pt: "Os valores sensíveis deixaram de estar escritos no código e passaram a ser definidos em cada ambiente, com valores de exemplo só para desenvolvimento local.",
+          en: "Sensitive values are no longer written into the code and are set per environment instead, with placeholder values for local development only.",
         },
       },
       {
@@ -1013,8 +971,8 @@ export const projects: Project[] = [
           en: "Kiosk separate from the admin area",
         },
         body: {
-          pt: "O terminal de ponto tem rota própria e a área de gestão fica protegida por guard, para o quiosque não precisar de sessão de administrador.",
-          en: "The attendance terminal has its own route and the admin area is behind a guard, so the kiosk never needs an admin session.",
+          pt: "O terminal de ponto é independente e a área de gestão fica protegida, para o quiosque não precisar de sessão de administrador.",
+          en: "The attendance terminal is independent and the admin area is protected, so the kiosk never needs an admin session.",
         },
       },
       {
@@ -1088,28 +1046,28 @@ export const projects: Project[] = [
       en: "A grievance mechanism is usually installed one-off for each organisation. Others, public bodies with legal deadlines and audit trails or private firms with their own branding and workflows, would each need a dedicated install.",
     },
     solution: {
-      pt: "Um plano, ainda sem código, para um produto partilhado por várias entidades, inspirado na experiência com mecanismos de queixas. Define o modelo de isolamento, a identificação da entidade, os requisitos diferentes para o sector público e privado e um roteiro por fases. A stack indicada é a planeada.",
-      en: "A plan, with no code yet, for a product shared by many organisations, drawing on experience with grievance mechanisms. It defines the isolation model, how an organisation is identified, the different needs of public and private clients, and a phased roadmap. The stack listed is the planned one.",
+      pt: "Um plano, ainda sem código, para um produto partilhado por várias entidades, inspirado na experiência com mecanismos de queixas. Define o isolamento dos dados, a identificação da entidade, os requisitos diferentes para o sector público e privado e um roteiro por fases.",
+      en: "A plan, with no code yet, for a product shared by many organisations, drawing on experience with grievance mechanisms. It defines how data is kept apart, how an organisation is identified, the different needs of public and private clients, and a phased roadmap.",
     },
     decisions: [
       {
         title: {
-          pt: "Uma base de dados por entidade",
-          en: "One database per tenant",
+          pt: "Dados separados por entidade",
+          en: "Data kept separate per organisation",
         },
         body: {
-          pt: "Isolamento máximo com stancl/tenancy, porque entidades estatais pedem garantias fortes de separação e auditoria.",
-          en: "Maximum isolation with stancl/tenancy, because public bodies ask for strong guarantees of separation and auditability.",
+          pt: "Isolamento máximo, porque entidades estatais pedem garantias fortes de separação e auditoria.",
+          en: "Maximum isolation, because public bodies ask for strong guarantees of separation and auditability.",
         },
       },
       {
         title: {
-          pt: "Entidade identificada por subdomínio",
-          en: "Tenant identified by subdomain",
+          pt: "Endereço próprio para cada entidade",
+          en: "Own web address for each organisation",
         },
         body: {
-          pt: "Cada entidade tem o seu subdomínio (ou caminho), o que mantém a marca própria e simplifica o encaminhamento.",
-          en: "Each organisation gets its own subdomain (or path), which keeps its branding and simplifies routing.",
+          pt: "Cada entidade tem o seu endereço, o que mantém a marca própria e simplifica o acesso.",
+          en: "Each organisation gets its own address, which keeps its branding and simplifies access.",
         },
       },
       {
@@ -1118,7 +1076,7 @@ export const projects: Project[] = [
           en: "Requirements split by client type",
         },
         body: {
-          pt: "Prazos legais e trilhas de auditoria para o sector público; marca, fluxos configuráveis e integrações para o privado.",
+          pt: "Prazos legais e registo de auditoria para o sector público; marca, fluxos configuráveis e integrações para o privado.",
           en: "Legal deadlines and audit trails for the public sector; branding, configurable workflows and integrations for private clients.",
         },
       },
@@ -1228,8 +1186,8 @@ export const projects: Project[] = [
     categories: ["govtech"],
     tech: ["HTML/CSS", "JavaScript"],
     role: {
-      pt: "Programador e coordenação do trabalho por pull requests",
-      en: "Developer and coordination of the work through pull requests",
+      pt: "Programador e coordenação do trabalho de dois programadores",
+      en: "Developer and coordination of the work of two developers",
     },
     authorship: "lead",
     problem: {
@@ -1237,38 +1195,38 @@ export const projects: Project[] = [
       en: "The district had no single place online to publish public tenders, vacancies, news and institutional information.",
     },
     solution: {
-      pt: "Um site estático de seis páginas, feito numa semana a partir de um template livre: início, município, distrito, notícias, anúncios e contactos. Adaptei o template e criei as páginas; um colega fez a página do distrito, integrada por pull request.",
-      en: "A six-page static site, built in a week from a free template: home, municipality, district, news, notices and contacts. I adapted the template and built the pages; a colleague did the district page, merged through a pull request.",
+      pt: "Um site simples de seis páginas, feito numa semana a partir de um modelo livre: início, município, distrito, notícias, anúncios e contactos. Adaptei o modelo e criei as páginas; um colega fez a página do distrito.",
+      en: "A simple six-page site, built in a week from a free template: home, municipality, district, news, notices and contacts. I adapted the template and built the pages; a colleague did the district page.",
     },
     decisions: [
       {
         title: {
-          pt: "Site estático, sem backend",
-          en: "Static site, no backend",
+          pt: "Site simples, sem servidor próprio",
+          en: "Simple site, no server of its own",
         },
         body: {
-          pt: "HTML, CSS e jQuery podem ser alojados de graça e não precisam de manutenção de servidor.",
-          en: "HTML, CSS and jQuery can be hosted for free and need no server maintenance.",
+          pt: "Um site deste tipo pode ser alojado de graça e não precisa de manutenção contínua.",
+          en: "A site like this can be hosted for free and needs no ongoing maintenance.",
         },
       },
       {
         title: {
-          pt: "Filtros por separadores nos anúncios",
-          en: "Tab filters on notices",
+          pt: "Anúncios separados por categoria",
+          en: "Notices split by category",
         },
         body: {
-          pt: "Concursos e vagas separam-se por separadores em JavaScript, sem recarregar a página.",
-          en: "Tenders and vacancies are split into JavaScript tabs, without reloading the page.",
+          pt: "Concursos e vagas ficam em separadores, sem recarregar a página.",
+          en: "Tenders and vacancies sit in separate tabs, without reloading the page.",
         },
       },
       {
         title: {
-          pt: "Branches e pull requests mesmo num projecto pequeno",
-          en: "Branches and pull requests even on a small project",
+          pt: "Trabalho organizado mesmo num projecto pequeno",
+          en: "Organised work even on a small project",
         },
         body: {
-          pt: "Cinco pull requests para integrar o trabalho de dois programadores sem pisar o trabalho um do outro.",
-          en: "Five pull requests to merge two developers' work without overwriting each other.",
+          pt: "Dois programadores a trabalhar em paralelo, com cada contribuição revista antes de entrar, sem pisar o trabalho um do outro.",
+          en: "Two developers working in parallel, with each contribution reviewed before it goes in, without overwriting each other.",
         },
       },
     ],
@@ -1349,7 +1307,7 @@ export const projects: Project[] = [
     },
     decisions: [
       {
-        title: { pt: "Autenticação com código OTP", en: "Authentication with an OTP code" },
+        title: { pt: "Verificação por código além da palavra-passe", en: "A verification code on top of the password" },
         body: {
           pt: "Além da palavra-passe, a app pede um código de verificação, porque trata pagamentos e dados fiscais de munícipes e empresas.",
           en: "On top of the password, the app asks for a verification code, because it handles payments and tax data for citizens and companies.",

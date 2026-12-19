@@ -1,6 +1,6 @@
 # Notas do portefólio
 
-Ponto de partida para a próxima actualização. Última revisão: **2026-09-30**.
+Ponto de partida para a próxima actualização. Última revisão: **2026-12-19**.
 Caminhos de repositórios são relativos a `~/DEV_SETUP/` (excepto os que começam por `/`).
 
 ## Como está organizado
@@ -22,6 +22,15 @@ Caminhos de repositórios são relativos a `~/DEV_SETUP/` (excepto os que começ
 
 - **Município do Dondo**: novas capturas (secretaria virtual, prestação de contas, departamentos; sem pessoas). Rodapé do site: "Desenvolvido por: Empoderando Moçambique". GIZ confirmado só no portal de transparência ("With support of GIZ/BGF-Mozambique"); a parceria GIZ no portal principal e na secretaria vem do Edson.
 - **equipmoz.org/projects/tech-team e /other-apps**: fonte de AIDai (app de pontos de apoio pós-Idai, 2019), KULTUARE (registo de participantes em igrejas na COVID-19, 2020), HLink (origem no hackathon de 2020), e capturas de Consultare, Fonte da Vida, HLink, AIDai, KULTUARE. Downloads usados: Google Play (Fonte da Vida 50 mil+, JURIS 10 mil+, Out 2026); os contadores do equipmoz.org (80 000 e 30 000) não foram usados.
+
+## Decisões de 2026-12-19 (Edson)
+
+- **NIRAS / VaMoz Competir** terminou a **15 Dez 2026** (dito pelo Edson). Experiência e caso `vamoz-competir` actualizados; os resultados do caso continuam a vir do relatório Out 2025 – Jul 2026.
+- **Números do FAMS (Dez 2026, ditos pelo Edson):** 68 000+ produtores registados, US$ 2 M+ pagos aos produtores, 15 agronegócios com o FAMS instalado. Substituem os 55 422 / US$ 1 526 984 / US$ 1 775 361 do painel de Out 2026. Insumos (10 126), área (26 199 ha) e 9 cadeias · 7 províncias continuam com fonte "painel Out 2026". Não dizer "por ano". O site fams.co.mz ainda mostra 60 000+ a 2026-12-19.
+- **Agora** refeito com actividade Out–Dez 2026: novo site do FAMS (no ar a 27 Out; secção para agências e doadores a 18 Dez; Mahala no Google Play), versões 118–120 do FAMS (28 Out – 10 Dez), fim da consultoria VaMoz, SIGA v1.12 (12 Dez), Juris Bot.
+- **Por confirmar:** contagem de versões do FAMS ("99 versões entre Abr 2021 e Set 2026") não foi recontada; a numeração mudou e o changelog.json só guarda a última versão (V2-2026.11.30-120; 10 Dez no ramo de correcção).
+
+- **Menu Karibu passa a visível** (pedido do Edson, 2026-12-19): sem `unlisted`, nome "Menu Karibu", estado production, ordem 3.5 (logo a seguir a FAMS, JURIS e Kukura, sem entrar nos destaques da página inicial). Texto refeito a partir do changelog 2.0.0–2.24.0 (23 Out – 18 Dez 2026). Sem preços. Continua sem referência ao Manna Software. Capturas novas (2026-12-19, site em produção): 01 página inicial (desktop) e 02–06 catálogos de exemplo no telemóvel — TECAP, Pão Caseiro, Ouriço, Garden Hotel (demonstração), Nedson's S.A. Os exemplos e respectivos logótipos foram pedidos pelo Edson; ligações para os 5 catálogos em `links`.
 
 ## Regras usadas (manter)
 
@@ -67,7 +76,7 @@ Caminhos de repositórios são relativos a `~/DEV_SETUP/` (excepto os que começ
 | 51 | `semmo` | SEMMO | 2021 | concept | team | 0 | sem repo — texto do site anterior |
 | 52 | `aidai` | Aidai | 2019 | concept | team | 0 | sem repo — texto do site anterior |
 | 53 | `kultuare` | KULTUARE | 2021 | concept | team | 0 | sem repo — texto do site anterior |
-| 70 | `karibu-menu` | Karibu Menu | 2026 | development | main | 5 | PROJECTOS_CLIENTES/PESSOAL/karibu-menu |
+| 3.5 | `karibu-menu` | Menu Karibu | 2026 | production | main | 6 | PROJECTOS_CLIENTES/PESSOAL/karibu-menu (changelog.json), menukaribu.com |
 | 71 | `mygym` | MyGym (FF Gym) | 2025–2026 | development | lead | 2 | PROJECTOS_CLIENTES/HENRY/ffgym-mvp (+ ff_gym, ffgym-app, ffgym_app) |
 | 72 | `hospitality-networks` | Redes Wi-Fi para hotelaria | 2024–2025 | production | consulting | 4 | sem repo — PORTFOLIO/RUIJIIE + TENDA |
 | 73 | `edsonfrancisco-site` | edsonfrancisco.site | 2026 | production | lead | 2 | EDSON/edsonfrancisco-site |
@@ -119,7 +128,7 @@ Fora do site (decisão 2026-09): Recall e SecureLink API (0 commits próprios), 
 ## Informação dada pelo Edson (2026-10-06)
 
 - **Experiência desde 2018**: o hero passa de "2019–2026" para "2018 – hoje" (estágio ENSYS, Out 2018).
-- **Consultorias NIRAS e GIZ** na experiência: NIRAS/VaMoz Competir (Out 2025 – Jul 2026, Especialista Técnico Nacional em Digitalização) e GIZ/ProEcon com COMO Consult (Fev 2021 – Nov 2023). Datas e papéis vêm dos casos `vamoz-competir` e `proecon`.
+- **Consultorias NIRAS e GIZ** na experiência: NIRAS/VaMoz Competir (Out 2025 – Dez 2026, terminou a 15 Dez 2026 segundo o Edson; Especialista Técnico Nacional em Digitalização) e GIZ/ProEcon com COMO Consult (Fev 2021 – Nov 2023). Datas e papéis vêm dos casos `vamoz-competir` e `proecon`.
 - **OLIMAX** (corrigido pelo Edson a 2026-10-08): FAMS implementado em **2024** — usar só o ano, sem mês (antes "Junho" e depois "Dezembro"), continua em uso, com melhorias nos relatórios de rastreabilidade e no painel de impacto com métricas; compras de copra no campo e na fábrica registadas desde então até hoje. **Sem valor em USD** no site (o "US$ 1 700 000" foi retirado) e **sem parceiros** no caso. Período 2024–2026.
 - **Sociedade de Mutuali** (Edson, 2026-10-08): fábrica de fibra de algodão, 2023, no âmbito do ProEcon (GIZ) com a COMO Consult — registo de produtores, insumos a crédito, compra de algodão de 1.ª e 2.ª com abate de dívida, transporte, armazenamento, produção e classificação da qualidade. Sem números nem imagens; estado actual de uso não confirmado (marcado "archived").
 - **Moz Agri** (Edson, 2026-10-08): página própria `moz-agri-fams-implementation` — compra de caprinos e de carne; missão 26–30 Jan 2026 (escritório, campo, fábrica, matadouro); 4 780 produtores (relatório NIRAS). Os "450–600 produtores" e "cadeia COPRA" do site antigo não foram usados.

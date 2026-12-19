@@ -6,16 +6,16 @@ export const projects: Project[] = [
     slug: "fams",
     name: "FAMS – Farmer & Agent Management System",
     tagline: {
-      pt: "Plataforma Laravel para agronegócios gerirem produtores, compras no campo, stock e fábrica — com API para a app de campo offline.",
-      en: "Laravel platform for agribusinesses to manage farmers, field purchases, stock and processing — with an API for the offline field app.",
+      pt: "Plataforma para agronegócios gerirem produtores, compras no campo, stock e fábrica — com uma app de campo que funciona sem rede.",
+      en: "Platform for agribusinesses to manage farmers, field purchases, stock and processing — with a field app that works without coverage.",
     },
     period: "2021–2026",
     status: "production",
     categories: ["agritech", "offline-first"],
     tech: ["Laravel", "PHP", "MySQL", "Bootstrap", "JavaScript", "GitHub Actions", "M-Pesa", "Ionic", "Angular", "Capacitor"],
     role: {
-      pt: "Cofundador e gestor de tecnologia e produto; maior contribuidor do backend Laravel, da API móvel e do CI/CD",
-      en: "Co-founder and technology & product manager; largest contributor to the Laravel backend, the mobile API and CI/CD",
+      pt: "Cofundador e gestor de tecnologia e produto; responsável técnico do sistema central, da ligação com a app de campo e das actualizações",
+      en: "Co-founder and technology & product manager; technical lead of the central system, its link with the field app and its updates",
     },
     authorship: "main",
     partners: ["GIZ", "NIRAS", "COMO Consult"],
@@ -24,79 +24,76 @@ export const projects: Project[] = [
       en: "Agribusinesses working with thousands of smallholders managed registrations, weighings, input credit and payments on paper and in Excel. Field staff work in areas without coverage, and funders asked for reports nobody could produce on time.",
     },
     solution: {
-      pt: "Um sistema central em Laravel (web) com módulos base e plugins activáveis por empresa: produtores, agentes, compras, stock, fábrica, pagamentos M-Pesa e rastreabilidade. O mesmo backend expõe a API que a app Android da equipa usa para trabalhar offline e sincronizar. O Edson é o maior autor da API, das migrations, das vistas, dos testes e dos workflows de deploy.",
-      en: "A central Laravel web system with core modules and per-company plugins: farmers, agents, purchases, stock, processing, M-Pesa payments and traceability. The same backend exposes the API the team's Android app uses to work offline and sync. Edson is the largest author of the API, migrations, views, tests and deploy workflows.",
+      pt: "Um sistema central, usado no escritório, com módulos base e extras que cada empresa liga conforme precisa: produtores, agentes, compras, stock, fábrica, pagamentos por telemóvel e rastreabilidade. Uma app de campo, que funciona sem rede e envia os dados quando volta a ligação, completa o sistema. O Edson é o principal responsável técnico do sistema central.",
+      en: "A central system, used in the office, with core modules and extras that each company switches on as needed: farmers, agents, purchases, stock, processing, mobile payments and traceability. A field app that works without coverage and sends data when the connection returns completes the system. Edson is the main technical lead of the central system.",
     },
     decisions: [
       {
         title: {
-          pt: "Núcleo comum + plugins activáveis por empresa",
-          en: "Shared core + plugins switched on per company",
+          pt: "Um núcleo comum e módulos que cada empresa activa",
+          en: "A shared core and modules each company switches on",
         },
         body: {
-          pt: "Stock, Compras, Insumos, Fábrica, ePayment, SMS e rastreabilidade do mel vivem em controladores de plugin separados, com permissões Spatie por plugin. Cada cliente liga só o que usa, sem ramos de código por cliente.",
-          en: "Stock, Purchases, Inputs, Factory, ePayment, SMS and honey traceability live in separate plugin controllers, with Spatie permissions per plugin. Each client enables only what it uses, with no per-client code branches.",
+          pt: "Stock, compras, insumos, fábrica, pagamentos, SMS e rastreabilidade do mel são módulos separados. Cada cliente liga só o que usa, sem versões à medida para cada um.",
+          en: "Stock, purchases, inputs, factory, payments, SMS and honey traceability are separate modules. Each client switches on only what it uses, with no custom version per client.",
         },
       },
       {
         title: {
-          pt: "API v1 com Sanctum e registo da última sincronização",
-          en: "Sanctum-based v1 API that records the last sync",
+          pt: "App de campo ligada ao escritório, com controlo de atrasos",
+          en: "Field app linked to the office, with lag tracking",
         },
         body: {
-          pt: "A app de campo autentica agentes e membros com tokens Sanctum, com limite de tentativas no login e no OTP. Um middleware grava a última sincronização de cada dispositivo, para o escritório saber quem está atrasado.",
-          en: "The field app authenticates agents and members with Sanctum tokens, with rate limits on login and OTP. A middleware stores each device's last sync, so the office can see who is behind.",
+          pt: "Técnicos e agentes entram na app com acesso protegido. O sistema regista a última vez que cada dispositivo enviou dados, para o escritório saber quem está atrasado.",
+          en: "Field staff and agents sign in to the app with protected access. The system records the last time each device sent data, so the office can see who is behind.",
         },
       },
       {
         title: {
-          pt: "Auditoria em todos os dados operacionais",
-          en: "Auditing on all operational data",
+          pt: "Histórico de alterações em todos os dados importantes",
+          en: "Change history on all important data",
         },
         body: {
-          pt: "83 modelos implementam Auditable (owen-it/laravel-auditing). Em compras e créditos a produtores é preciso saber quem alterou o quê e quando.",
-          en: "83 models implement Auditable (owen-it/laravel-auditing). For purchases and farmer credit you need to know who changed what, and when.",
+          pt: "Em compras e créditos a produtores é preciso saber quem alterou o quê e quando, por isso o sistema guarda esse histórico.",
+          en: "For purchases and farmer credit you need to know who changed what, and when, so the system keeps that history.",
         },
       },
       {
         title: {
-          pt: "Deploy por ramo com GitHub Actions",
-          en: "Branch-based deploys with GitHub Actions",
+          pt: "Actualizações automáticas e seguras",
+          en: "Automatic, safe updates",
         },
         body: {
-          pt: "main vai para o servidor de testes e production para os servidores dos clientes, com um script que faz artisan down, composer --no-dev, migrate --force e up. O mesmo código serve vários deploys de clientes.",
-          en: "main deploys to the test server and production to client servers, via a script that runs artisan down, composer --no-dev, migrate --force and up. The same code serves several client deployments.",
+          pt: "Cada nova versão passa primeiro por um servidor de testes e só depois chega aos clientes, de forma automática e sem paragens longas. O mesmo produto serve vários clientes.",
+          en: "Each new version goes through a test server first and only then reaches clients, automatically and without long downtime. The same product serves several clients.",
         },
       },
       {
         title: {
-          pt: "Alertas de erro no Microsoft Teams",
-          en: "Error alerts in Microsoft Teams",
+          pt: "Alertas de erro directamente na equipa",
+          en: "Error alerts straight to the team",
         },
         body: {
-          pt: "Em vez de montar uma stack de observabilidade, os erros de produção vão para um canal do Teams através de um pacote Composer que o Edson mantém (laravel-teams-logging).",
-          en: "Instead of running an observability stack, production errors go to a Teams channel through a Composer package Edson maintains (laravel-teams-logging).",
+          pt: "Em vez de montar um sistema de monitorização complexo, os erros de produção chegam a um canal de conversa da equipa, através de uma ferramenta que o Edson mantém.",
+          en: "Instead of running a complex monitoring system, production errors reach a team chat channel, through a tool Edson maintains.",
         },
       },
     ],
     results: [
       {
-        value: "55 422",
-        label: { pt: "produtores digitalizados, 50,5% mulheres", en: "farmers digitised, 50.5% of them women" },
-        source: { pt: "painel de impacto do FAMS (Out 2026)", en: "FAMS impact dashboard (Oct 2026)" },
+        value: "68 000+",
+        label: { pt: "produtores registados no FAMS", en: "farmers registered in FAMS" },
+        source: { pt: "FAMS (Dez 2026)", en: "FAMS (Dec 2026)" },
       },
       {
-        value: "US$ 1 526 984",
-        label: {
-          pt: "em rendimento pago aos agricultores (97,6 milhões de MZN)",
-          en: "in income paid to farmers (MZN 97.6 million)",
-        },
-        source: { pt: "painel de impacto do FAMS (Out 2026)", en: "FAMS impact dashboard (Oct 2026)" },
+        value: "US$ 2 M+",
+        label: { pt: "pagos aos produtores, registados no FAMS", en: "paid to farmers, recorded in FAMS" },
+        source: { pt: "FAMS (Dez 2026)", en: "FAMS (Dec 2026)" },
       },
       {
-        value: "US$ 1 775 361",
-        label: { pt: "valor total de compras registadas no FAMS", en: "total purchase value recorded in FAMS" },
-        source: { pt: "painel de impacto do FAMS (Out 2026)", en: "FAMS impact dashboard (Oct 2026)" },
+        value: "15",
+        label: { pt: "agronegócios com o FAMS instalado", en: "agribusinesses running FAMS" },
+        source: { pt: "FAMS (Dez 2026)", en: "FAMS (Dec 2026)" },
       },
       {
         value: "10 126",
@@ -120,26 +117,6 @@ export const projects: Project[] = [
         source: { pt: "painel de impacto do FAMS (Out 2026)", en: "FAMS impact dashboard (Oct 2026)" },
       },
       {
-        value: "99",
-        label: { pt: "versões no changelog do produto (v10 → v114)", en: "versions in the product changelog (v10 → v114)" },
-        source: { pt: "código-fonte do projecto", en: "project source code" },
-      },
-      {
-        value: "61",
-        label: { pt: "ficheiros de teste PHPUnit", en: "PHPUnit test files" },
-        source: { pt: "código-fonte do projecto", en: "project source code" },
-      },
-      {
-        value: "220",
-        label: { pt: "migrations de base de dados", en: "database migrations" },
-        source: { pt: "código-fonte do projecto", en: "project source code" },
-      },
-      {
-        value: "14",
-        label: { pt: "versões da app móvel documentadas (v50 → v103)", en: "documented mobile app versions (v50 → v103)" },
-        source: { pt: "código-fonte do projecto", en: "project source code" },
-      },
-      {
         value: "KnM",
         label: {
           pt: "FAMS indicado como ferramenta de registo e monitoria de produtores no guia Kulima ndi Malonda",
@@ -153,8 +130,8 @@ export const projects: Project[] = [
       },
     ],
     learnings: {
-      pt: "Manter um produto durante mais de cinco anos pede disciplina aborrecida: changelog versão a versão, deploy automático por ramo e testes para as regras de negócio que mais doem, como os créditos de campanha.",
-      en: "Keeping a product alive for more than five years takes boring discipline: a changelog for every version, automatic branch deploys, and tests for the business rules that hurt most, such as seasonal credit.",
+      pt: "Manter um produto durante mais de cinco anos pede disciplina aborrecida: registar cada versão, actualizar de forma automática e testar as regras de negócio que mais doem, como os créditos de campanha.",
+      en: "Keeping a product alive for more than five years takes boring discipline: recording every version, updating automatically, and testing the business rules that hurt most, such as seasonal credit.",
     },
     images: [
       {
@@ -220,8 +197,8 @@ export const projects: Project[] = [
       {
         src: "/work/fams/06.webp",
         alt: {
-          pt: "Página de entrada do FAMS Mahala, o plano gratuito multi-empresa, com registo de conta",
-          en: "Landing page of FAMS Mahala, the free multi-tenant plan, with account sign-up",
+          pt: "Página de entrada do FAMS Mahala, o plano gratuito para várias empresas, com registo de conta",
+          en: "Landing page of FAMS Mahala, the free plan for many companies, with account sign-up",
         },
         width: 1440,
         height: 900,
@@ -280,8 +257,8 @@ export const projects: Project[] = [
         heading: { pt: "Contexto: um sistema nascido num programa da GIZ", en: "Context: a system born in a GIZ programme" },
         paragraphs: [
           {
-            pt: "Em 2020 a GIZ decidiu criar um software de gestão de produtores para as empresas parceiras dos programas ProEcon, ProMove e GIAE, depois de avaliar cerca de 20 empresas. O FAMS foi lançado oficialmente no fim de Fevereiro de 2021.",
-            en: "In 2020 GIZ decided to build farmer-management software for the partner companies of its ProEcon, ProMove and GIAE programmes, after assessing around 20 companies. FAMS officially launched at the end of February 2021.",
+            pt: "Em 2020 a GIZ decidiu criar um software de gestão de produtores para as empresas parceiras dos programas ProEcon, ProMove e GIAE, depois de avaliar cerca de 20 empresas. O desenvolvimento de FAMS teve início oficial no fim de Fevereiro de 2021.",
+            en: "In 2020 GIZ decided to build farmer-management software for the partner companies of its ProEcon, ProMove and GIAE programmes, after assessing around 20 companies. FAMS development officially initiated at the end of February 2021.",
           },
           {
             pt: "O problema era o mesmo em todas: cadastros de produtores, pesagens, créditos de insumos e pagamentos em papel ou Excel, feitos por técnicos em zonas sem rede, e relatórios difíceis de consolidar para financiadores.",
@@ -292,77 +269,77 @@ export const projects: Project[] = [
             en: "An agricultural extension guide published by NIRAS for GIZ describes FAMS as a platform developed by the Mozambican NGO Empoderando, with GIZ support, for companies to record and analyse data on farmer training, input sales and produce purchases. In the Kulima ndi Malonda pilot (2022–23), Luteari used FAMS to collect baseline data and technicians' notes after each training session.",
           },
           {
-            pt: "O Edson trabalha no backend desde Maio de 2021 e é, desde então, o responsável técnico do produto: código, revisão das contribuições da equipa, decisões de arquitectura e deploy.",
-            en: "Edson has worked on the backend since May 2021 and has been the product's technical lead ever since: code, review of the team's contributions, architecture decisions and deployment.",
+            pt: "O Edson trabalha no sistema desde Maio de 2021 e é, desde então, o responsável técnico do produto: desenvolvimento, revisão do trabalho da equipa, decisões de desenho e entrada em produção.",
+            en: "Edson has worked on the system since May 2021 and has been the product's technical lead ever since: development, review of the team's work, design decisions and going live.",
           },
         ],
       },
       {
-        heading: { pt: "Arquitectura: backend Laravel e API para a app de campo", en: "Architecture: Laravel backend and an API for the field app" },
+        heading: { pt: "Como funciona: sistema central e app de campo", en: "How it works: a central system and a field app" },
         paragraphs: [
           {
-            pt: "O FAMS tem duas peças. O backend Laravel (web) é o sistema central usado nos escritórios e fábricas. A app Android, feita em Ionic, Angular e Capacitor, é usada pelos técnicos no terreno. A app móvel e uma versão de secretária em Electron foram escritas por colegas da equipa; a parte do Edson é o servidor e a API que elas consomem.",
-            en: "FAMS has two parts. The Laravel web backend is the central system used in offices and factories. The Android app, built with Ionic, Angular and Capacitor, is used by field staff. The mobile app and an Electron desktop wrapper were written by teammates; Edson's part is the server and the API they consume.",
+            pt: "O FAMS tem duas peças. O sistema central é usado nos escritórios e fábricas. A app para Android é usada pelos técnicos no terreno. A app foi feita por colegas da equipa; a parte do Edson é o sistema central e a ligação que a app usa para trocar dados com ele.",
+            en: "FAMS has two parts. The central system is used in offices and factories. The Android app is used by field staff. The app was built by teammates; Edson's part is the central system and the connection the app uses to exchange data with it.",
           },
           {
-            pt: "A app guarda tudo localmente e envia quando volta a rede: produtores, inquéritos, treinos, compras, stock e pagamentos. Do lado do servidor, a API v1 usa tokens Sanctum, limita tentativas de login e OTP e regista a última sincronização de cada dispositivo. O Edson é autor da maioria dos commits em routes/api.php e nos controladores da API.",
-            en: "The app stores everything locally and sends it when the network returns: farmers, surveys, trainings, purchases, stock and payments. On the server, the v1 API uses Sanctum tokens, rate-limits login and OTP, and records each device's last sync. Edson wrote most of the commits in routes/api.php and in the API controllers.",
+            pt: "A app guarda tudo no telemóvel e envia quando volta a rede: produtores, inquéritos, formações, compras, stock e pagamentos. O sistema central protege o acesso e regista a última vez que cada dispositivo enviou dados.",
+            en: "The app stores everything on the phone and sends it when the network returns: farmers, surveys, trainings, purchases, stock and payments. The central system protects access and records the last time each device sent data.",
           },
           {
-            pt: "O modelo de dados cresceu para 220 migrations e 88 modelos, com 18 exportações PDF e Excel (livro de compras, rastreabilidade, créditos) e auditoria em 83 modelos.",
-            en: "The data model grew to 220 migrations and 88 models, with 18 PDF and Excel exports (purchase ledger, traceability, credit) and auditing on 83 models.",
+            pt: "O sistema produz relatórios em PDF e Excel (livro de compras, rastreabilidade, créditos) e guarda o histórico de alterações dos dados importantes.",
+            en: "The system produces PDF and Excel reports (purchase ledger, traceability, credit) and keeps a change history of the important data.",
           },
         ],
       },
       {
-        heading: { pt: "Plugins: do crédito de insumos à rastreabilidade do mel", en: "Plugins: from input credit to honey traceability" },
+        heading: { pt: "Módulos: do crédito de insumos à rastreabilidade do mel", en: "Modules: from input credit to honey traceability" },
         paragraphs: [
           {
-            pt: "Cada cliente tem uma cadeia de valor diferente, por isso o núcleo (produtores, agentes, campos, inquéritos) é comum e o resto são plugins: Stock, Compras, Insumos, Fábrica, ePayment com M-Pesa B2C em lote, SMS e visitas. A terminologia também muda por cliente, através de ficheiros de tradução sobrepostos.",
-            en: "Every client has a different value chain, so the core (farmers, agents, fields, surveys) is shared and the rest are plugins: Stock, Purchases, Inputs, Factory, ePayment with bulk M-Pesa B2C, SMS and visits. Terminology also changes per client, through layered translation files.",
+            pt: "Cada cliente tem uma cadeia de valor diferente, por isso o núcleo (produtores, agentes, campos, inquéritos) é comum e o resto são módulos: stock, compras, insumos, fábrica, pagamentos por telemóvel em lote, SMS e visitas. A terminologia também se adapta a cada cliente.",
+            en: "Every client has a different value chain, so the core (farmers, agents, fields, surveys) is shared and the rest are modules: stock, purchases, inputs, factory, bulk mobile payments, SMS and visits. Terminology also adapts to each client.",
           },
           {
-            pt: "O plugin mais recente é a rastreabilidade do mel: fichas de enchimento, formatos de mel, stock de favo e de produto final, livro de compras e um relatório de produção em PDF assinado. Foi desenvolvido pelo Edson em 2026.",
-            en: "The newest plugin is honey traceability: filling records, honey formats, comb and finished-product stock, a purchase ledger and a signed PDF production report. Edson built it in 2026.",
+            pt: "O módulo mais recente é a rastreabilidade do mel: fichas de enchimento, formatos de mel, stock de favo e de produto final, livro de compras e um relatório de produção em PDF assinado. Foi desenvolvido pelo Edson em 2026.",
+            en: "The newest module is honey traceability: filling records, honey formats, comb and finished-product stock, a purchase ledger and a signed PDF production report. Edson built it in 2026.",
           },
         ],
       },
       {
-        heading: { pt: "Engenharia de releases: changelog, CI/CD e testes", en: "Release engineering: changelog, CI/CD and tests" },
+        heading: { pt: "Manter o produto fiável ao longo dos anos", en: "Keeping the product reliable over the years" },
         paragraphs: [
           {
-            pt: "Todas as versões ficam em changelog.json, em português e inglês: 99 versões do sistema web, de v10 (Abril de 2021) a v114 (Setembro de 2026), e 14 da app móvel. O mesmo ficheiro alimenta a página pública de changelog do site.",
-            en: "Every version is recorded in changelog.json, in Portuguese and English: 99 web releases, from v10 (April 2021) to v114 (September 2026), and 14 mobile releases. The same file feeds the public changelog page on the website.",
+            pt: "Todas as versões ficam registadas em português e inglês, desde Abril de 2021 até hoje, e o mesmo registo alimenta a página pública de novidades do site.",
+            en: "Every version is recorded in Portuguese and English, from April 2021 to today, and the same record feeds the public updates page on the website.",
           },
           {
-            pt: "Os workflows do GitHub Actions são quase todos do Edson: main vai para testes, production para os servidores dos clientes, com modo de manutenção e migrations automáticas. O repositório tem 61 ficheiros de teste PHPUnit, e o Edson é o maior autor na pasta de testes.",
-            en: "The GitHub Actions workflows are almost all Edson's: main goes to the test server, production to client servers, with maintenance mode and automatic migrations. The repository has 61 PHPUnit test files, and Edson is the largest author in the tests folder.",
+            pt: "As actualizações são automáticas: primeiro num servidor de testes, depois nos servidores dos clientes, com uma paragem curta para manutenção. O sistema tem testes automáticos para as regras de negócio mais sensíveis, e o Edson é o principal autor desses testes.",
+            en: "Updates are automatic: first on a test server, then on client servers, with a short maintenance pause. The system has automatic tests for the most sensitive business rules, and Edson is their main author.",
           },
         ],
       },
       {
-        heading: { pt: "De um servidor por cliente a SaaS multi-empresa", en: "From one server per client to multi-tenant SaaS" },
+        heading: { pt: "De um servidor por cliente a um serviço para várias empresas", en: "From one server per client to one service for many companies" },
         paragraphs: [
           {
-            pt: "Até 2026 cada cliente tinha uma instalação própria, o que tornava caro servir cooperativas e empresas pequenas. O FAMS Mahala junta várias empresas numa só base de dados, separadas por company_id, com um plano gratuito e caminho para planos pagos.",
-            en: "Until 2026 each client had its own installation, which made small cooperatives and companies expensive to serve. FAMS Mahala puts many companies in one database, separated by company_id, with a free plan and a path to paid plans.",
+            pt: "Até 2026 cada cliente tinha uma instalação própria, o que tornava caro servir cooperativas e empresas pequenas. O FAMS Mahala junta várias empresas no mesmo sistema, com os dados de cada uma separados, um plano gratuito e caminho para planos pagos.",
+            en: "Until 2026 each client had its own installation, which made small cooperatives and companies expensive to serve. FAMS Mahala puts many companies on the same system, with each one's data kept separate, a free plan and a path to paid plans.",
           },
           {
-            pt: "A base multi-empresa (um global scope Eloquent) foi escrita por um colega. O Edson levou o ramo de deploy até produção: roles Spatie por empresa, troca de Company::first() pela empresa do utilizador autenticado em controladores e exportações, limites do plano com testes, e o registo self-service de empresas.",
-            en: "The multi-tenant base (an Eloquent global scope) was written by a colleague. Edson took the deploy branch to production: per-company Spatie roles, replacing Company::first() with the authenticated user's company in controllers and exports, plan limits with tests, and self-service company sign-up.",
+            pt: "A base para várias empresas foi escrita por um colega. O Edson levou o trabalho até à produção: perfis e permissões por empresa, remoção dos pressupostos de uma só empresa por servidor, limites do plano com testes e o registo de empresas sem intervenção da equipa.",
+            en: "The base for many companies was written by a colleague. Edson took the work to production: per-company roles and permissions, removal of the one-company-per-server assumptions, plan limits with tests, and company sign-up without team intervention.",
           },
         ],
       },
       {
-        heading: { pt: "Próximo passo (proposta): PWA offline-first", en: "What's next (proposal): an offline-first PWA" },
+        heading: { pt: "Próximo passo (proposta): app de campo mais simples de manter", en: "What's next (proposal): a field app that is easier to maintain" },
         paragraphs: [
           {
-            pt: "A app móvel actual assenta em Angular 11 e Ionic 5, difíceis de manter. O Edson escreveu uma proposta de arquitectura para uma PWA em Next.js com IndexedDB, sincronização por cursor e outbox, eventos idempotentes e detecção de conflitos por versão.",
-            en: "The current mobile app runs on Angular 11 and Ionic 5, which are hard to maintain. Edson wrote an architecture proposal for a Next.js PWA with IndexedDB, cursor-based pull and outbox push sync, idempotent events and version-based conflict detection.",
+            pt: "A app de campo actual assenta em tecnologia antiga, difícil de manter. O Edson escreveu uma proposta para uma nova versão que funcione sem rede, sincronize de forma segura e detecte conflitos quando duas pessoas alteram o mesmo registo.",
+            en: "The current field app runs on ageing technology that is hard to maintain. Edson wrote a proposal for a new version that works without coverage, syncs safely and detects conflicts when two people change the same record.",
           },
           {
-            pt: "É só uma proposta: três documentos de desenho e um esqueleto de monorepo, sem código de aplicação. O âmbito do MVP é produtores, agentes e compras no campo.",
-            en: "It is only a proposal: three design documents and a monorepo skeleton, with no application code. The MVP scope is farmers, agents and field purchases.",
+            pt: "É só uma proposta, ainda sem aplicação desenvolvida. O âmbito inicial é produtores, agentes e compras no campo.",
+            en: "It is only a proposal, with no application built yet. The initial scope is farmers, agents and field purchases.",
           },
         ],
       },
@@ -388,8 +365,8 @@ export const projects: Project[] = [
         goal: 9,
         primary: true,
         contribution: {
-          pt: "Aplicações web e móvel com operação offline, ligação entre produtores, pontos de recolha, armazéns e fábricas, e API para integração com outros sistemas (9.3, 9.4, 9.c).",
-          en: "Web and mobile apps that work offline, linking farmers, collection points, warehouses and factories, plus an API for integration with other systems (9.3, 9.4, 9.c).",
+          pt: "Aplicações web e móvel com operação offline, ligação entre produtores, pontos de recolha, armazéns e fábricas, e ligação a outros sistemas (9.3, 9.4, 9.c).",
+          en: "Web and mobile apps that work offline, linking farmers, collection points, warehouses and factories, and connecting with other systems (9.3, 9.4, 9.c).",
         },
       },
       {
@@ -443,18 +420,18 @@ export const projects: Project[] = [
   // ───────────────────────────────────────────── FAMS Mahala (SaaS)
   {
     slug: "fams-mahala",
-    name: { pt: "FAMS Mahala – plano gratuito multi-empresa", en: "FAMS Mahala – free multi-tenant tier" },
+    name: { pt: "FAMS Mahala – plano gratuito para várias empresas", en: "FAMS Mahala – free plan for many companies" },
     tagline: {
-      pt: "O FAMS como SaaS: registo self-service, dados isolados por empresa e limites por plano.",
-      en: "FAMS as SaaS: self-service sign-up, per-company data isolation and plan limits.",
+      pt: "O FAMS como serviço online: registo sem intervenção da equipa, dados separados por empresa e limites por plano.",
+      en: "FAMS as an online service: self-service sign-up, each company's data kept separate and plan limits.",
     },
     period: "2026",
     status: "production",
     categories: ["saas", "agritech"],
     tech: ["Laravel", "PHP", "MySQL", "GitHub Actions"],
     role: {
-      pt: "Programador backend: roles por empresa, isolamento de dados, limites do plano, registo e deploy",
-      en: "Backend developer: per-company roles, data isolation, plan limits, sign-up and deploy",
+      pt: "Programador: perfis por empresa, separação de dados, limites do plano, registo e actualizações",
+      en: "Developer: per-company roles, data separation, plan limits, sign-up and updates",
     },
     authorship: "contributor",
     problem: {
@@ -462,36 +439,36 @@ export const projects: Project[] = [
       en: "Every FAMS client needed its own server and installation. For cooperatives and small companies that was too expensive, and there was no way to try the system without an implementation project.",
     },
     solution: {
-      pt: "Uma única instalação partilhada, com cada empresa isolada por company_id e um plano gratuito com limites. As empresas registam-se sozinhas num formulário de dois passos. Quando crescem, há um caminho para exportar a empresa para uma instalação dedicada.",
-      en: "A single shared installation, with each company isolated by company_id and a free plan with limits. Companies sign themselves up through a two-step form. When they grow, there is a path to export the company to a dedicated installation.",
+      pt: "Uma única instalação partilhada, com os dados de cada empresa separados e um plano gratuito com limites. As empresas registam-se sozinhas num formulário de dois passos. Quando crescem, há um caminho para passar a uma instalação dedicada.",
+      en: "A single shared installation, with each company's data kept separate and a free plan with limits. Companies sign themselves up through a two-step form. When they grow, there is a path to a dedicated installation.",
     },
     decisions: [
       {
-        title: { pt: "Esquema partilhado com company_id", en: "Shared schema with company_id" },
+        title: { pt: "Uma base partilhada, com dados separados por empresa", en: "One shared base, with data separated per company" },
         body: {
-          pt: "Em vez de uma base de dados por empresa, todas partilham tabelas com company_id e um global scope Eloquent (escrito por um colega) filtra as queries. Uma só migração serve todos os tenants.",
-          en: "Instead of one database per company, all share tables with company_id, and an Eloquent global scope (written by a colleague) filters the queries. One migration serves every tenant.",
+          pt: "Em vez de uma instalação por empresa, todas partilham o mesmo sistema e cada uma só vê os seus dados (trabalho de base feito por um colega). Uma só actualização serve todas as empresas.",
+          en: "Instead of one installation per company, all share the same system and each sees only its own data (groundwork done by a colleague). One update serves every company.",
         },
       },
       {
-        title: { pt: "Roles Spatie por empresa", en: "Per-company Spatie roles" },
+        title: { pt: "Perfis e permissões por empresa", en: "Per-company roles and permissions" },
         body: {
-          pt: "O Edson estendeu o modelo Role do Spatie com company_id, para que cada empresa defina os seus próprios supervisores e técnicos sem ver os papéis das outras.",
-          en: "Edson extended Spatie's Role model with company_id, so each company defines its own supervisors and technicians without seeing other companies' roles.",
+          pt: "O Edson fez com que cada empresa defina os seus próprios supervisores e técnicos, sem ver os perfis das outras.",
+          en: "Edson made it so each company defines its own supervisors and technicians without seeing other companies' roles.",
         },
       },
       {
-        title: { pt: "Limites do plano no servidor", en: "Plan limits enforced on the server" },
+        title: { pt: "Limites do plano aplicados pelo sistema", en: "Plan limits enforced by the system" },
         body: {
-          pt: "Um trait EnforcesPlanLimits e um PlanLimitService bloqueiam a criação de membros, agentes, campos e compras acima do plano, com HTTP 422 e mensagem traduzida. O serviço tem testes unitários.",
-          en: "An EnforcesPlanLimits trait and a PlanLimitService block creating members, agents, fields and purchases beyond the plan, returning HTTP 422 with a translated message. The service has unit tests.",
+          pt: "O sistema impede a criação de membros, agentes, campos e compras acima do plano, com uma mensagem clara em cada língua. Esta regra tem testes automáticos.",
+          en: "The system blocks creating members, agents, fields and purchases beyond the plan, with a clear message in each language. This rule has automatic tests.",
         },
       },
       {
-        title: { pt: "Retirar os atalhos de instalação única", en: "Removing single-install shortcuts" },
+        title: { pt: "Retirar os atalhos de uma só empresa por servidor", en: "Removing one-company-per-server shortcuts" },
         body: {
-          pt: "O código antigo assumia uma empresa por servidor (Company::first()). O Edson trocou essas chamadas pela empresa do utilizador autenticado em controladores, exportações e providers.",
-          en: "The old code assumed one company per server (Company::first()). Edson replaced those calls with the authenticated user's company in controllers, exports and providers.",
+          pt: "O sistema antigo assumia uma empresa por servidor. O Edson passou a usar sempre a empresa do utilizador que está a trabalhar, em ecrãs, exportações e relatórios.",
+          en: "The old system assumed one company per server. Edson switched everything to use the company of the user at work, across screens, exports and reports.",
         },
       },
     ],
@@ -502,15 +479,10 @@ export const projects: Project[] = [
         source: { pt: "página pública mahala.fams.co.mz", en: "public page mahala.fams.co.mz" },
         url: "https://mahala.fams.co.mz",
       },
-      {
-        value: "24",
-        label: { pt: "modelos com company_id", en: "models scoped by company_id" },
-        source: { pt: "código-fonte do projecto", en: "project source code" },
-      },
     ],
     learnings: {
-      pt: "Passar de uma instalação por cliente para multi-empresa é sobretudo caçar pressupostos escondidos: cada Company::first() ou config de empresa era um sítio onde os dados de uma empresa podiam aparecer noutra.",
-      en: "Moving from one install per client to multi-tenant is mostly hunting hidden assumptions: every Company::first() or company config value was a place where one company's data could leak into another's.",
+      pt: "Passar de uma instalação por cliente para várias empresas no mesmo sistema é sobretudo caçar pressupostos escondidos: cada sítio que assumia uma só empresa era um sítio onde os dados de uma podiam aparecer noutra.",
+      en: "Moving from one install per client to many companies on one system is mostly hunting hidden assumptions: every place that assumed a single company was a place where one company's data could leak into another's.",
     },
     sdgs: [
       {
@@ -532,8 +504,8 @@ export const projects: Project[] = [
       {
         goal: 9,
         contribution: {
-          pt: "Uma só instalação multi-empresa partilha a mesma infra-estrutura digital entre muitas organizações, em vez de um servidor por cliente.",
-          en: "A single multi-tenant installation shares one digital infrastructure across many organisations, instead of a server per client.",
+          pt: "Uma só instalação partilha a mesma infra-estrutura digital entre muitas organizações, em vez de um servidor por cliente.",
+          en: "A single installation shares one digital infrastructure across many organisations, instead of a server per client.",
         },
       },
     ],
@@ -691,8 +663,8 @@ export const projects: Project[] = [
     categories: ["agritech", "offline-first"],
     tech: ["Laravel", "PHP", "MySQL", "Ionic", "Angular", "Capacitor"],
     role: {
-      pt: "Líder técnico da implementação e do desenvolvimento do plugin do mel, com a equipa da Empoderando Moçambique",
-      en: "Technical lead for the rollout and the honey plugin development, with the Empoderando Moçambique team",
+      pt: "Líder técnico da implementação e do desenvolvimento do módulo do mel, com a equipa da Empoderando Moçambique",
+      en: "Technical lead for the rollout and the honey module development, with the Empoderando Moçambique team",
     },
     authorship: "lead",
     client: "Mozambique Honey Company (Eco-Micaia)",
@@ -702,8 +674,8 @@ export const projects: Project[] = [
       en: "MHC buys raw honey from beekeepers in Manica province, processes it at its Chimoio factory and sells it bottled. With aggregate records, a quality problem in the final product could not be traced to a bucket — or a beekeeper.",
     },
     solution: {
-      pt: "Entre 21 e 24 de Setembro de 2026, em Chimoio, o FAMS foi reconfigurado de raiz para a MHC, reaproveitando o plugin do mel com código de barras. Juntámos a equipa de campo e a da fábrica numa formação por módulos, mapeámos o fluxo completo em nove etapas — do apicultor à venda — e testámos no campo a ligação entre o código do balde e o apicultor. As falhas de processo encontradas num dia foram resolvidas no próprio dia e viraram o teste de campo do dia seguinte.",
-      en: "Between 21 and 24 September 2026, in Chimoio, FAMS was reconfigured from scratch for MHC, reusing the barcode-based honey plugin. We brought the field and factory teams into module-based training, mapped the full flow in nine stages — from beekeeper to sale — and field-tested the link between bucket code and beekeeper. Process gaps found one day were fixed the same day and became the next day's field test.",
+      pt: "Entre 21 e 24 de Setembro de 2026, em Chimoio, o FAMS foi reconfigurado de raiz para a MHC, reaproveitando o módulo do mel com código de barras. Juntámos a equipa de campo e a da fábrica numa formação por módulos, mapeámos o fluxo completo em nove etapas — do apicultor à venda — e testámos no campo a ligação entre o código do balde e o apicultor. As falhas de processo encontradas num dia foram resolvidas no próprio dia e viraram o teste de campo do dia seguinte.",
+      en: "Between 21 and 24 September 2026, in Chimoio, FAMS was reconfigured from scratch for MHC, reusing the barcode-based honey module. We brought the field and factory teams into module-based training, mapped the full flow in nine stages — from beekeeper to sale — and field-tested the link between bucket code and beekeeper. Process gaps found one day were fixed the same day and became the next day's field test.",
     },
     decisions: [
       {
@@ -723,15 +695,15 @@ export const projects: Project[] = [
       {
         title: { pt: "Lotes de muitos-para-um na fábrica", en: "Many-to-one batches in the factory" },
         body: {
-          pt: "Vários baldes alimentam um filtro e um lote prensado tem várias origens. O modelo cru → filtrado → prensado/misturado guarda essas origens, para que o mel classificado por cor (claro, médio, escuro) e a cera continuem rastreáveis até aos baldes iniciais.",
-          en: "Several buckets feed one filter and a pressed batch has several sources. The raw → filtered → pressed/blended model keeps those sources, so colour-graded honey (light, medium, dark) and wax stay traceable back to the original buckets.",
+          pt: "Vários baldes alimentam um filtro e um lote prensado tem várias origens. O sistema guarda essas origens (cru → filtrado → prensado/misturado), para que o mel classificado por cor (claro, médio, escuro) e a cera continuem rastreáveis até aos baldes iniciais.",
+          en: "Several buckets feed one filter and a pressed batch has several sources. The system keeps those sources (raw → filtered → pressed/blended), so colour-graded honey (light, medium, dark) and wax stay traceable back to the original buckets.",
         },
       },
       {
-        title: { pt: "Colmeias como campos personalizados", en: "Hives as custom fields" },
+        title: { pt: "Colmeias registadas no campo de produção", en: "Hives recorded on the production field" },
         body: {
-          pt: "O número de colmeias e os tipos (tradicional, KTB e Langstroth) ficam em campos personalizados do campo de produção, sem alterar o esquema da base de dados.",
-          en: "The number of hives and their types (traditional, KTB and Langstroth) live in custom fields on the production field, without changing the database schema.",
+          pt: "O número de colmeias e os tipos (tradicional, KTB e Langstroth) ficam registados no campo de produção do apicultor, sem mudanças no sistema.",
+          en: "The number of hives and their types (traditional, KTB and Langstroth) are recorded on the beekeeper's production field, with no changes to the system.",
         },
       },
       {
@@ -959,8 +931,8 @@ export const projects: Project[] = [
       {
         title: { pt: "Rendimento esperado definido por empresa", en: "Expected yield set per company" },
         body: {
-          pt: "O Super Admin define a faixa de rendimento esperado da fábrica (mínimo e máximo, em %). Sem ela vale a configuração da instalação e, sem esta, a mediana das produções com uma margem de 10 pontos. Os lotes fora da faixa são assinalados nos relatórios e no painel.",
-          en: "The Super Admin sets the factory's expected yield range (minimum and maximum, in %). Without it the installation setting applies and, failing that, the median of past production with a 10-point margin. Batches outside the range are flagged in reports and on the dashboard.",
+          pt: "A administração define a faixa de rendimento esperado da fábrica (mínimo e máximo, em %). Sem ela vale a configuração geral e, sem esta, a mediana das produções anteriores com uma margem de 10 pontos. Os lotes fora da faixa são assinalados nos relatórios e no painel.",
+          en: "Administrators set the factory's expected yield range (minimum and maximum, in %). Without it the general setting applies and, failing that, the median of past production with a 10-point margin. Batches outside the range are flagged in reports and on the dashboard.",
         },
       },
       {
@@ -974,7 +946,7 @@ export const projects: Project[] = [
         title: { pt: "Uma página para seguir o lote", en: "One page to follow a batch" },
         body: {
           pt: "Lê-se ou escreve-se o código do lote e aparecem o estado, a linha, as datas, a copra de entrada, o óleo, o rendimento e o FFA, o percurso com as áreas de origem e, em separadores, guias, compras, depósitos e medições — com impressão, Excel e PDF.",
-          en: "Scan or type the batch code to see its status, line, dates, incoming copra, oil, yield and FFA, the path with its source areas and, in tabs, waybills, purchases, tanks and measurements — with print, Excel and PDF.",
+          en: "Scan or type the batch code to see its status, line, dates, incoming copra, oil, yield and FFA, the path with its source areas and, in tabs, waybills, purchases, tanks and measurements — ready to print or export.",
         },
       },
       {
@@ -1336,8 +1308,8 @@ export const projects: Project[] = [
       en: "VaMoz Competir (Strengthening competitiveness in selected value chains in Mozambique) is a GIZ project commissioned by BMZ and co-financed by the EU, running from September 2023 to March 2029 and implemented by NIRAS. It links lead agribusinesses with MSMEs and smallholder farmers, and one of its work streams supports digital solutions for supply chain management. To access credit, buyers and reliable reporting, the supported companies needed digital data on their farmers and purchases.",
     },
     solution: {
-      pt: "Entre Outubro de 2025 e Julho de 2026 o Edson coordenou, pela Associação Empoderando Moçambique, a implementação do FAMS nas empresas apoiadas pela NIRAS, em duas fases: implementação inicial (Nov 2025 – Fev 2026) e missões de reforço e seguimento (Jul 2026). Liderou no terreno as missões na DREAM Agro (Lichinga/Lumbi), Green Agro Commodities (Nampula), PROIMAC (Maganja da Costa) e Moz Agri (Bárue); as restantes foram feitas por colegas da equipa. Em cada empresa: FAMS web e mobile, perfis de utilizador, módulos de Produtores, Formações, Inquéritos, Compras, Insumos e Crédito, e formação em registo de produtores com georreferenciação. A Companhia de Búzi não chegou a iniciar. A OLIMAX (copra) e a MHC (mel), também ligadas a este trabalho, têm estudos de caso próprios.",
-      en: "Between October 2025 and July 2026 Edson coordinated, for Associação Empoderando Moçambique, the FAMS rollout to the companies supported by NIRAS, in two phases: initial implementation (Nov 2025 – Feb 2026) and reinforcement and follow-up missions (Jul 2026). He led the field missions at DREAM Agro (Lichinga/Lumbi), Green Agro Commodities (Nampula), PROIMAC (Maganja da Costa) and Moz Agri (Bárue); the others were run by team colleagues. At each company: FAMS web and mobile, user profiles, the Farmers, Trainings, Surveys, Purchases, Inputs and Credit modules, and training in farmer registration with georeferencing. Companhia de Búzi did not start. OLIMAX (copra) and MHC (honey), also linked to this work, have their own case studies.",
+      pt: "Entre Outubro de 2025 e 15 de Dezembro de 2026 o Edson coordenou, pela Associação Empoderando Moçambique, a implementação do FAMS nas empresas apoiadas pela NIRAS, em duas fases: implementação inicial (Nov 2025 – Fev 2026) e missões de reforço e seguimento (Jul 2026). Liderou no terreno as missões na DREAM Agro (Lichinga/Lumbi), Green Agro Commodities (Nampula), PROIMAC (Maganja da Costa) e Moz Agri (Bárue); as restantes foram feitas por colegas da equipa. Em cada empresa: FAMS web e mobile, perfis de utilizador, módulos de Produtores, Formações, Inquéritos, Compras, Insumos e Crédito, e formação em registo de produtores com georreferenciação. A Companhia de Búzi não chegou a iniciar. A OLIMAX (copra) e a MHC (mel), também ligadas a este trabalho, têm estudos de caso próprios.",
+      en: "Between October 2025 and 15 December 2026 Edson coordinated, for Associação Empoderando Moçambique, the FAMS rollout to the companies supported by NIRAS, in two phases: initial implementation (Nov 2025 – Feb 2026) and reinforcement and follow-up missions (Jul 2026). He led the field missions at DREAM Agro (Lichinga/Lumbi), Green Agro Commodities (Nampula), PROIMAC (Maganja da Costa) and Moz Agri (Bárue); the others were run by team colleagues. At each company: FAMS web and mobile, user profiles, the Farmers, Trainings, Surveys, Purchases, Inputs and Credit modules, and training in farmer registration with georeferencing. Companhia de Búzi did not start. OLIMAX (copra) and MHC (honey), also linked to this work, have their own case studies.",
     },
     decisions: [
       {
@@ -1350,15 +1322,15 @@ export const projects: Project[] = [
       {
         title: { pt: "Medir a adopção, não só a instalação", en: "Measuring adoption, not just installation" },
         body: {
-          pt: "A segunda fase foi desenhada para ver o uso real nas três empresas com mais operação. O que se encontrou — dados acumulados nos dispositivos, registos duplicados, pouca rede — virou backlog de produto: alerta de duplicados na criação de produtores, painel de sincronização por agente e melhorias ao módulo de Formações.",
-          en: "The second phase was designed to check real usage at the three companies with the most activity. What it found — data piling up on devices, duplicate records, poor coverage — became product backlog: a duplicate warning when creating farmers, a per-agent sync dashboard and improvements to the Trainings module.",
+          pt: "A segunda fase foi desenhada para ver o uso real nas três empresas com mais operação. O que se encontrou — dados acumulados nos dispositivos, registos duplicados, pouca rede — virou lista de melhorias do produto: alerta de duplicados na criação de produtores, painel de sincronização por agente e melhorias ao módulo de Formações.",
+          en: "The second phase was designed to check real usage at the three companies with the most activity. What it found — data piling up on devices, duplicate records, poor coverage — became product improvements: a duplicate warning when creating farmers, a per-agent sync dashboard and improvements to the Trainings module.",
         },
       },
       {
-        title: { pt: "Integrar com a GIZ/Reframe sem API", en: "Integrating with GIZ/Reframe without an API" },
+        title: { pt: "Integrar com a GIZ/Reframe sem ligação directa", en: "Integrating with GIZ/Reframe without a direct link" },
         body: {
-          pt: "Para a análise de formações da GIZ/Reframe, acordou-se uma troca por modelo Excel em vez de uma ligação API: os técnicos lançam as listas de presença no FAMS e o sistema exporta o ficheiro consolidado. O FAMS ganhou uma matriz de presenças por produtor e por sessão, alinhada com o critério de conclusão (pelo menos 8 sessões).",
-          en: "For GIZ/Reframe's training analysis, an Excel template exchange was agreed instead of an API connection: technicians enter attendance lists in FAMS and the system exports the consolidated file. FAMS gained an attendance matrix per farmer and per session, aligned with the completion criterion (at least 8 sessions).",
+          pt: "Para a análise de formações da GIZ/Reframe, acordou-se uma troca por modelo Excel em vez de uma ligação entre sistemas: os técnicos lançam as listas de presença no FAMS e o sistema exporta o ficheiro consolidado. O FAMS ganhou uma matriz de presenças por produtor e por sessão, alinhada com o critério de conclusão (pelo menos 8 sessões).",
+          en: "For GIZ/Reframe's training analysis, an Excel template exchange was agreed instead of a link between systems: technicians enter attendance lists in FAMS and the system exports the consolidated file. FAMS gained an attendance matrix per farmer and per session, aligned with the completion criterion (at least 8 sessions).",
         },
       },
       {
@@ -1448,15 +1420,15 @@ export const projects: Project[] = [
       en: "In GIZ's local company promotion programme, with COMO Consult as implementing partner, each company partnership aims to improve competitiveness and benefit the smallholders who sell to it — and COMO highlights digital solutions, such as barcodes, for transparency and traceability in supply chains. ProEcon's partner companies worked with thousands of smallholders but recorded everything on paper. In 2020 GIZ decided to build its own software for them, after assessing around 20 companies.",
     },
     solution: {
-      pt: "Desde o lançamento do FAMS em Fevereiro de 2021 até Novembro de 2023, o Edson levou o sistema a dez agronegócios: levantamento de requisitos, migração de dados, configuração, formação e suporte. Os pedidos destes clientes deram origem a módulos que ele próprio programou no backend — entre eles, em 2023, a fábrica de fibra de algodão da Sociedade de Mutuali.",
-      en: "From the FAMS launch in February 2021 until November 2023, Edson took the system to ten agribusinesses: requirements, data migration, configuration, training and support. Requests from these clients became modules he built himself in the backend — among them, in 2023, the cotton fibre factory of Sociedade de Mutuali.",
+      pt: "Desde o lançamento do FAMS em Fevereiro de 2021 até Novembro de 2023, o Edson levou o sistema a dez agronegócios: levantamento de requisitos, migração de dados, configuração, formação e suporte. Os pedidos destes clientes deram origem a módulos que ele próprio desenvolveu — entre eles, em 2023, a fábrica de fibra de algodão da Sociedade de Mutuali.",
+      en: "From the FAMS launch in February 2021 until November 2023, Edson took the system to ten agribusinesses: requirements, data migration, configuration, training and support. Requests from these clients became modules he built himself — among them, in 2023, the cotton fibre factory of Sociedade de Mutuali.",
     },
     decisions: [
       {
         title: { pt: "Implementar e programar na mesma equipa", en: "Implementing and coding in the same team" },
         body: {
-          pt: "Como o implementador era também quem programava o backend, os pedidos do terreno passavam rapidamente para versões do produto, registadas no changelog.",
-          en: "Because the implementer was also the person writing the backend, field requests quickly became product releases, recorded in the changelog.",
+          pt: "Como o implementador era também quem desenvolvia o sistema, os pedidos do terreno passavam rapidamente para novas versões do produto.",
+          en: "Because the implementer was also the person building the system, field requests quickly became product releases.",
         },
       },
     ],
@@ -1509,16 +1481,16 @@ export const projects: Project[] = [
     slug: "fams-website",
     name: { pt: "Site do FAMS", en: "FAMS website" },
     tagline: {
-      pt: "Site comercial bilingue do FAMS, com planos, dispositivos, página do Mahala e changelog lido ao vivo da API.",
-      en: "Bilingual FAMS marketing site, with plans, devices, a Mahala page and a changelog read live from the API.",
+      pt: "Site comercial bilingue do FAMS, com planos, dispositivos, página do Mahala e novidades do produto sempre actualizadas.",
+      en: "Bilingual FAMS marketing site, with plans, devices, a Mahala page and always up-to-date product news.",
     },
     period: "2024–2026",
     status: "production",
     categories: ["agritech"],
     tech: ["HTML/CSS", "JavaScript", "Bootstrap", "PHP", "GitHub Actions"],
     role: {
-      pt: "Maior contribuidor: redesenho, páginas PT/EN, SEO e deploy",
-      en: "Main contributor: redesign, PT/EN pages, SEO and deploy",
+      pt: "Maior contribuidor: redesenho, páginas em português e inglês, visibilidade nos motores de busca e publicação",
+      en: "Main contributor: redesign, Portuguese and English pages, search visibility and publishing",
     },
     authorship: "main",
     problem: {
@@ -1526,36 +1498,36 @@ export const projects: Project[] = [
       en: "FAMS needed a storefront for agribusinesses — modules, plugins, plans, devices, newsletter and demo requests — separate from the application. With Mahala, it also needed a direct path to free sign-up.",
     },
     solution: {
-      pt: "Um site estático em HTML, CSS e JavaScript, com um pequeno backend PHP para o formulário de contacto. Em 2026 o Edson redesenhou as páginas em português e inglês, acrescentou a página do Mahala, meta tags e imagens Open Graph por idioma, e um workflow de deploy com regras de alojamento mais restritas.",
-      en: "A static HTML, CSS and JavaScript site with a small PHP backend for the contact form. In 2026 Edson redesigned the Portuguese and English pages, added the Mahala page, per-language meta tags and Open Graph images, and a deploy workflow with stricter hosting rules.",
+      pt: "Um site simples e rápido, com um formulário de contacto. Em 2026 o Edson redesenhou as páginas em português e inglês, acrescentou a página do Mahala, pré-visualizações por idioma ao partilhar ligações e um processo de publicação mais seguro.",
+      en: "A simple, fast site with a contact form. In 2026 Edson redesigned the Portuguese and English pages, added the Mahala page, per-language previews when links are shared and a safer publishing process.",
     },
     decisions: [
       {
-        title: { pt: "Changelog lido da API da aplicação", en: "Changelog read from the application API" },
+        title: { pt: "Novidades do produto sempre actualizadas", en: "Product news that is always up to date" },
         body: {
-          pt: "A página de changelog pede as versões à API do FAMS, com timeout de 8 s, validação do payload e um segundo servidor de reserva. O site nunca fica desactualizado face ao produto.",
-          en: "The changelog page fetches releases from the FAMS API, with an 8 s timeout, payload validation and a fallback server. The site never falls behind the product.",
+          pt: "A página de novidades vai buscar as versões directamente ao FAMS, com uma alternativa caso o servidor principal falhe. O site nunca fica desactualizado face ao produto.",
+          en: "The news page pulls releases straight from FAMS, with a fallback if the main server fails. The site never falls behind the product.",
         },
       },
       {
-        title: { pt: "Idiomas em árvores de ficheiros espelhadas", en: "Languages as mirrored file trees" },
+        title: { pt: "Português e inglês com as mesmas páginas", en: "Portuguese and English with the same pages" },
         body: {
-          pt: "Português na raiz e inglês em /en/, com as mesmas páginas. Sem build nem framework, qualquer pessoa da equipa consegue editar o texto.",
-          en: "Portuguese at the root and English under /en/, with the same pages. With no build step or framework, anyone on the team can edit the copy.",
+          pt: "As duas línguas têm exactamente as mesmas páginas. Sem ferramentas complicadas, qualquer pessoa da equipa consegue editar o texto.",
+          en: "Both languages have exactly the same pages. With no complicated tooling, anyone on the team can edit the copy.",
         },
       },
       {
         title: { pt: "Tema escuro sem piscar", en: "Dark theme without a flash" },
         body: {
-          pt: "Um pequeno script no <head> aplica o tema guardado antes do primeiro paint.",
-          en: "A small script in the <head> applies the saved theme before first paint.",
+          pt: "O site lembra o tema escolhido e aplica-o logo ao abrir, sem um clarão branco.",
+          en: "The site remembers the chosen theme and applies it as soon as it opens, without a white flash.",
         },
       },
       {
-        title: { pt: "Alojamento mais fechado", en: "Tighter hosting" },
+        title: { pt: "Publicação mais segura", en: "Safer publishing" },
         body: {
-          pt: "O deploy bloqueia o acesso público a dotfiles e a vendor, recusa métodos HTTP desnecessários e acerta as permissões dos ficheiros.",
-          en: "The deploy blocks public access to dotfiles and vendor, rejects unneeded HTTP methods and sets file permissions.",
+          pt: "A publicação bloqueia o acesso público a ficheiros internos e recusa pedidos desnecessários.",
+          en: "Publishing blocks public access to internal files and rejects unneeded requests.",
         },
       },
     ],
@@ -1615,59 +1587,59 @@ export const projects: Project[] = [
     slug: "laravel-teams-logging",
     name: "laravel-teams-logging",
     tagline: {
-      pt: "Fork mantido de um pacote Composer que envia os logs do Laravel para o Microsoft Teams, usado em produção pelo FAMS.",
-      en: "Maintained fork of a Composer package that sends Laravel logs to Microsoft Teams, used in production by FAMS.",
+      pt: "Ferramenta mantida pelo Edson que envia os alertas de erro do sistema para o Microsoft Teams, usada em produção pelo FAMS.",
+      en: "Tool maintained by Edson that sends the system's error alerts to Microsoft Teams, used in production by FAMS.",
     },
     period: "2022",
     status: "production",
     categories: ["reliability"],
     tech: ["PHP", "Laravel"],
     role: {
-      pt: "Mantenedor do fork e publicação no Packagist",
-      en: "Fork maintainer and Packagist publisher",
+      pt: "Mantenedor da ferramenta e publicação para outras equipas",
+      en: "Tool maintainer and publisher for other teams",
     },
     authorship: "contributor",
     problem: {
-      pt: "A equipa do FAMS precisava de saber das excepções nos servidores dos clientes quando aconteciam, sem montar uma stack de observabilidade. O pacote original, de 2018, não servia a versão de Laravel que o FAMS usava.",
-      en: "The FAMS team needed to know about exceptions on client servers as they happened, without running an observability stack. The original 2018 package did not support the Laravel version FAMS used.",
+      pt: "A equipa do FAMS precisava de saber dos erros nos servidores dos clientes quando aconteciam, sem montar um sistema de monitorização complexo. A ferramenta original, de 2018, deixou de servir a versão do sistema que o FAMS usava.",
+      en: "The FAMS team needed to know about errors on client servers as they happened, without running a complex monitoring system. The original 2018 tool no longer worked with the version of the system FAMS used.",
     },
     solution: {
-      pt: "Em Novembro de 2022 o Edson fez fork do pacote de Sabar Tampubolon, mudou o namespace, corrigiu os tipos de retorno e o estilo dos cartões, refez os avatares por nível de log e publicou-o no Packagist. O FAMS usa-o como canal teams, ligado por uma flag de configuração.",
-      en: "In November 2022 Edson forked Sabar Tampubolon's package, renamed the namespace, fixed return types and card styling, redid the per-level avatars and published it on Packagist. FAMS uses it as a teams channel, switched on by a config flag.",
+      pt: "Em Novembro de 2022 o Edson pegou na ferramenta original, de Sabar Tampubolon, corrigiu-a, melhorou o aspecto das mensagens, refez os ícones por nível de gravidade e publicou-a para outras equipas usarem. O FAMS usa-a como canal de alertas, que se liga ou desliga por configuração.",
+      en: "In November 2022 Edson took Sabar Tampubolon's original tool, fixed it, improved how the messages look, redid the icons per severity level and published it for other teams to use. FAMS uses it as an alert channel that can be switched on or off by configuration.",
     },
     decisions: [
       {
-        title: { pt: "Canal Monolog personalizado", en: "Custom Monolog channel" },
+        title: { pt: "Liga-se sem mexer no sistema", en: "Plugs in without touching the system" },
         body: {
-          pt: "Liga-se em config/logging.php com 'via' => LoggerChannel::class, sem mexer no código da aplicação.",
-          en: "It plugs into config/logging.php with 'via' => LoggerChannel::class, without touching application code.",
+          pt: "Basta uma linha de configuração para ligar os alertas, sem alterar o código do sistema.",
+          en: "A single configuration line switches the alerts on, without changing the system's code.",
         },
       },
       {
-        title: { pt: "Cor e avatar por nível PSR-3", en: "Colour and avatar per PSR-3 level" },
+        title: { pt: "Cor e ícone por gravidade", en: "Colour and icon per severity" },
         body: {
-          pt: "Cada nível, de debug a emergency, tem cor e avatar próprios, para distinguir um aviso de uma falha no meio do chat.",
-          en: "Each level, from debug to emergency, has its own colour and avatar, so a warning is easy to tell from a failure in the chat.",
+          pt: "Cada nível, de simples informação a emergência, tem cor e ícone próprios, para distinguir um aviso de uma falha no meio da conversa.",
+          en: "Each level, from simple information to emergency, has its own colour and icon, so a warning is easy to tell from a failure in the chat.",
         },
       },
       {
         title: { pt: "Activação por ambiente", en: "Enabled per environment" },
         body: {
-          pt: "No FAMS o canal só entra na stack de logs quando a flag está ligada, para os servidores de teste não encherem o canal.",
-          en: "In FAMS the channel only joins the log stack when the flag is on, so test servers don't flood the channel.",
+          pt: "No FAMS o canal só fica activo quando está ligado na configuração, para os servidores de teste não encherem a conversa.",
+          en: "In FAMS the channel is only active when switched on in the configuration, so test servers don't flood the chat.",
         },
       },
     ],
     results: [
       {
         value: "113",
-        label: { pt: "instalações no Packagist", en: "Packagist installs" },
+        label: { pt: "instalações por outras equipas", en: "installs by other teams" },
         source: { pt: "packagist.org, consultado em 29/09/2026", en: "packagist.org, checked 29 Sep 2026" },
         url: "https://packagist.org/packages/edsonjorgef1/laravel-teams-logging",
       },
       {
         value: "FAMS",
-        label: { pt: "usado em produção no backend", en: "used in production by the backend" },
+        label: { pt: "usado em produção no sistema central", en: "used in production by the central system" },
         source: { pt: "código-fonte do projecto", en: "project source code" },
       },
     ],
@@ -1675,8 +1647,8 @@ export const projects: Project[] = [
       {
         src: "/work/laravel-teams-logging/01.webp",
         alt: {
-          pt: "Repositório laravel-teams-logging no GitHub, com a indicação de fork do projecto original",
-          en: "laravel-teams-logging repository on GitHub, marked as a fork of the original project",
+          pt: "Repositório da ferramenta no GitHub, com a indicação de que parte do projecto original",
+          en: "The tool's repository on GitHub, marked as derived from the original project",
         },
         width: 1440,
         height: 900,
@@ -1685,8 +1657,8 @@ export const projects: Project[] = [
       {
         src: "/work/laravel-teams-logging/02.webp",
         alt: {
-          pt: "Página do pacote no Packagist com o comando composer require, dependências e estatísticas de instalação",
-          en: "Package page on Packagist with the composer require command, dependencies and install statistics",
+          pt: "Página da ferramenta no Packagist, com instruções de instalação, dependências e estatísticas de utilização",
+          en: "The tool's page on Packagist, with install instructions, dependencies and usage statistics",
         },
         width: 1440,
         height: 790,
