@@ -32,6 +32,8 @@ Caminhos de repositórios são relativos a `~/DEV_SETUP/` (excepto os que começ
 
 - **Menu Karibu passa a visível** (pedido do Edson, 2026-12-19): sem `unlisted`, nome "Menu Karibu", estado production, ordem 3.5 (logo a seguir a FAMS, JURIS e Kukura, sem entrar nos destaques da página inicial). Texto refeito a partir do changelog 2.0.0–2.24.0 (23 Out – 18 Dez 2026). Sem preços. Continua sem referência ao Manna Software. Capturas novas (2026-12-19, site em produção): 01 página inicial (desktop) e 02–06 catálogos de exemplo no telemóvel — TECAP, Pão Caseiro, Ouriço, Garden Hotel (demonstração), Nedson's S.A. Os exemplos e respectivos logótipos foram pedidos pelo Edson; ligações para os 5 catálogos em `links`.
 
+- **IPP — consultoria de digitalização** (Edson, 2026-12-19): o Edson dá consultoria na criação do plano de digitalização do Instituto Politécnico Planalto (Chimoio); a primeira fase é o registo académico (SIGA) e o portal do estudante, com inovações a caminho. Nova entrada na experiência ("2026 – Presente"), caso `siga-ipp` reenquadrado como primeira fase do plano (estado mantém-se "development"), link para ipp.edu.mz, item no "Agora" e no foco actual do site pessoal. Entregas recentes (painel estratégico, arquivo de estudantes, novo visual do site) vêm dos commits/sessões de Nov–Dez 2026.
+
 ## Regras usadas (manter)
 
 1. **Autoria (uso interno, não mostrar no site) = só `git log --all -i --author=edson`** (nomes Edson Famanda, Edson Jorge Francisco, edsonjorgef1; emails edson@equipmoz.org e Edsonjorgef1@gmail.com). O domínio `@equipmoz.org` é da equipa toda — não conta.

@@ -261,16 +261,16 @@ export const projects: Project[] = [
     slug: "siga-ipp",
     name: "SIGA – Instituto Politécnico Planalto",
     tagline: {
-      pt: "Manutenção e modernização de um sistema académico e financeiro herdado, sem o reescrever.",
-      en: "Maintaining and modernising an inherited academic and finance system, without rewriting it.",
+      pt: "Primeira fase do plano de digitalização do IPP: registo académico e portal do estudante, a partir de um sistema herdado modernizado sem o reescrever.",
+      en: "First phase of IPP's digitalisation plan: academic records and a student portal, built on an inherited system modernised without a rewrite.",
     },
     period: "2026",
     status: "development",
     categories: ["reliability"],
     tech: ["PHP", "MySQL", "Bootstrap", "JavaScript", "Coolify"],
     role: {
-      pt: "Mantenedor e responsável pela evolução do sistema (segurança, módulo financeiro, dados e publicação)",
-      en: "Maintainer responsible for evolving the system (security, finance module, data and release)",
+      pt: "Consultor do plano de digitalização e responsável pela evolução do sistema (segurança, módulo financeiro, dados e publicação)",
+      en: "Digitalisation plan consultant, responsible for evolving the system (security, finance module, data and release)",
     },
     authorship: "contributor",
     client: "Instituto Politécnico Planalto (IPP)",
@@ -279,8 +279,8 @@ export const projects: Project[] = [
       en: "IPP runs enrolment, registration, classes, internships, fees and student accounts on an inherited system I did not write. It had security flaws, inconsistently stored data and inconsistent finance rules for fines, fees and deposits.",
     },
     solution: {
-      pt: "Assumi a manutenção: guardei o sistema herdado sob controlo de versões e trabalho os pedidos da instituição em lotes numerados. Fiz uma auditoria de segurança e corrigi falhas de acesso, escrevi testes para o módulo financeiro, uniformizei os dados e modernizei a publicação do sistema. Entre as entregas estão o pagamento de propinas pelo saldo da conta, a conferência de depósitos pela Secretaria e o portal do estudante com inscrição online.",
-      en: "I took over maintenance: I put the inherited system under version control and handle the institution's requests in numbered batches. I ran a security audit and fixed access flaws, wrote tests for the finance module, made the data consistent and modernised how the system is released. Deliveries include paying fees from the account balance, deposit checks by the registry office and a student portal with online enrolment.",
+      pt: "Assumi a manutenção: guardei o sistema herdado sob controlo de versões e trabalho os pedidos da instituição em lotes numerados. Fiz uma auditoria de segurança e corrigi falhas de acesso, escrevi testes para o módulo financeiro, uniformizei os dados e modernizei a publicação do sistema. Entre as entregas estão o pagamento de propinas pelo saldo da conta, a conferência de depósitos pela Secretaria, o portal do estudante com inscrição online, um painel estratégico para a direcção e o arquivo de estudantes. Este trabalho é a primeira fase do plano de digitalização do IPP, em que dou consultoria, com novas inovações a caminho.",
+      en: "I took over maintenance: I put the inherited system under version control and handle the institution's requests in numbered batches. I ran a security audit and fixed access flaws, wrote tests for the finance module, made the data consistent and modernised how the system is released. Deliveries include paying fees from the account balance, deposit checks by the registry office, a student portal with online enrolment, a strategic dashboard for the board and a student archive. This work is the first phase of IPP's digitalisation plan, on which I consult, with more innovations on the way.",
     },
     decisions: [
       {
@@ -374,7 +374,7 @@ export const projects: Project[] = [
         device: "desktop",
       },
     ],
-    links: [],
+    links: [{ label: { pt: "Instituto Politécnico Planalto", en: "Instituto Politécnico Planalto" }, href: "https://ipp.edu.mz" }],
     order: 21,
   },
 
