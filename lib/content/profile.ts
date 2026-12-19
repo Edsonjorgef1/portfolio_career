@@ -42,8 +42,8 @@ export const ABOUT: { paragraphs: L[] } = {
       en: "I'm a software engineer and digital systems architect based in Beira, Mozambique. Since 2021 I've been co-founder and technical lead of FAMS, the farmer and agribusiness management platform that grew out of a GIZ initiative and which I keep in production: backend, the API behind the field apps, tests and deploy pipeline.",
     },
     {
-      pt: "Antes e à volta do FAMS, construí e mantive APIs para informação legal (JURIS), primeiros socorros (Consultare), referência de pacientes (H-Link) e recursos cristãos (Fonte da Vida), uma plataforma de gestão de queixas para o FUNAE e, hoje, a modernização do sistema académico de um instituto politécnico.",
-      en: "Before and around FAMS, I built and maintained APIs for legal information (JURIS), first aid (Consultare), patient referral (H-Link) and Christian resources (Fonte da Vida), a grievance management platform for FUNAE and, today, the modernisation of a polytechnic institute's academic system.",
+      pt: "Antes e à volta do FAMS, construí e mantive APIs para informação legal (JURIS), primeiros socorros (Consultare), referência de pacientes (H-Link) e recursos cristãos (Fonte da Vida), uma plataforma de gestão de queixas para o FUNAE e, hoje, a consultoria no plano de digitalização do Instituto Politécnico Planalto, a começar pelo registo académico e pelo portal do estudante.",
+      en: "Before and around FAMS, I built and maintained APIs for legal information (JURIS), first aid (Consultare), patient referral (H-Link) and Christian resources (Fonte da Vida), a grievance management platform for FUNAE and, today, consulting on Instituto Politécnico Planalto's digitalisation plan, starting with academic records and the student portal.",
     },
     {
       pt: "As minhas funções sempre exigiram gestão e coordenação — de equipas, de clientes e de projectos com parceiros como GIZ, NIRAS e Enabel — e nunca deixei a parte técnica. Programo no dia a dia, faço revisão de código, integrações e decisões de arquitectura, acompanho os pipelines de deploy e entro directamente na resolução de problemas em produção. Estou pronto para projectos com coordenação internacional.",
@@ -149,6 +149,25 @@ export const EXPERIENCE: ExperienceItem[] = [
       {
         pt: "Acesso directo da NIRAS e da equipa de Monitoria e Avaliação da GIZ aos dados do FAMS, e exportação das presenças para a análise GIZ/Reframe.",
         en: "Direct FAMS data access for NIRAS and GIZ's Monitoring and Evaluation team, and attendance exports for the GIZ/Reframe analysis.",
+      },
+    ],
+  },
+  {
+    company: "Instituto Politécnico Planalto (IPP), Chimoio · consultoria",
+    role: { pt: "Consultor de digitalização", en: "Digitalisation consultant" },
+    period: { pt: "2026 – Presente", en: "2026 – Present" },
+    bullets: [
+      {
+        pt: "Consultoria na criação do plano de digitalização do instituto, com novas inovações a caminho.",
+        en: "Consulting on the institute's digitalisation plan, with more innovations on the way.",
+      },
+      {
+        pt: "Primeira fase em curso: registo académico (SIGA) e portal do estudante, com matrícula online, conta do estudante e pagamento de propinas pelo saldo.",
+        en: "First phase under way: academic records (SIGA) and a student portal, with online enrolment, student accounts and fee payment from the account balance.",
+      },
+      {
+        pt: "Modernização do sistema herdado sem o parar: auditoria de segurança, testes automáticos ao módulo financeiro, dados uniformizados e publicação moderna; depois, painel estratégico para a direcção, arquivo de estudantes e novo visual do SIGA, do portal e do site ipp.edu.mz.",
+        en: "Modernised the inherited system without stopping it: security audit, automated tests for the finance module, consistent data and a modern release process; then a strategic dashboard for the board, a student archive and a new look for SIGA, the portal and the ipp.edu.mz website.",
       },
     ],
   },
@@ -288,12 +307,12 @@ export const NOW = {
       evidence: { pt: "fim a 15 Dez 2026", en: "ended 15 Dec 2026" },
     },
     {
-      title: { pt: "SIGA — sistema académico do Instituto Politécnico Planalto", en: "SIGA — academic system for Instituto Politécnico Planalto" },
+      title: { pt: "IPP — plano de digitalização do Instituto Politécnico Planalto", en: "IPP — digitalisation plan for Instituto Politécnico Planalto" },
       body: {
-        pt: "Depois da modernização do sistema herdado, novas funcionalidades: painel estratégico para a direcção, arquivo de estudantes, melhorias na matrícula online, modo escuro e um novo visual do SIGA, do portal do estudante e do site institucional.",
-        en: "After modernising the inherited system, new features: a strategic dashboard for the board, a student archive, online enrolment improvements, dark mode and a refreshed look for SIGA, the student portal and the institute's website.",
+        pt: "Dou consultoria na criação do plano de digitalização do IPP, em Chimoio. A primeira fase já está em curso, com o registo académico e o portal do estudante; as últimas entregas foram um painel estratégico para a direcção, o arquivo de estudantes e melhorias na matrícula online. Há novas inovações a caminho.",
+        en: "I'm consulting on the digitalisation plan for IPP, in Chimoio. The first phase is under way, with academic records and the student portal; the latest deliveries were a strategic dashboard for the board, a student archive and online enrolment improvements. More innovations are on the way.",
       },
-      evidence: { pt: "versão 1.12 a 12 Dez 2026", en: "version 1.12 on 12 Dec 2026" },
+      evidence: { pt: "SIGA versão 1.12 a 12 Dez 2026", en: "SIGA version 1.12 on 12 Dec 2026" },
     },
     {
       title: { pt: "JURIS — Juris Bot no WhatsApp", en: "JURIS — Juris Bot on WhatsApp" },
