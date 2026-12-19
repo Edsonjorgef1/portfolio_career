@@ -1,124 +1,116 @@
 import type { Project } from "@/types/content";
 
 export const projects: Project[] = [
-  // ───────────────────────────────────────────── Karibu Menu
+  // ───────────────────────────────────────────── Menu Karibu
   {
     slug: "karibu-menu",
-    unlisted: true,
-    name: "Karibu Menu",
+    name: "Menu Karibu",
     tagline: {
-      pt: "Menu digital por QR Code e pedidos à mesa para restaurantes e pequenos negócios.",
-      en: "QR-code digital menu and table ordering for restaurants and small businesses.",
+      pt: "Catálogo digital com um QR Code e um link, em português, inglês e francês: pedidos pelo WhatsApp ou pela plataforma, vendas ao balcão e fluxo de caixa no painel do dono.",
+      en: "A digital catalogue behind one QR code and one link, in Portuguese, English and French: orders via WhatsApp or the platform, counter sales and cash flow in the owner's dashboard.",
     },
     period: "2026",
-    status: "development",
+    status: "production",
     categories: ["hospitality", "saas"],
-    tech: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "Docker"],
+    tech: ["Laravel", "PHP", "MySQL", "React", "Tailwind CSS", "Vite", "Docker"],
     role: {
       pt: "Líder técnico e co-criador do produto",
       en: "Technical lead and product co-creator",
     },
     authorship: "main",
     problem: {
-      pt: "Restaurantes e pequenos negócios em Moçambique reimprimem a carta sempre que muda um preço e não têm visão sobre os pedidos à mesa. As soluções estrangeiras assumem pagamento por cartão e cortam o serviço quando a mensalidade falha.",
-      en: "Restaurants and small businesses in Mozambique reprint the menu every time a price changes and have no view of table orders. Foreign tools assume card payments and cut the service when a subscription payment fails.",
+      pt: "Restaurantes, padarias, lojas e hotéis em Moçambique reimprimem a carta sempre que muda um preço, recebem pedidos soltos no WhatsApp e não sabem quanto venderam no dia. As soluções estrangeiras assumem pagamento por cartão, uma só língua e uma só moeda, e cortam o serviço quando a mensalidade falha.",
+      en: "Restaurants, bakeries, shops and hotels in Mozambique reprint the menu every time a price changes, take scattered orders on WhatsApp and do not know how much they sold that day. Foreign tools assume card payments, one language and one currency, and cut the service when a subscription payment fails.",
     },
     solution: {
-      pt: "Plataforma SaaS multi-empresa em Laravel: cada negócio gere o seu catálogo, gera QR Codes por mesa e recebe pedidos em tempo real. O cliente acompanha o estado do pedido (recebido, em preparo, pronto, entregue) no telemóvel, em PT ou EN. Produto co-detido.",
-      en: "Multi-tenant Laravel SaaS: each business manages its catalogue, generates per-table QR codes and receives orders in real time. The customer follows the order status (received, preparing, ready, delivered) on their phone, in PT or EN. Co-owned product.",
+      pt: "Cada negócio tem um catálogo com link curto (por exemplo menukaribu.com/pao-caseiro) e um só QR Code, que abre depressa mesmo com internet lenta. O cliente vê, junta ao carrinho e pede em três toques, para levantar ou receber em casa, pelo WhatsApp ou pela plataforma, e acompanha o pedido (recebido, em preparação, pronto, entregue). O painel, no computador ou no telemóvel como uma app, junta pedidos, vendas ao balcão, catálogo, equipa, visitas e fluxo de caixa. Produto co-detido, refeito por completo na versão 2.0 (Outubro de 2026).",
+      en: "Each business gets a catalogue with a short link (for example menukaribu.com/pao-caseiro) and a single QR code that opens quickly even on slow connections. Customers browse, add to cart and order in three taps, for pickup or delivery, via WhatsApp or the platform, and follow the order (received, preparing, ready, delivered). The dashboard, on a computer or on the phone as an app, brings together orders, counter sales, catalogue, team, visits and cash flow. A co-owned product, fully rebuilt in version 2.0 (October 2026).",
     },
     decisions: [
       {
         title: {
-          pt: "\"Modo Mahala\" em vez de bloquear o menu",
-          en: "\"Mahala mode\" instead of locking the menu",
+          pt: "Um catálogo que nunca fecha",
+          en: "A catalogue that never closes",
         },
         body: {
-          pt: "Uma licença suspensa ou expirada não desliga o menu: mostra um número limitado de produtos e um aviso discreto. Um QR morto na mesa prejudica o dono à frente dos clientes e torna a cobrança mais difícil, não mais fácil.",
-          en: "A suspended or expired licence does not switch the menu off: it shows a limited number of products and a discreet notice. A dead QR code on the table hurts the owner in front of customers and makes collecting payment harder, not easier.",
+          pt: "O plano gratuito (Mahala) e uma licença que expira não desligam o catálogo: mostram até 5 produtos e um aviso discreto. Um QR morto na mesa prejudica o dono à frente dos clientes e torna a cobrança mais difícil, não mais fácil.",
+          en: "The free plan (Mahala) and an expired licence do not switch the catalogue off: it shows up to 5 products and a discreet notice. A dead QR code on the table hurts the owner in front of customers and makes collecting payment harder, not easier.",
         },
       },
       {
         title: {
-          pt: "Uma única fonte de verdade para os planos",
-          en: "One source of truth for plans",
+          pt: "O WhatsApp como canal, não como concorrente",
+          en: "WhatsApp as a channel, not a competitor",
         },
         body: {
-          pt: "A matriz de funcionalidades por plano vive em config/plans.php, é lida em runtime por um PlanResolver e aplicada por middleware. A cache é invalidada quando a licença muda, por isso mudar um plano não exige tocar em controllers.",
-          en: "The per-plan feature matrix lives in config/plans.php, is read at runtime by a PlanResolver and enforced by middleware. The cache is invalidated when the licence changes, so changing a plan never means touching controllers.",
+          pt: "Os clientes já pedem pelo WhatsApp, por isso o pedido pode seguir por lá, na língua do cliente, com os artigos e o total, e fica registado uma só vez no painel com a etiqueta do canal. O negócio escolhe os canais que usa ou deixa o catálogo só para consulta.",
+          en: "Customers already order on WhatsApp, so the order can go there, in the customer's language, with the items and total, and is recorded once in the dashboard with a channel tag. Each business picks the channels it uses or keeps the catalogue view-only.",
         },
       },
       {
         title: {
-          pt: "Licenciamento manual em vez de gateway de pagamento",
-          en: "Manual licensing instead of a payment gateway",
+          pt: "Pronto para vender fora de Moçambique",
+          en: "Ready to sell beyond Mozambique",
         },
         body: {
-          pt: "O gateway de pagamento foi retirado: os pagamentos (M-Pesa, transferência, dinheiro) são confirmados fora do sistema e registados pelo super-admin, com histórico na tabela de pagamentos. Ficaram contratos de gateway para ligar um fornecedor mais tarde.",
-          en: "The payment gateway was removed: payments (M-Pesa, bank transfer, cash) are confirmed outside the system and recorded by the super-admin, with history kept in the payments table. Gateway contracts remain so a provider can be plugged in later.",
+          pt: "País e fuso por negócio, carteiras móveis de cada país (M-Pesa e e-Mola em Moçambique, MTN MoMo e Moov Money no Benim), preços em metical, rand, dólar ou franco CFA, com um valor aproximado noutra moeda ao lado, e painel e catálogo em português, inglês e francês.",
+          en: "Country and time zone per business, each country's mobile wallets (M-Pesa and e-Mola in Mozambique, MTN MoMo and Moov Money in Benin), prices in metical, rand, dollar or CFA franc, with an approximate value in a second currency alongside, and dashboard and catalogue in Portuguese, English and French.",
         },
       },
       {
         title: {
-          pt: "Migração aditiva de \"restaurante\" para \"negócio\"",
-          en: "Additive migration from \"restaurant\" to \"business\"",
+          pt: "Pagamentos onde o online não chega",
+          en: "Payments where online does not reach",
         },
         body: {
-          pt: "Para servir lojas e outros negócios, o domínio foi generalizado com migrações aditivas e aliases para as rotas antigas, cobertos por testes. Nenhum URL ou ID existente partiu e nunca foi preciso recriar a base de dados.",
-          en: "To serve shops and other businesses, the domain was generalised with additive migrations and aliases for the old routes, covered by tests. No existing URL or ID broke and the database never had to be rebuilt.",
+          pt: "O plano paga-se por M-Pesa, e-Mola, cartão, depósito com comprovativo ou ao embaixador local, e a licença activa quando a equipa confirma. Um programa de embaixadores, com comissões por níveis, leva o produto a outras cidades e países.",
+          en: "Plans can be paid by M-Pesa, e-Mola, card, bank deposit with proof, or to a local ambassador, and the licence activates once the team confirms. An ambassador programme with tiered commissions takes the product to other cities and countries.",
         },
       },
       {
         title: {
-          pt: "Pedidos em tempo real com Server-Sent Events",
-          en: "Real-time orders with Server-Sent Events",
+          pt: "Equipa com perfis e vários estabelecimentos",
+          en: "Team roles and multiple outlets",
         },
         body: {
-          pt: "O painel do negócio recebe novos pedidos e mudanças de estado por um stream SSE alimentado por eventos Laravel. É um canal só de ida, suficiente para este caso e sem servidor de WebSockets para manter.",
-          en: "The business dashboard receives new orders and status changes through an SSE stream fed by Laravel events. It is a one-way channel, enough for this case, with no WebSocket server to run.",
+          pt: "Dono, gestor e colaborador: o gestor cuida só do seu estabelecimento e o colaborador atende pedidos e regista vendas. O plano Business junta vários estabelecimentos numa conta, e acrescentar um paga só a diferença do período.",
+          en: "Owner, manager and staff: managers look after their own outlet only, and staff handle orders and record sales. The Business plan brings several outlets under one account, and adding one costs only the difference for the period.",
         },
       },
     ],
     results: [
       {
-        value: "73",
-        label: { pt: "migrações de base de dados", en: "database migrations" },
-        source: {
-          pt: "database/migrations, repositório karibu-menu",
-          en: "database/migrations, karibu-menu repository",
-        },
-      },
-      {
-        value: "37",
-        label: {
-          pt: "ficheiros de teste (a auditoria de Ago 2026 só encontrou o teste de exemplo)",
-          en: "test files (the Aug 2026 audit found only the example test)",
-        },
-        source: {
-          pt: "tests/ e docs/AUDIT_AND_PLAN.md, repositório karibu-menu",
-          en: "tests/ and docs/AUDIT_AND_PLAN.md, karibu-menu repository",
-        },
-      },
-      {
         value: "26",
-        label: { pt: "modelos de dados", en: "data models" },
-        source: {
-          pt: "app/Models, repositório karibu-menu",
-          en: "app/Models, karibu-menu repository",
-        },
+        label: { pt: "versões publicadas entre 23 Out e 18 Dez 2026 (2.0.0 a 2.24.0)", en: "releases shipped between 23 Oct and 18 Dec 2026 (2.0.0 to 2.24.0)" },
+        source: { pt: "changelog do Menu Karibu", en: "Menu Karibu changelog" },
+      },
+      {
+        value: "3",
+        label: { pt: "línguas no painel e no catálogo: português, inglês e francês", en: "languages in the dashboard and catalogue: Portuguese, English and French" },
+        source: { pt: "changelog do Menu Karibu (2.2.0, 2.3.0)", en: "Menu Karibu changelog (2.2.0, 2.3.0)" },
+      },
+      {
+        value: "4",
+        label: { pt: "moedas: metical, rand, dólar e franco CFA", en: "currencies: metical, rand, dollar and CFA franc" },
+        source: { pt: "changelog do Menu Karibu (2.2.0)", en: "Menu Karibu changelog (2.2.0)" },
+      },
+      {
+        value: "5",
+        label: { pt: "planos, do Mahala gratuito ao Business com vários estabelecimentos", en: "plans, from the free Mahala to Business with several outlets" },
+        source: { pt: "changelog do Menu Karibu (2.1.0, 2.20.0)", en: "Menu Karibu changelog (2.1.0, 2.20.0)" },
       },
     ],
     learnings: {
-      pt: "Num mercado onde o pagamento é muitas vezes manual, a regra de negócio certa foi degradar o serviço com suavidade em vez de o cortar. E generalizar um domínio que já está em uso só é seguro com migrações aditivas e testes escritos antes.",
-      en: "In a market where payment is often manual, the right business rule was to degrade the service gently instead of cutting it. And generalising a domain that is already in use is only safe with additive migrations and tests written first.",
+      pt: "Num mercado onde o pagamento é muitas vezes manual, a regra certa foi degradar o serviço com suavidade em vez de o cortar. E encaixar no que as pessoas já usam, como o WhatsApp e as carteiras móveis, vale mais do que pedir-lhes que mudem de hábito.",
+      en: "In a market where payment is often manual, the right rule was to degrade the service gently instead of cutting it. And fitting into what people already use, such as WhatsApp and mobile wallets, is worth more than asking them to change their habits.",
     },
     sdgs: [
       {
         goal: 8,
         primary: true,
         contribution: {
-          pt: "Carta digital, pedidos à mesa e controlo de estado do pedido dão a pequenos restaurantes e negócios ferramentas que antes só existiam em soluções estrangeiras caras.",
-          en: "A digital menu, table ordering and order-status tracking give small restaurants and businesses tools that used to exist only in expensive foreign products.",
+          pt: "Catálogo digital, pedidos, vendas ao balcão e fluxo de caixa dão a pequenos negócios ferramentas que antes só existiam em soluções estrangeiras caras, com um plano gratuito para começar.",
+          en: "A digital catalogue, orders, counter sales and cash flow give small businesses tools that used to exist only in expensive foreign products, with a free plan to start.",
         },
       },
     ],
@@ -126,18 +118,18 @@ export const projects: Project[] = [
       {
         src: "/work/karibu-menu/01.webp",
         alt: {
-          pt: "Topo da landing page: \"O Seu Catálogo Digital de Boas-Vindas\", botões de demonstração e registo, e um cartão de mesa com QR Code e preços em meticais",
-          en: "Landing page hero: \"Your Digital Welcome Catalogue\", demo and sign-up buttons, and a table card with a QR code and prices in meticais",
+          pt: "Página inicial do Menu Karibu: \"O Seu Catálogo Digital de Boas-Vindas\", com um cartão de catálogo com QR Code e as três línguas",
+          en: "Menu Karibu home page: \"Your Digital Welcome Catalogue\", with a catalogue card showing a QR code and the three languages",
         },
-        width: 1600,
-        height: 1000,
+        width: 1440,
+        height: 900,
         device: "desktop",
       },
       {
         src: "/work/karibu-menu/02.webp",
         alt: {
-          pt: "A mesma landing page no telemóvel",
-          en: "The same landing page on a phone",
+          pt: "Exemplo: catálogo da TECAP, insumos e equipamentos agro-pecuários em Maputo",
+          en: "Example: TECAP catalogue, agricultural inputs and equipment in Maputo",
         },
         width: 780,
         height: 1688,
@@ -146,36 +138,53 @@ export const projects: Project[] = [
       {
         src: "/work/karibu-menu/03.webp",
         alt: {
-          pt: "Secção \"Para qualquer sector\": doze tipos de negócio, de restaurantes e padarias a farmácias, oficinas e retalho",
-          en: "\"For any sector\" section: twelve business types, from restaurants and bakeries to pharmacies, workshops and retail",
+          pt: "Exemplo: catálogo da Padaria Pão Caseiro, em Lichinga",
+          en: "Example: Pão Caseiro bakery catalogue, in Lichinga",
         },
-        width: 1600,
-        height: 1075,
-        device: "desktop",
+        width: 780,
+        height: 1688,
+        device: "mobile",
       },
       {
         src: "/work/karibu-menu/04.webp",
         alt: {
-          pt: "\"Como funciona\" em três passos: criar o catálogo, imprimir o QR Code, o cliente aponta e vê",
-          en: "\"How it works\" in three steps: build the catalogue, print the QR code, the customer points and sees",
+          pt: "Exemplo: menu do Restaurante Ouriço, na Praia dos Biques, Beira",
+          en: "Example: Restaurante Ouriço menu, at Praia dos Biques, Beira",
         },
-        width: 1600,
-        height: 695,
-        device: "desktop",
+        width: 780,
+        height: 1688,
+        device: "mobile",
       },
       {
         src: "/work/karibu-menu/05.webp",
         alt: {
-          pt: "Recursos: menu por QR Code, pedidos na mesa, relatórios de vendas, acessos ao perfil, gestão multi-unidade e cupões de fidelidade (em breve)",
-          en: "Features: QR-code menu, table ordering, sales reports, profile visits, multi-unit management and loyalty coupons (coming soon)",
+          pt: "Exemplo: catálogo de demonstração do Garden Hotel, em Nhamatanda, com quartos, salas e próximos eventos",
+          en: "Example: Garden Hotel demo catalogue, in Nhamatanda, with rooms, venues and upcoming events",
         },
-        width: 1600,
-        height: 917,
-        device: "desktop",
+        width: 780,
+        height: 1688,
+        device: "mobile",
+      },
+      {
+        src: "/work/karibu-menu/06.webp",
+        alt: {
+          pt: "Exemplo: catálogo da Nedson's S.A, cordas e acessórios para músicos em Maputo, com promoções",
+          en: "Example: Nedson's S.A catalogue, strings and accessories for musicians in Maputo, with promotions",
+        },
+        width: 780,
+        height: 1688,
+        device: "mobile",
       },
     ],
-    links: [],
-    order: 70,
+    links: [
+      { label: { pt: "Menu Karibu", en: "Menu Karibu" }, href: "https://menukaribu.com" },
+      { label: { pt: "Exemplo: TECAP (agro-pecuária, Maputo)", en: "Example: TECAP (agribusiness supplies, Maputo)" }, href: "https://menukaribu.com/tecap" },
+      { label: { pt: "Exemplo: Pão Caseiro (padaria, Lichinga)", en: "Example: Pão Caseiro (bakery, Lichinga)" }, href: "https://menukaribu.com/pao-caseiro" },
+      { label: { pt: "Exemplo: Nedson's S.A (loja de música, Maputo)", en: "Example: Nedson's S.A (music shop, Maputo)" }, href: "https://menukaribu.com/nedsons" },
+      { label: { pt: "Exemplo: Restaurante Ouriço (Beira)", en: "Example: Restaurante Ouriço (Beira)" }, href: "https://menukaribu.com/ourico" },
+      { label: { pt: "Exemplo: Garden Hotel (demonstração, Nhamatanda)", en: "Example: Garden Hotel (demo, Nhamatanda)" }, href: "https://menukaribu.com/garden-hotel-demo" },
+    ],
+    order: 3.5,
   },
 
   // ───────────────────────────────────────────── Manna Software (archived)
@@ -200,8 +209,8 @@ export const projects: Project[] = [
       en: "Restaurants needed to update the menu without reprinting it and to follow each table's orders, without tools designed for the Mozambican market.",
     },
     solution: {
-      pt: "Plataforma em Laravel com cardápio digital, gestão de conteúdos e promoções, pedidos por mesa via QR Code com acompanhamento do estado em tempo real, e administração de vários restaurantes. Liderança da equipa de desenvolvimento, definição do roadmap e validação da arquitectura. O projecto foi arquivado em Fevereiro de 2026.",
-      en: "A Laravel platform with a digital menu, content and promotion management, per-table QR ordering with real-time status tracking, and multi-restaurant administration. Led the development team, set the roadmap and validated the architecture. The project was archived in February 2026.",
+      pt: "Plataforma com cardápio digital, gestão de conteúdos e promoções, pedidos por mesa via QR Code com acompanhamento do estado em tempo real, e administração de vários restaurantes. Liderança da equipa de desenvolvimento, definição do roadmap e validação da arquitectura. O projecto foi arquivado em Fevereiro de 2026.",
+      en: "A platform with a digital menu, content and promotion management, per-table QR ordering with real-time status tracking, and multi-restaurant administration. Led the development team, set the roadmap and validated the technical approach. The project was archived in February 2026.",
     },
     decisions: [
       {
@@ -308,8 +317,8 @@ export const projects: Project[] = [
     categories: ["hospitality"],
     tech: ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL", "Tailwind CSS"],
     role: {
-      pt: "Programador full-stack (projecto individual)",
-      en: "Full-stack developer (solo project)",
+      pt: "Programador (projecto individual)",
+      en: "Developer (solo project)",
     },
     authorship: "lead",
     client: "FF Gym",
@@ -324,32 +333,32 @@ export const projects: Project[] = [
     decisions: [
       {
         title: {
-          pt: "Quatro tentativas até uma stack única",
-          en: "Four attempts before settling on one stack",
+          pt: "Quatro tentativas até uma solução única",
+          en: "Four attempts before settling on one approach",
         },
         body: {
-          pt: "React/Vite com Express, depois Flutter com Supabase, depois Ionic/Angular com backend próprio (com um documento a comparar Ionic e Flutter), e por fim Next.js com Prisma. Uma só base de código full-stack web foi o que permitiu entregar: o núcleo (auth, membros, check-in, painel) ficou pronto num dia.",
-          en: "React/Vite with Express, then Flutter with Supabase, then Ionic/Angular with its own backend (with a written Ionic vs Flutter comparison), and finally Next.js with Prisma. A single full-stack web codebase is what made delivery possible: the core (auth, members, check-in, dashboard) was built in one day.",
+          pt: "Foram testadas quatro abordagens, com uma comparação escrita entre aplicação móvel e web. Uma só aplicação web foi o que permitiu entregar: o essencial (acesso, membros, check-in, painel) ficou pronto num dia.",
+          en: "Four approaches were tried, with a written comparison between a mobile and a web app. A single web app is what made delivery possible: the essentials (sign-in, members, check-in, dashboard) were built in one day.",
         },
       },
       {
         title: {
-          pt: "Modelo de dados com os meios de pagamento locais",
-          en: "Data model with local payment methods",
+          pt: "Meios de pagamento locais desde o início",
+          en: "Local payment methods from the start",
         },
         body: {
-          pt: "O schema Prisma tem um enum com M-Pesa, e-Mola, mKesh, dinheiro, transferência e cartão, e os pacotes reais do ginásio (inscrição, mensal, estudante, semanal). Os relatórios somam por meio de pagamento sem campos de texto livre.",
-          en: "The Prisma schema has an enum with M-Pesa, e-Mola, mKesh, cash, transfer and card, plus the gym's real packages (registration, monthly, student, weekly). Reports total by payment method without free-text fields.",
+          pt: "O sistema conhece M-Pesa, e-Mola, mKesh, dinheiro, transferência e cartão, e os pacotes reais do ginásio (inscrição, mensal, estudante, semanal). Os relatórios somam por meio de pagamento sem ninguém escrever à mão.",
+          en: "The system knows M-Pesa, e-Mola, mKesh, cash, transfer and card, plus the gym's real packages (registration, monthly, student, weekly). Reports total by payment method with nobody typing it in.",
         },
       },
       {
         title: {
-          pt: "Check-out automático por cron",
-          en: "Automatic check-out by cron",
+          pt: "Check-out automático",
+          en: "Automatic check-out",
         },
         body: {
-          pt: "Os membros raramente fazem check-out. Um cron horário fecha check-ins abertos há mais de 4 horas e, se o dia mudou, fecha-os às 23:59:59, para que as estatísticas de assiduidade façam sentido.",
-          en: "Members rarely check out. An hourly cron closes check-ins open for more than 4 hours and, if the day has changed, closes them at 23:59:59, so attendance statistics make sense.",
+          pt: "Os membros raramente fazem check-out. O sistema fecha sozinho as entradas abertas há mais de 4 horas, ou no fim do dia, para que as estatísticas de assiduidade façam sentido.",
+          en: "Members rarely check out. The system closes entries left open for more than 4 hours, or at the end of the day, so attendance statistics make sense.",
         },
       },
       {
@@ -358,29 +367,15 @@ export const projects: Project[] = [
           en: "Member status computed, not typed in",
         },
         body: {
-          pt: "Activo, inactivo, suspenso ou irregular é derivado das mensalidades e mostrado a cores nos relatórios, e um cron diário gera os avisos de vencimento.",
-          en: "Active, inactive, suspended or irregular is derived from subscriptions and shown in colour in reports, and a daily cron creates the expiry reminders.",
+          pt: "Activo, inactivo, suspenso ou irregular é calculado a partir das mensalidades e mostrado a cores nos relatórios, com avisos de vencimento gerados todos os dias.",
+          en: "Active, inactive, suspended or irregular is worked out from subscriptions and shown in colour in reports, with expiry reminders created every day.",
         },
       },
     ],
-    results: [
-      {
-        value: "6",
-        label: { pt: "modelos Prisma", en: "Prisma models" },
-        source: {
-          pt: "prisma/schema.prisma, repositório ffgym-mvp",
-          en: "prisma/schema.prisma, ffgym-mvp repository",
-        },
-      },
-      {
-        value: "12",
-        label: { pt: "grupos de rotas de API", en: "API route groups" },
-        source: { pt: "código-fonte do projecto", en: "project source code" },
-      },
-    ],
+    results: [],
     learnings: {
-      pt: "Mudar de stack três vezes custou semanas. A lição foi escrever a comparação antes de começar e escolher a opção que deixa entregar o MVP mais cedo, deixando a app móvel para depois.",
-      en: "Switching stacks three times cost weeks. The lesson was to write the comparison before starting and pick the option that ships the MVP soonest, leaving the mobile app for later.",
+      pt: "Mudar de abordagem três vezes custou semanas. A lição foi escrever a comparação antes de começar e escolher a opção que deixa entregar o MVP mais cedo, deixando a app móvel para depois.",
+      en: "Switching approach three times cost weeks. The lesson was to write the comparison before starting and pick the option that ships the MVP soonest, leaving the mobile app for later.",
     },
     sdgs: [
       {
@@ -423,8 +418,8 @@ export const projects: Project[] = [
     slug: "hospitality-networks",
     name: { pt: "Redes Wi-Fi para hotelaria", en: "Wi-Fi networks for hotels" },
     tagline: {
-      pt: "Starlink, gateways e repetidores Ruijie e routers Tenda para cobrir hotéis inteiros com Wi-Fi gerido na cloud.",
-      en: "Starlink, Ruijie gateways and repeaters and Tenda routers to cover whole hotels with cloud-managed Wi-Fi.",
+      pt: "Internet por satélite, repetidores e Wi-Fi gerido à distância para cobrir hotéis inteiros.",
+      en: "Satellite internet, repeaters and remotely managed Wi-Fi to cover whole hotels.",
     },
     period: "2024–2025",
     status: "production",
@@ -441,24 +436,24 @@ export const projects: Project[] = [
       en: "Hotels outside the cities have several spread-out blocks, little or no fibre, and Wi-Fi that only reaches the reception. Guests, conference rooms and the pool shared one uncontrolled network.",
     },
     solution: {
-      pt: "Instalação de Starlink como ligação principal, um gateway Ruijie na recepção e repetidores mesh por bloco, com access points no exterior e na piscina. SSIDs separados por zona (hóspedes, quartos, conferência, piscina) e gestão remota pela Ruijie Cloud, que permite ver clientes e tráfego e resolver falhas sem deslocação.",
-      en: "Starlink as the main uplink, a Ruijie gateway at reception and mesh repeaters per block, with access points outdoors and at the pool. Separate SSIDs per zone (guests, rooms, conference, pool) and remote management through Ruijie Cloud, which shows clients and traffic and allows fixing issues without a site visit.",
+      pt: "Internet por satélite como ligação principal, um equipamento central na recepção e repetidores sem fios por bloco, com pontos de acesso no exterior e na piscina. Redes separadas por zona (hóspedes, quartos, conferência, piscina) e gestão remota pela cloud, que permite ver clientes e tráfego e resolver falhas sem deslocação.",
+      en: "Satellite internet as the main connection, a central device at reception and wireless repeaters per block, with access points outdoors and at the pool. Separate networks per zone (guests, rooms, conference, pool) and remote management through the cloud, which shows clients and traffic and allows fixing issues without a site visit.",
     },
     decisions: [
       {
         title: {
-          pt: "Mesh sem fios entre blocos em vez de cabo",
-          en: "Wireless mesh between blocks instead of cable",
+          pt: "Repetidores sem fios entre blocos em vez de cabo",
+          en: "Wireless repeaters between blocks instead of cable",
         },
         body: {
-          pt: "Passar cabo entre blocos separados por jardins e caminhos era caro e lento. Repetidores Ruijie em cadeia a partir do gateway da recepção cobrem cada bloco e podem ser trocados um a um.",
-          en: "Running cable between blocks separated by gardens and paths was costly and slow. Ruijie repeaters chained from the reception gateway cover each block and can be replaced one at a time.",
+          pt: "Passar cabo entre blocos separados por jardins e caminhos era caro e lento. Repetidores ligados em cadeia a partir da recepção cobrem cada bloco e podem ser trocados um a um.",
+          en: "Running cable between blocks separated by gardens and paths was costly and slow. Repeaters chained from reception cover each block and can be replaced one at a time.",
         },
       },
       {
         title: {
-          pt: "Um SSID por zona",
-          en: "One SSID per zone",
+          pt: "Uma rede por zona",
+          en: "One network per zone",
         },
         body: {
           pt: "Separar hóspedes, quartos, conferência e piscina mostra onde está o tráfego e permite limitar uma zona sem afectar as outras.",
@@ -467,12 +462,12 @@ export const projects: Project[] = [
       },
       {
         title: {
-          pt: "Gestão na cloud para manutenção à distância",
-          en: "Cloud management for remote maintenance",
+          pt: "Gestão à distância",
+          en: "Remote management",
         },
         body: {
-          pt: "Os hotéis ficam a horas de estrada. Com a Ruijie Cloud, a topologia, os clientes e o tráfego ficam visíveis de qualquer lugar e muitas falhas resolvem-se sem viagem.",
-          en: "The hotels are hours away by road. With Ruijie Cloud, topology, clients and traffic are visible from anywhere and many issues are fixed without a trip.",
+          pt: "Os hotéis ficam a horas de estrada. Com gestão na cloud, a rede, os clientes e o tráfego ficam visíveis de qualquer lugar e muitas falhas resolvem-se sem viagem.",
+          en: "The hotels are hours away by road. With cloud management, the network, clients and traffic are visible from anywhere and many issues are fixed without a trip.",
         },
       },
     ],
@@ -480,8 +475,8 @@ export const projects: Project[] = [
       {
         value: "1 + 7",
         label: {
-          pt: "gateway e repetidores Ruijie instalados na Bella Villa",
-          en: "Ruijie gateway and repeaters installed at Bella Villa",
+          pt: "equipamento central e repetidores instalados na Bella Villa",
+          en: "central device and repeaters installed at Bella Villa",
         },
         source: {
           pt: "relatório de instalação nos hotéis",
@@ -505,8 +500,8 @@ export const projects: Project[] = [
         goal: 9,
         primary: true,
         contribution: {
-          pt: "Starlink como ligação principal e redes Wi-Fi geridas na cloud levam conectividade a hotéis fora das cidades, onde a fibra não chega.",
-          en: "Starlink as the main uplink and cloud-managed Wi-Fi bring connectivity to hotels outside the cities, where fibre does not reach.",
+          pt: "A internet por satélite e as redes Wi-Fi geridas à distância levam conectividade a hotéis fora das cidades, onde a fibra não chega.",
+          en: "Satellite internet and remotely managed Wi-Fi bring connectivity to hotels outside the cities, where fibre does not reach.",
         },
       },
     ],
@@ -514,8 +509,8 @@ export const projects: Project[] = [
       {
         src: "/work/hospitality-networks/01.webp",
         alt: {
-          pt: "Painel Ruijie Cloud do Garden Hotel com clientes, tráfego de 7 dias e ranking por SSID",
-          en: "Garden Hotel Ruijie Cloud dashboard with clients, 7-day traffic and ranking by SSID",
+          pt: "Painel de gestão do Garden Hotel com clientes, tráfego de 7 dias e ranking por rede",
+          en: "Garden Hotel management dashboard with clients, 7-day traffic and ranking by network",
         },
         width: 1600,
         height: 982,
@@ -524,8 +519,8 @@ export const projects: Project[] = [
       {
         src: "/work/hospitality-networks/02.webp",
         alt: {
-          pt: "Topologia da rede da Bella Villa: gateway na recepção e repetidores em cadeia por bloco, piscina e exterior",
-          en: "Bella Villa network topology: gateway at reception and chained repeaters per block, pool and outdoors",
+          pt: "Mapa da rede da Bella Villa: equipamento central na recepção e repetidores em cadeia por bloco, piscina e exterior",
+          en: "Bella Villa network map: central device at reception and chained repeaters per block, pool and outdoors",
         },
         width: 758,
         height: 1558,
@@ -534,8 +529,8 @@ export const projects: Project[] = [
       {
         src: "/work/hospitality-networks/03.webp",
         alt: {
-          pt: "Mapa do Garden Hotel com a posição dos access points por bloco e a Starlink na recepção",
-          en: "Garden Hotel map with access point positions per block and Starlink at reception",
+          pt: "Mapa do Garden Hotel com a posição dos pontos de acesso por bloco e a ligação por satélite na recepção",
+          en: "Garden Hotel map with access point positions per block and the satellite connection at reception",
         },
         width: 1600,
         height: 612,
@@ -544,7 +539,7 @@ export const projects: Project[] = [
       {
         src: "/work/hospitality-networks/04.webp",
         alt: {
-          pt: "Mapa de access points de um hotel: restaurante, conferência, cozinha, piscina e tendas",
+          pt: "Mapa de pontos de acesso de um hotel: restaurante, conferência, cozinha, piscina e tendas",
           en: "Hotel access point map: restaurant, conference, kitchen, pool and tents",
         },
         width: 1032,
@@ -575,51 +570,32 @@ export const projects: Project[] = [
       en: "Partners, clients and developers arrived through different links and found different pages. There was no short entry point saying who Edson is and where to go next.",
     },
     solution: {
-      pt: "Uma página única em Next.js 16, escura por omissão, em PT e EN, com perfil, disponibilidade, cartões para portfólio, CV e agenda, foco actual e vídeos. Foi feita em seis sprints documentados, com agentes de IA a trabalhar em branches separados.",
-      en: "A single Next.js 16 page, dark by default, in PT and EN, with profile, availability, cards for portfolio, CV and scheduling, current focus and videos. It was built in six documented sprints, with AI agents working on separate branches.",
+      pt: "Uma página única, escura por omissão, em português e inglês, com perfil, disponibilidade, cartões para portfólio, CV e agenda, foco actual e vídeos. Foi feita em seis etapas documentadas, com agentes de IA a ajudar.",
+      en: "A single page, dark by default, in Portuguese and English, with profile, availability, cards for portfolio, CV and scheduling, current focus and videos. It was built in six documented stages, with AI agents helping.",
     },
     decisions: [
       {
         title: {
-          pt: "Tokens compatíveis com shadcn/ui",
-          en: "shadcn/ui-compatible tokens",
+          pt: "Só modo escuro na primeira versão",
+          en: "Dark only in the first version",
         },
         body: {
-          pt: "As cores são tokens semânticos com os nomes que o shadcn/ui espera, para que novos componentes entrem sem remapear estilos. Ficou registado num ADR.",
-          en: "Colours are semantic tokens named the way shadcn/ui expects, so new components drop in without remapping styles. It is recorded in an ADR.",
+          pt: "Lançar só o tema escuro reduziu o trabalho de design; o modo claro pode ser acrescentado mais tarde sem refazer a página.",
+          en: "Shipping only the dark theme cut design work; light mode can be added later without redoing the page.",
         },
       },
       {
         title: {
-          pt: "Só modo escuro na v1, com caminho para o claro",
-          en: "Dark only in v1, with a path to light mode",
+          pt: "Carregamento rápido e sem dependências externas",
+          en: "Fast loading with no external dependencies",
         },
         body: {
-          pt: "Lançar só o tema escuro reduziu o trabalho de design; uma variante CSS já prevista permite acrescentar o claro sem refactor.",
-          en: "Shipping only the dark theme cut design work; a CSS variant already in place lets light mode be added without a refactor.",
-        },
-      },
-      {
-        title: {
-          pt: "Fontes auto-alojadas",
-          en: "Self-hosted fonts",
-        },
-        body: {
-          pt: "A Geist é servida pelo próprio site com next/font/local: sem pedido ao Google Fonts e sem salto de layout ao carregar.",
-          en: "Geist is served by the site itself through next/font/local: no Google Fonts request and no layout shift on load.",
+          pt: "Os tipos de letra são servidos pelo próprio site, sem pedidos a terceiros e sem a página \"saltar\" ao carregar.",
+          en: "Fonts are served by the site itself, with no third-party requests and no page jumping as it loads.",
         },
       },
     ],
-    results: [
-      {
-        value: "6",
-        label: { pt: "sprints documentados", en: "documented sprints" },
-        source: {
-          pt: "pasta sprints/, repositório edsonfrancisco-site",
-          en: "sprints/ folder, edsonfrancisco-site repository",
-        },
-      },
-    ],
+    results: [],
     images: [
       {
         src: "/work/edsonfrancisco-site/01.webp",
@@ -653,8 +629,8 @@ export const projects: Project[] = [
     slug: "casa-msika",
     name: "Casa Msika Lodge",
     tagline: {
-      pt: "Website em WordPress para um lodge de natureza, pesca e descanso em Manica.",
-      en: "WordPress website for a nature, fishing and rest-camp lodge in Manica.",
+      pt: "Website para um lodge de natureza, pesca e descanso em Manica.",
+      en: "Website for a nature, fishing and rest-camp lodge in Manica.",
     },
     period: "2022",
     status: "production",
@@ -671,18 +647,18 @@ export const projects: Project[] = [
       en: "The lodge needed an online presence that showed the nature reserve and camp and led visitors to get in touch to book.",
     },
     solution: {
-      pt: "Website em WordPress com Elementor, com imagem de fundo grande, apresentação do lodge e páginas Sobre e Contacto.",
-      en: "WordPress website built with Elementor, with a large hero image, lodge presentation, and About and Contact pages.",
+      pt: "Website com imagem de fundo grande, apresentação do lodge e páginas Sobre e Contacto.",
+      en: "Website with a large hero image, lodge presentation, and About and Contact pages.",
     },
     decisions: [
       {
         title: {
-          pt: "WordPress com Elementor em vez de código à medida",
-          en: "WordPress with Elementor instead of custom code",
+          pt: "Construtor visual em vez de código à medida",
+          en: "Visual builder instead of custom code",
         },
         body: {
-          pt: "Um site de apresentação muda sobretudo em textos e fotografias. Um construtor visual deixa o cliente fazer essas mudanças sozinho, e o tema leve hello-elementor evita peso desnecessário.",
-          en: "A brochure site mostly changes in text and photos. A visual builder lets the client make those changes alone, and the lightweight hello-elementor theme avoids unnecessary weight.",
+          pt: "Um site de apresentação muda sobretudo em textos e fotografias. Um construtor visual deixa o cliente fazer essas mudanças sozinho, sem depender de um programador.",
+          en: "A brochure site mostly changes in text and photos. A visual builder lets the client make those changes alone, without depending on a developer.",
         },
       },
     ],
@@ -718,8 +694,8 @@ export const projects: Project[] = [
     slug: "github-actions-template",
     name: "GitHub Actions Template",
     tagline: {
-      pt: "Workflows de CI/CD reutilizáveis para PHP, Laravel, Go e sites estáticos, com deploy por SSH.",
-      en: "Reusable CI/CD workflows for PHP, Laravel, Go and static sites, with SSH deployment.",
+      pt: "Modelos prontos para testar e publicar software automaticamente, com menos trabalho repetido em cada projecto.",
+      en: "Ready-made templates to test and publish software automatically, with less repeated work on each project.",
     },
     period: "2024",
     status: "archived",
@@ -728,49 +704,49 @@ export const projects: Project[] = [
     role: { pt: "Autor", en: "Author" },
     authorship: "lead",
     problem: {
-      pt: "Cada novo projecto começava com um pipeline de CI copiado de outro e ajustado à pressa. Os passos de teste e de deploy variavam de repositório para repositório.",
-      en: "Every new project started with a CI pipeline copied from another one and adjusted in a hurry. Test and deploy steps varied from repository to repository.",
+      pt: "Cada novo projecto começava com um processo de testes e publicação copiado de outro e ajustado à pressa. Os passos variavam de projecto para projecto.",
+      en: "Every new project started with a testing and publishing process copied from another one and adjusted in a hurry. The steps varied from project to project.",
     },
     solution: {
-      pt: "Cinco workflows prontos a copiar: PHP, PHP com testes e deploy por SSH para um servidor próprio, Laravel, Go e site estático para GitHub Pages.",
-      en: "Five ready-to-copy workflows: PHP, PHP with tests and SSH deployment to your own server, Laravel, Go, and a static site to GitHub Pages.",
+      pt: "Cinco modelos prontos a copiar, para diferentes tipos de projecto: aplicações web, serviços e sites estáticos, incluindo publicação automática num servidor próprio.",
+      en: "Five ready-to-copy templates for different kinds of project: web applications, services and static sites, including automatic publishing to your own server.",
     },
     decisions: [
       {
         title: {
-          pt: "Deploy só depois de os testes passarem",
-          en: "Deploy only after tests pass",
+          pt: "Publicar só depois de os testes passarem",
+          en: "Publish only after tests pass",
         },
         body: {
-          pt: "No workflow PHP com testes, o passo de deploy por SSH depende do job de testes, por isso código partido não chega ao servidor.",
-          en: "In the PHP-with-tests workflow, the SSH deploy step depends on the test job, so broken code never reaches the server.",
+          pt: "A publicação só começa se os testes passarem, por isso código com erros não chega ao servidor.",
+          en: "Publishing only starts if the tests pass, so broken code never reaches the server.",
         },
       },
       {
         title: {
-          pt: "Permissões mínimas no deploy para Pages",
-          en: "Least privilege for the Pages deploy",
+          pt: "Permissões mínimas",
+          en: "Least privilege",
         },
         body: {
-          pt: "O workflow estático pede só pages: write e id-token: write e usa concurrency para não haver dois deploys ao mesmo tempo.",
-          en: "The static workflow requests only pages: write and id-token: write and uses concurrency so two deploys never run at once.",
+          pt: "Cada modelo pede só as permissões de que precisa e evita duas publicações ao mesmo tempo.",
+          en: "Each template asks only for the permissions it needs and avoids two publications at the same time.",
         },
       },
       {
         title: {
-          pt: "Segredos só por referência",
-          en: "Secrets by reference only",
+          pt: "Credenciais nunca escritas nos modelos",
+          en: "Credentials never written into the templates",
         },
         body: {
-          pt: "Host, utilizador e chave SSH vêm de secrets do repositório; o template não tem nenhum valor escrito.",
-          en: "Host, user and SSH key come from repository secrets; the template contains no hard-coded value.",
+          pt: "Os dados de acesso ao servidor ficam guardados à parte, em cofre do repositório; os modelos não têm nenhum valor secreto.",
+          en: "Server access details are kept separately in the repository's secure store; the templates contain no secret value.",
         },
       },
     ],
     results: [
       {
         value: "5",
-        label: { pt: "workflows reutilizáveis", en: "reusable workflows" },
+        label: { pt: "modelos reutilizáveis", en: "reusable templates" },
         source: {
           pt: "ficheiros .yml, repositório GitHub-Actions-Template",
           en: ".yml files, GitHub-Actions-Template repository",
@@ -792,8 +768,8 @@ export const projects: Project[] = [
     slug: "sitehealth",
     name: "SiteHealth",
     tagline: {
-      pt: "Scripts Bash que verificam a integridade de sites WordPress num servidor cPanel e repõem o último backup.",
-      en: "Bash scripts that check the integrity of WordPress sites on a cPanel server and restore the latest backup.",
+      pt: "Scripts que verificam a integridade de sites WordPress num servidor e repõem o último backup.",
+      en: "Scripts that check the integrity of WordPress sites on a server and restore the latest backup.",
     },
     period: "2022",
     status: "prototype",
@@ -806,28 +782,28 @@ export const projects: Project[] = [
       en: "Several client WordPress sites on the same shared server could be compromised by malware. Detecting and restoring each one by hand was slow.",
     },
     solution: {
-      pt: "Um colega escreveu o primeiro rascunho para um só site; o Edson transformou-o num conjunto de scripts para vários sites. Um script verifica os checksums oficiais do WordPress; outro, pensado para correr por cron, regista cada falha, escolhe o backup cPanel certo e troca a pasta pública. É um protótipo: o último commit diz que faltava testar no servidor.",
-      en: "A colleague wrote the first draft for a single site; Edson turned it into a set of scripts for many sites. One script checks the official WordPress checksums; another, meant to run from cron, logs each failure, picks the right cPanel backup and swaps the public folder. It is a prototype: the last commit says it still had to be tested on the server.",
+      pt: "Um colega escreveu o primeiro rascunho para um só site; o Edson transformou-o num conjunto de scripts para vários sites. Um script verifica se os ficheiros do WordPress foram alterados; outro, pensado para correr sozinho, regista cada falha, escolhe o backup certo e repõe o site. É um protótipo: ainda faltava testar no servidor.",
+      en: "A colleague wrote the first draft for a single site; Edson turned it into a set of scripts for many sites. One script checks whether WordPress files were tampered with; another, meant to run on its own, logs each failure, picks the right backup and restores the site. It is a prototype: it still had to be tested on the server.",
     },
     decisions: [
       {
         title: {
-          pt: "Checksums oficiais em vez de antivírus",
-          en: "Official checksums instead of antivirus",
+          pt: "Comparar com a versão oficial em vez de antivírus",
+          en: "Compare with the official version instead of antivirus",
         },
         body: {
-          pt: "O WP-CLI compara os ficheiros do core com os checksums publicados pelo WordPress. É rápido, não precisa de assinaturas de malware e dá uma resposta clara: saudável ou não.",
-          en: "WP-CLI compares core files with the checksums published by WordPress. It is fast, needs no malware signatures and gives a clear answer: healthy or not.",
+          pt: "Os ficheiros do site são comparados com os publicados pelo WordPress. É rápido, não precisa de listas de malware e dá uma resposta clara: saudável ou não.",
+          en: "Site files are compared with those published by WordPress. It is fast, needs no malware lists and gives a clear answer: healthy or not.",
         },
       },
       {
         title: {
-          pt: "Backup escolhido pelo dia da semana",
-          en: "Backup chosen by day of the week",
+          pt: "Backup mais recente que ainda existe",
+          en: "Latest backup that still exists",
         },
         body: {
-          pt: "O script segue a rotação do cPanel (diário, semanal) para ir buscar o backup mais recente que ainda existe.",
-          en: "The script follows the cPanel rotation (daily, weekly) to fetch the most recent backup that still exists.",
+          pt: "O script segue a rotação de backups do servidor (diário, semanal) para repor o mais recente disponível.",
+          en: "The script follows the server's backup rotation (daily, weekly) to restore the most recent one available.",
         },
       },
       {
@@ -836,8 +812,8 @@ export const projects: Project[] = [
           en: "Keep the compromised copy",
         },
         body: {
-          pt: "Antes de repor, a pasta pública infectada é movida para o lado em vez de apagada, para se poder analisar o que aconteceu.",
-          en: "Before restoring, the infected public folder is moved aside instead of deleted, so what happened can be analysed.",
+          pt: "Antes de repor, a versão infectada é posta de lado em vez de apagada, para se poder analisar o que aconteceu.",
+          en: "Before restoring, the infected version is set aside instead of deleted, so what happened can be analysed.",
         },
       },
     ],
@@ -845,8 +821,8 @@ export const projects: Project[] = [
       {
         value: "9",
         label: {
-          pt: "instalações WordPress na lista monitorizada",
-          en: "WordPress installations on the monitored list",
+          pt: "sites WordPress na lista monitorizada",
+          en: "WordPress sites on the monitored list",
         },
         source: { pt: "código-fonte do projecto", en: "project source code" },
       },
@@ -865,71 +841,49 @@ export const projects: Project[] = [
     slug: "perpi-dashboard",
     name: "Perpi Dashboard",
     tagline: {
-      pt: "Containerização e deploy self-hosted em Coolify para o painel Angular/Ionic de uma equipa.",
-      en: "Containerisation and self-hosted Coolify deployment for a team's Angular/Ionic dashboard.",
+      pt: "Preparação da publicação, num servidor próprio, do painel de gestão de uma equipa.",
+      en: "Preparing the publication, on a self-hosted server, of a team's management dashboard.",
     },
     period: "2025",
     status: "development",
     categories: ["reliability"],
     tech: ["Docker", "Coolify", "Angular", "Ionic", "Supabase"],
     role: {
-      pt: "DevOps e documentação de deploy",
-      en: "DevOps and deployment documentation",
+      pt: "Publicação e documentação técnica",
+      en: "Publishing and technical documentation",
     },
     authorship: "contributor",
     problem: {
-      pt: "O painel de gestão de produtos, compras e membros da equipa funcionava em modo de desenvolvimento, mas não havia forma documentada de o construir e publicar.",
-      en: "The team's dashboard for products, purchases and members ran in development mode, but there was no documented way to build and publish it.",
+      pt: "O painel de gestão de produtos, compras e membros da equipa funcionava em modo de desenvolvimento, mas não havia forma documentada de o publicar.",
+      en: "The team's dashboard for products, purchases and members ran in development mode, but there was no documented way to publish it.",
     },
     solution: {
-      pt: "A aplicação é da equipa; a parte do Edson foi o deploy. Escreveu um Dockerfile multi-stage, a configuração Nixpacks para o Coolify, um guia de deploy com as duas vias, uma checklist e um README completo.",
-      en: "The application is the team's; Edson's part was the deployment. He wrote a multi-stage Dockerfile, the Nixpacks configuration for Coolify, a deployment guide covering both paths, a checklist and a full README.",
+      pt: "A aplicação é da equipa; a parte do Edson foi a publicação. Preparou a aplicação para correr num servidor próprio e escreveu um guia com as duas vias possíveis, uma lista de verificação e documentação completa.",
+      en: "The application is the team's; Edson's part was publishing it. He prepared the application to run on a self-hosted server and wrote a guide covering both possible paths, a checklist and full documentation.",
     },
     decisions: [
       {
         title: {
-          pt: "Imagem final só com os ficheiros estáticos",
-          en: "Final image with static files only",
+          pt: "Versão final leve",
+          en: "A lightweight final version",
         },
         body: {
-          pt: "O build corre numa imagem Node e a imagem final só serve a pasta www, com health check. A imagem fica pequena e não leva o toolchain.",
-          en: "The build runs in a Node image and the final image only serves the www folder, with a health check. The image stays small and does not ship the toolchain.",
+          pt: "A versão publicada leva só o necessário para funcionar, com verificação automática de que está no ar. Fica pequena e rápida de arrancar.",
+          en: "The published version carries only what it needs to run, with an automatic check that it is up. It stays small and quick to start.",
         },
       },
       {
         title: {
-          pt: "Fallback de SPA sem nginx",
-          en: "SPA fallback without nginx",
+          pt: "Duas vias de publicação documentadas",
+          en: "Two documented publishing paths",
         },
         body: {
-          pt: "O http-server com --proxy devolve o index.html para qualquer rota, por isso os links directos funcionam sem configurar um servidor web à parte.",
-          en: "http-server with --proxy returns index.html for any route, so deep links work without configuring a separate web server.",
-        },
-      },
-      {
-        title: {
-          pt: "Duas vias de deploy documentadas",
-          en: "Two documented deployment paths",
-        },
-        body: {
-          pt: "Nixpacks como via recomendada no Coolify e Docker como alternativa, para a equipa não ficar presa a uma só forma de publicar.",
-          en: "Nixpacks as the recommended path on Coolify and Docker as the alternative, so the team is not tied to a single way of publishing.",
+          pt: "Uma via recomendada e uma alternativa, para a equipa não ficar presa a uma só forma de publicar.",
+          en: "A recommended path and an alternative, so the team is not tied to a single way of publishing.",
         },
       },
     ],
-    results: [
-      {
-        value: "+1 082",
-        label: {
-          pt: "linhas de infraestrutura e documentação de deploy",
-          en: "lines of infrastructure and deployment docs",
-        },
-        source: {
-          pt: "git show --stat, repositório perpi_desktop",
-          en: "git show --stat, perpi_desktop repository",
-        },
-      },
-    ],
+    results: [],
     images: [],
     links: [],
     order: 78,
@@ -940,16 +894,16 @@ export const projects: Project[] = [
     slug: "residencial-bendiak",
     name: "Residencial Bendiak",
     tagline: {
-      pt: "PWA de check-in de hóspedes, quartos e finanças para uma residencial em Lichinga.",
-      en: "Guest check-in, rooms and finance PWA for a guesthouse in Lichinga.",
+      pt: "App web de check-in de hóspedes, quartos e finanças para uma residencial em Lichinga.",
+      en: "Web app for guest check-in, rooms and finance for a guesthouse in Lichinga.",
     },
     period: "2025",
     status: "prototype",
     categories: ["hospitality"],
     tech: ["Next.js", "Supabase", "TypeScript"],
     role: {
-      pt: "Contribuidor: autenticação, ambiente local e migração de dados",
-      en: "Contributor: authentication, local environment and data migration",
+      pt: "Contribuidor: acesso seguro e migração de dados",
+      en: "Contributor: secure sign-in and data migration",
     },
     authorship: "contributor",
     client: "Residencial Bendiak",
@@ -958,44 +912,32 @@ export const projects: Project[] = [
       en: "The guesthouse recorded guests on paper. It needed digital check-in, a view of room occupancy and financial control.",
     },
     solution: {
-      pt: "A aplicação foi construída por um colega. O Edson passou a página de login a verificar a sessão no servidor, montou o ambiente Supabase local e escreveu os scripts e o guia para copiar todos os dados de um projecto Supabase para outro.",
-      en: "The application was built by a colleague. Edson made the login page check the session on the server, set up the local Supabase environment and wrote the scripts and guide to copy all data from one Supabase project to another.",
+      pt: "A aplicação foi construída por um colega. O Edson melhorou o acesso seguro ao sistema, preparou o ambiente de desenvolvimento e escreveu os scripts e o guia para copiar todos os dados de um projecto para outro.",
+      en: "The application was built by a colleague. Edson improved secure access to the system, prepared the development environment and wrote the scripts and guide to copy all data from one project to another.",
     },
     decisions: [
       {
         title: {
-          pt: "Sessão verificada no servidor antes do login",
-          en: "Session checked on the server before login",
+          pt: "Acesso mais fluido",
+          en: "Smoother sign-in",
         },
         body: {
-          pt: "A página de login passou a server component que lê a sessão Supabase e redirecciona para o painel quem já está autenticado, sem o formulário aparecer e desaparecer.",
-          en: "The login page became a server component that reads the Supabase session and redirects signed-in users to the dashboard, without the form flashing on screen.",
+          pt: "Quem já tem sessão iniciada vai directo para o painel, sem ver o formulário de entrada aparecer e desaparecer.",
+          en: "People already signed in go straight to the dashboard, without seeing the sign-in form flash on screen.",
         },
       },
       {
         title: {
-          pt: "SQL que gera SQL para migrar dados",
-          en: "SQL that writes SQL to migrate data",
+          pt: "Migração de dados com guia passo a passo",
+          en: "Data migration with a step-by-step guide",
         },
         body: {
-          pt: "Sem pg_dump no projecto gerido, os scripts correm no SQL Editor e geram os INSERT com format('%L'), que escapa os valores. O guia define a ordem exacta dos scripts de schema no destino.",
-          en: "With no pg_dump on the managed project, the scripts run in the SQL Editor and generate the INSERTs with format('%L'), which escapes values. The guide sets the exact order of schema scripts on the target.",
+          pt: "Como não havia forma directa de exportar, foram escritos scripts próprios e um guia que define a ordem exacta dos passos no destino.",
+          en: "Since there was no direct way to export, custom scripts were written, plus a guide that sets the exact order of steps on the target.",
         },
       },
     ],
-    results: [
-      {
-        value: "870",
-        label: {
-          pt: "linhas de scripts e guia de migração de dados",
-          en: "lines of data-migration scripts and guide",
-        },
-        source: {
-          pt: "git show --stat, repositório Residencial-Bendiak",
-          en: "git show --stat, Residencial-Bendiak repository",
-        },
-      },
-    ],
+    results: [],
     images: [
       {
         src: "/work/residencial-bendiak/01.webp",
@@ -1042,28 +984,28 @@ export const projects: Project[] = [
       en: "Product ideas came up loose, with no way to compare them or decide which to pursue. A larger project, for road transport enforcement, needed architecture before any code.",
     },
     solution: {
-      pt: "Um repositório só de documentação: fichas de projecto por sector, uma matriz de decisão e um roadmap. Para o SIT-MZ (sistema de transporte), a documentação de engenharia completa: arquitectura, modelo de dados, ADRs, normas de branching, versionamento de API, testes e releases. Não há código.",
-      en: "A documentation-only repository: project sheets by sector, a decision matrix and a roadmap. For SIT-MZ (a transport system), full engineering documentation: architecture, data model, ADRs, branching, API versioning, testing and release rules. There is no code.",
+      pt: "Um repositório só de documentação: fichas de projecto por sector, uma matriz de decisão e um roadmap. Para o SIT-MZ (sistema de transporte), a documentação completa: arquitectura, modelo de dados, decisões técnicas, regras de trabalho e de lançamento. Não há código.",
+      en: "A documentation-only repository: project sheets by sector, a decision matrix and a roadmap. For SIT-MZ (a transport system), full documentation: architecture, data model, technical decisions, and working and release rules. There is no code.",
     },
     decisions: [
       {
         title: {
-          pt: "Monólito modular em Laravel",
-          en: "Laravel modular monolith",
+          pt: "Um sistema único e organizado por módulos",
+          en: "One system organised in modules",
         },
         body: {
-          pt: "O ADR-001 escolhe Laravel porque permite avançar depressa com uma só pessoa, organizado em módulos para se poderem extrair serviços mais tarde.",
-          en: "ADR-001 picks Laravel because it lets one person move fast, organised in modules so services can be extracted later.",
+          pt: "Escolheu-se um único sistema que uma pessoa consegue construir depressa, organizado em módulos para se poderem separar partes mais tarde.",
+          en: "A single system was chosen that one person can build quickly, organised in modules so parts can be split off later.",
         },
       },
       {
         title: {
-          pt: "Registo de auditoria no modelo de dados",
-          en: "Audit log in the data model",
+          pt: "Registo de alterações desde o desenho",
+          en: "Change history from the design stage",
         },
         body: {
-          pt: "Num sistema de fiscalização, cada alteração tem de ter autor e data. O registo de auditoria foi desenhado como parte do modelo, não como extra.",
-          en: "In an enforcement system every change needs an author and a timestamp. The audit log was designed as part of the model, not as an add-on.",
+          pt: "Num sistema de fiscalização, cada alteração tem de ter autor e data. O registo foi desenhado como parte do sistema, não como extra.",
+          en: "In an enforcement system every change needs an author and a timestamp. The history was designed as part of the system, not as an add-on.",
         },
       },
       {
@@ -1079,27 +1021,11 @@ export const projects: Project[] = [
     ],
     results: [
       {
-        value: "116",
-        label: { pt: "documentos Markdown", en: "Markdown documents" },
-        source: {
-          pt: "git ls-files, repositório mozlab-innovation-center",
-          en: "git ls-files, mozlab-innovation-center repository",
-        },
-      },
-      {
         value: "54",
         label: { pt: "fichas de projecto em 10 sectores", en: "project sheets across 10 sectors" },
         source: {
           pt: "pasta projects/, repositório mozlab-innovation-center",
           en: "projects/ folder, mozlab-innovation-center repository",
-        },
-      },
-      {
-        value: "3",
-        label: { pt: "ADRs (Laravel, PostgreSQL, Flutter)", en: "ADRs (Laravel, PostgreSQL, Flutter)" },
-        source: {
-          pt: "docs/architecture/decisions, repositório mozlab-innovation-center",
-          en: "docs/architecture/decisions, mozlab-innovation-center repository",
         },
       },
     ],
@@ -1111,10 +1037,10 @@ export const projects: Project[] = [
   // ───────────────────────────────────────────── SMS uSendIt
   {
     slug: "sms-usendit",
-    name: "uSendIt PHP",
+    name: "uSendIt SMS",
     tagline: {
-      pt: "Pacote Composer que reúne as chamadas à API do gateway moçambicano de SMS uSendIt.",
-      en: "Composer package that wraps the API of the Mozambican SMS gateway uSendIt.",
+      pt: "Biblioteca que simplifica o envio de SMS através do fornecedor moçambicano uSendIt.",
+      en: "Library that simplifies sending SMS through the Mozambican provider uSendIt.",
     },
     period: "2022",
     status: "prototype",
@@ -1123,52 +1049,46 @@ export const projects: Project[] = [
     role: { pt: "Autor do pacote", en: "Package author" },
     authorship: "lead",
     problem: {
-      pt: "A API do uSendIt é SOAP e vem documentada num PDF com exemplos. Cada projecto que precisava de enviar SMS copiava esses exemplos à sua maneira.",
-      en: "The uSendIt API is SOAP and comes documented in a PDF with examples. Every project that needed to send SMS copied those examples its own way.",
+      pt: "O fornecedor de SMS só documentava o seu serviço num PDF com exemplos. Cada projecto que precisava de enviar SMS copiava esses exemplos à sua maneira.",
+      en: "The SMS provider only documented its service in a PDF with examples. Every project that needed to send SMS copied those examples its own way.",
     },
     solution: {
-      pt: "Os exemplos do fornecedor foram reorganizados num pacote PSR-4 com uma classe por operação: envio simples e em lote, contagem de caracteres, créditos, contas e agenda. O pacote não chegou a ser publicado no Packagist e não tem testes.",
-      en: "The vendor's examples were reorganised into a PSR-4 package with one class per operation: single and bulk sending, character count, credits, accounts and schedule. The package was never published on Packagist and has no tests.",
+      pt: "Os exemplos do fornecedor foram reorganizados numa biblioteca reutilizável: envio simples e em lote, contagem de caracteres, créditos, contas e agenda. Nunca chegou a ser publicada e não tem testes.",
+      en: "The provider's examples were reorganised into a reusable library: single and bulk sending, character count, credits, accounts and schedule. It was never published and has no tests.",
     },
     decisions: [
       {
         title: {
-          pt: "Converter acentos para ASCII antes de enviar",
-          en: "Convert accents to ASCII before sending",
+          pt: "Retirar acentos antes de enviar",
+          en: "Remove accents before sending",
         },
         body: {
-          pt: "Um só \"ç\" ou \"ã\" obriga o SMS a Unicode, que custa mais e só leva 70 caracteres. O pacote converte o texto para ASCII antes do envio.",
-          en: "A single \"ç\" or \"ã\" forces the SMS into Unicode, which costs more and fits only 70 characters. The package converts the text to ASCII before sending.",
+          pt: "Um só \"ç\" ou \"ã\" faz o SMS custar mais e só levar 70 caracteres. A biblioteca converte o texto antes do envio.",
+          en: "A single \"ç\" or \"ã\" makes the SMS cost more and fit only 70 characters. The library converts the text before sending.",
         },
       },
       {
         title: {
-          pt: "Troca entre teste e produção por parâmetro",
-          en: "Test/production switch by parameter",
+          pt: "Modo de teste",
+          en: "Test mode",
         },
         body: {
-          pt: "Um parâmetro escolhe entre a API de teste e a de produção do fornecedor, para se poder desenvolver sem gastar créditos.",
-          en: "A parameter chooses between the vendor's test and production APIs, so development does not spend credits.",
+          pt: "Uma opção escolhe entre o ambiente de teste e o de produção do fornecedor, para se poder desenvolver sem gastar créditos.",
+          en: "An option chooses between the provider's test and production environments, so development does not spend credits.",
         },
       },
       {
         title: {
-          pt: "Envio em lote com ID de campanha",
-          en: "Bulk sending with a campaign ID",
+          pt: "Envio em lote por campanha",
+          en: "Bulk sending per campaign",
         },
         body: {
-          pt: "O envio para vários números leva um identificador de evento, para as mensagens de uma campanha poderem ser seguidas juntas.",
-          en: "Sending to many numbers carries an event identifier, so the messages of one campaign can be tracked together.",
+          pt: "O envio para vários números leva um identificador, para as mensagens de uma campanha poderem ser seguidas juntas.",
+          en: "Sending to many numbers carries an identifier, so the messages of one campaign can be tracked together.",
         },
       },
     ],
-    results: [
-      {
-        value: "15",
-        label: { pt: "classes, uma por operação da API", en: "classes, one per API operation" },
-        source: { pt: "código-fonte do projecto", en: "project source code" },
-      },
-    ],
+    results: [],
     images: [],
     links: [],
     order: 81,
@@ -1179,8 +1099,8 @@ export const projects: Project[] = [
     slug: "micacao-wallet",
     name: { pt: "MiCacao Wallet (estudo)", en: "MiCacao Wallet (study)" },
     tagline: {
-      pt: "Estudo e contribuição de documentação para uma carteira open-source de rastreabilidade de cacau.",
-      en: "Study and documentation contribution to an open-source cocoa traceability wallet.",
+      pt: "Estudo e contribuição de documentação para uma carteira digital open-source de rastreabilidade de cacau.",
+      en: "Study and documentation contribution to an open-source digital wallet for cocoa traceability.",
     },
     period: "2026",
     status: "development",
@@ -1193,12 +1113,12 @@ export const projects: Project[] = [
     authorship: "contributor",
     partners: ["Identi"],
     problem: {
-      pt: "A MiCacao é uma carteira em React Native que regista a rastreabilidade do cacau numa blockchain, para cumprir o regulamento europeu contra a desflorestação (EUDR). O projecto não tinha material de entrada em português e exige React Native, TypeScript e Verus ao mesmo tempo.",
-      en: "MiCacao is a React Native wallet that records cocoa traceability on a blockchain, to comply with the EU deforestation regulation (EUDR). The project had no Portuguese onboarding material and requires React Native, TypeScript and Verus at the same time.",
+      pt: "A MiCacao é uma carteira digital que regista a rastreabilidade do cacau numa blockchain, para cumprir o regulamento europeu contra a desflorestação (EUDR). O projecto não tinha material de entrada em português e junta várias tecnologias difíceis de aprender ao mesmo tempo.",
+      en: "MiCacao is a digital wallet that records cocoa traceability on a blockchain, to comply with the EU deforestation regulation (EUDR). The project had no Portuguese onboarding material and combines several technologies that are hard to learn at once.",
     },
     solution: {
-      pt: "Um fork para estudo, com um guia de imersão em português: plano de 13 dias úteis com um entregável por dia, auto-teste e resumo de ES6, TypeScript e JSX centrado nas partes reais do código. O código da aplicação não é do Edson.",
-      en: "A fork for study, with a Portuguese immersion guide: a 13-working-day plan with one deliverable per day, self-checks and an ES6, TypeScript and JSX cheat sheet focused on the real parts of the code. The application code is not Edson's.",
+      pt: "Um fork para estudo, com um guia de imersão em português: plano de 13 dias úteis com um entregável por dia, auto-teste e resumo das matérias centrado nas partes reais do código. O código da aplicação não é do Edson.",
+      en: "A fork for study, with a Portuguese immersion guide: a 13-working-day plan with one deliverable per day, self-checks and a summary focused on the real parts of the code. The application code is not Edson's.",
     },
     decisions: [
       {
@@ -1213,25 +1133,16 @@ export const projects: Project[] = [
       },
       {
         title: {
-          pt: "Começar pelos problemas de build reais",
-          en: "Start with the real build problems",
+          pt: "Começar pelos problemas reais",
+          en: "Start with the real problems",
         },
         body: {
-          pt: "Os primeiros exercícios são as falhas de build conhecidas do projecto (dependências Gradle antigas, WASM na assinatura de transacções), porque é aí que um novo contribuidor fica preso.",
-          en: "The first exercises are the project's known build failures (old Gradle dependencies, WASM in transaction signing), because that is where a new contributor gets stuck.",
+          pt: "Os primeiros exercícios são as falhas conhecidas do projecto, porque é aí que um novo contribuidor fica preso.",
+          en: "The first exercises are the project's known failures, because that is where a new contributor gets stuck.",
         },
       },
     ],
-    results: [
-      {
-        value: "+214",
-        label: { pt: "linhas de guia de onboarding", en: "lines of onboarding guide" },
-        source: {
-          pt: "git show --stat, fork micacao-wallet",
-          en: "git show --stat, fork micacao-wallet",
-        },
-      },
-    ],
+    results: [],
     sdgs: [
       {
         goal: 15,
